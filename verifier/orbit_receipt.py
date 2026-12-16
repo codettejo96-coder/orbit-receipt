@@ -232,12 +232,24 @@ def main():
     ap.add_argument("--read-anchor", action="store_true",
                     help="also read back this receipt hash from the Soroban anchor contract")
     ap.add_argument("--allow", action="append", default=None, help="allowlisted recipient (repeatable)")
+    ap.add_argument("--x402-challenge", default=None, metavar="FILE.json",
+                    help="x402 PaymentRequired JSON (or bare PaymentRequirements) to bind: proves WHAT was bought, not just that payment settled")
     args = ap.parse_args()
     try:
         receipt = build_receipt(args.network, args.tx_hash, args.cap, args.allow, args.cap_asset)
     except urllib.error.HTTPError as e:
         print(json.dumps({"error": f"Horizon HTTP {e.code}", "tx_hash": args.tx_hash, "network": args.network}))
         return 2
+    if args.x402_challenge:
+        from x402_binding import bind
+        with open(args.x402_challenge) as f:
+            challenge = json.load(f)
+        accepts = challenge.get("accepts") or [challenge]
+        resource = challenge.get("resource")
+        # pick the Stellar exact requirement if several are offered
+        req = next((a for a in accepts if a.get("scheme") == "exact"
+                    and str(a.get("network", "")).startswith("stellar:")), accepts[0])
+        receipt["x402_binding"] = bind(receipt, req, resource)
     if args.read_anchor:
         try:
             receipt["anchor_readback"] = read_anchor(args.network, receipt["receipt_sha256"])

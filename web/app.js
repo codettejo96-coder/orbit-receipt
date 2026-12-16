@@ -30,7 +30,16 @@ function paymentLegs(ops) {
 // Python json.dumps(sort_keys=True, separators=(",",":")) equivalent.
 // Python renders floats like 5.0 as "5.0"; cap is stored as str(cap) in the
 // receipt, and JS String(5) === "5" while Python str(5.0) === "5.0".
-function pyFloatStr(x) { return Number.isInteger(x) ? x.toFixed(1) : String(x); }
+function pyFloatStr(x) {
+  if (Number.isInteger(x)) return x.toFixed(1);
+  // Python str(1e-07) === "1e-07"; JS String(1e-7) === "1e-7" — pad exponent.
+  return String(x).replace(/e([+-])(\d)$/, "e$10$2");
+}
+// Python json.dumps default ensure_ascii=True escapes non-ASCII as \uXXXX.
+function pyJsonString(s) {
+  return JSON.stringify(s).replace(/[\u0080-\uffff]/g,
+    c => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
+}
 
 const STABLECOINS = new Set(["USDC","EURC","PYUSD","USDP"]);
 const ANCHOR_CONTRACT = "CCGDKDJXRD2LNRGT2SJ6R7DXZNEMLHOAXTW36QL7DO6IGMLDN32I53UC";
@@ -171,10 +180,11 @@ function buildReceipt(network, txHash, tx, ops, cap, allowlist, capSpecs) {
 }
 
 function canonical(value) {
+  if (typeof value === "string") return pyJsonString(value);
   if (value === null || typeof value !== "object") return JSON.stringify(value);
   if (Array.isArray(value)) return "[" + value.map(canonical).join(",") + "]";
   return "{" + Object.keys(value).sort()
-    .map(k => JSON.stringify(k) + ":" + canonical(value[k])).join(",") + "}";
+    .map(k => pyJsonString(k) + ":" + canonical(value[k])).join(",") + "}";
 }
 
 async function sha256Hex(s) {
@@ -232,5 +242,5 @@ function summarize(ops) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { HORIZON, paymentLegs, buildReceipt, canonical, summarize, pyFloatStr, classifyLeg, parseCaps, anchorLedgerKey, parseAnchorValue, readAnchor, ANCHOR_CONTRACT };
+  module.exports = { HORIZON, paymentLegs, buildReceipt, canonical, summarize, pyFloatStr, pyJsonString, classifyLeg, parseCaps, anchorLedgerKey, parseAnchorValue, readAnchor, ANCHOR_CONTRACT };
 }

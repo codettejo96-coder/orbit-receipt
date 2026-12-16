@@ -1,0 +1,125 @@
+{
+  "loop": "402 challenge -> SEP-41 payment -> resource -> OrbitReceipt BOUND -> Soroban anchor",
+  "challenge": {
+    "x402Version": 2,
+    "resource": {
+      "url": "http://127.0.0.1/weather",
+      "description": "OrbitReceipt demo paid weather endpoint (self-hosted for this proof)",
+      "mimeType": "application/json"
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "stellar:testnet",
+        "amount": "100000",
+        "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "payTo": "GBRZBR2HSCMTEBOECX5KU6A6E37SVQWUUOPIDAGLYGSULWRIFYWENLIS",
+        "maxTimeoutSeconds": 60,
+        "extra": {
+          "areFeesSponsored": false
+        }
+      }
+    ]
+  },
+  "payment_tx": "2f3316633ebb88d241a4e6ac5ed833768ffc0c856ceb6ec7c75a7fd10c03a67a",
+  "payment_ledger": 6284330,
+  "resource_response": {
+    "weather": "rain, 27C, equator",
+    "paid_tx": "2f3316633ebb88d241a4e6ac5ed833768ffc0c856ceb6ec7c75a7fd10c03a67a",
+    "verified": "BOUND"
+  },
+  "receipt": {
+    "product": "OrbitReceipt",
+    "version": 3,
+    "policy": {
+      "caps": null,
+      "allowlist": null
+    },
+    "network": "testnet",
+    "tx_hash": "2f3316633ebb88d241a4e6ac5ed833768ffc0c856ceb6ec7c75a7fd10c03a67a",
+    "ledger": 6284330,
+    "created_at": "2026-12-16T18:21:44Z",
+    "successful": true,
+    "source_account": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+    "fee_charged_stroops": "6942",
+    "memo": null,
+    "operation_count": 1,
+    "payment_legs": [
+      {
+        "from": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+        "to": "GBRZBR2HSCMTEBOECX5KU6A6E37SVQWUUOPIDAGLYGSULWRIFYWENLIS",
+        "amount": "0.0100000",
+        "asset": "XLM",
+        "asset_issuer": null,
+        "type": "soroban_transfer",
+        "classification": {
+          "label": "possible_agent",
+          "score": 5,
+          "reasons": [
+            "SEP-41 Soroban transfer",
+            "single transfer leg (x402 exact shape)",
+            "small XLM payment"
+          ]
+        }
+      }
+    ],
+    "policy_checks": [],
+    "verdict": "SETTLED",
+    "receipt_sha256": "f01729dc3e24cadc80103ee24d4a0bc319864f72e021117679c86ec4f9cafbaa"
+  },
+  "binding": {
+    "product": "OrbitReceipt x402 binding",
+    "version": 1,
+    "receipt_sha256": "f01729dc3e24cadc80103ee24d4a0bc319864f72e021117679c86ec4f9cafbaa",
+    "tx_hash": "2f3316633ebb88d241a4e6ac5ed833768ffc0c856ceb6ec7c75a7fd10c03a67a",
+    "challenge_sha256": "c86e6c47ee89ced57ed9ef4bce772344f725ed1650371c70234223834e338152",
+    "resource": {
+      "url": "http://127.0.0.1/weather",
+      "description": "OrbitReceipt demo paid weather endpoint (self-hosted for this proof)",
+      "mimeType": "application/json"
+    },
+    "requirements": {
+      "scheme": "exact",
+      "network": "stellar:testnet",
+      "amount": "100000",
+      "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "payTo": "GBRZBR2HSCMTEBOECX5KU6A6E37SVQWUUOPIDAGLYGSULWRIFYWENLIS",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+        "areFeesSponsored": false
+      }
+    },
+    "matched_leg": {
+      "from": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+      "to": "GBRZBR2HSCMTEBOECX5KU6A6E37SVQWUUOPIDAGLYGSULWRIFYWENLIS",
+      "amount": "0.0100000",
+      "asset": "XLM",
+      "asset_issuer": null,
+      "type": "soroban_transfer",
+      "classification": {
+        "label": "possible_agent",
+        "score": 5,
+        "reasons": [
+          "SEP-41 Soroban transfer",
+          "single transfer leg (x402 exact shape)",
+          "small XLM payment"
+        ]
+      }
+    },
+    "checks": [],
+    "verdict": "BOUND",
+    "binding_sha256": "01d8cba42b3c8dd65182d3556423507f42c7656332ca114ea04e313d5bfa955a"
+  },
+  "anchor_tx": "9877f26fb020820287e69a32ad7ac21b75576ba36261050699fd72d5e1e06403",
+  "anchor_ledger": 6284332,
+  "anchor_readback": {
+    "anchored_at": 1797445314,
+    "ledger": 6284330,
+    "reporter": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+    "tx_hash": "2f3316633ebb88d241a4e6ac5ed833768ffc0c856ceb6ec7c75a7fd10c03a67a",
+    "verdict": 0,
+    "verdict_label": "SETTLED",
+    "last_modified_ledger": 6284332,
+    "contract": "CCGDKDJXRD2LNRGT2SJ6R7DXZNEMLHOAXTW36QL7DO6IGMLDN32I53UC"
+  }
+}

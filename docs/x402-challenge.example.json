@@ -1,0 +1,9 @@
+{
+  "x402Version": 2,
+  "resource": {"url": "https://api.example.com/weather", "description": "Example paid endpoint (illustrative terms matching the sample settlement below)", "mimeType": "application/json"},
+  "accepts": [
+    {"scheme": "exact", "network": "stellar:testnet", "amount": "100000000",
+     "asset": "XLM", "payTo": "GBTQA6F4QWMC4IK7L4NO5H57J336NM7UB4GGZEZTGSGKWPX2DYVPBRY6",
+     "maxTimeoutSeconds": 60, "extra": {"areFeesSponsored": true}}
+  ]
+}

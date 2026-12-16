@@ -2,7 +2,7 @@
 // the canonical JSON Python's json.dumps(sort_keys, separators) produces.
 const assert = require("assert");
 const crypto = require("crypto");
-const { buildReceipt, canonical, summarize, classifyLeg, parseCaps, anchorLedgerKey } = require("../web/app.js");
+const { buildReceipt, canonical, summarize, classifyLeg, parseCaps, anchorLedgerKey, pyFloatStr } = require("../web/app.js");
 
 const tx = { ledger: 6283457, created_at: "2026-12-16T10:00:00Z", successful: true,
   source_account: "GSRC", fee_charged: "100", memo: null, operation_count: 1 };
@@ -25,4 +25,6 @@ assert.strictEqual(classifyLeg({type:"soroban_transfer",from:"GA",to:"GM",amount
 assert.deepStrictEqual(parseCaps(null,["USDC:1","XLM:5"]),{USDC:1,XLM:5});
 assert.strictEqual(anchorLedgerKey("CCGDKDJXRD2LNRGT2SJ6R7DXZNEMLHOAXTW36QL7DO6IGMLDN32I53UC","6aa58ac4e81b3d9a0f51ad63941d97362d4978ddb75285551e69cd8894c1a867"),
  "AAAABgAAAAGMNQ03iPS2xNPUk+j8d8tIxZ3AvO2/QX8bvIMxY270jgAAABAAAAABAAAAAgAAAA8AAAAGQW5jaG9yAAAAAAANAAAAIGqlisToGz2aD1GtY5QdlzYtSXjdt1KFVR5pzYiUwahnAAAAAQ==");
-console.log("web parity 5/5 PASS");
+assert.strictEqual(pyFloatStr(1e-7), "1e-07");
+assert.strictEqual(canonical({memo: "caf\u00e9 \u2615"}), '{"memo":"caf\\u00e9 \\u2615"}');
+console.log("web parity 7/7 PASS");
