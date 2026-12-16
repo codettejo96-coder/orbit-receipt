@@ -16,7 +16,7 @@ OrbitReceipt keeps it honest.
 """
 import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "verifier"))
-from sdk import verify_receipt, bind_x402, preflight_payment  # noqa: E402
+from sdk import verify_receipt, bind_x402, preflight_payment, route_payment  # noqa: E402
 from observatory import scan  # noqa: E402
 
 TOOLS = [
@@ -38,6 +38,11 @@ TOOLS = [
      "inputSchema": {"type": "object", "required": ["tx_hash", "challenge"], "properties": {
          "tx_hash": {"type": "string"}, "challenge": {"type": "object"},
          "network": {"type": "string", "enum": ["testnet", "mainnet"], "default": "testnet"}}}},
+    {"name": "route_payment",
+     "description": "Active agent routing: rank candidate x402 challenges by expected cost, BOUND-receipt reputation, tag fit; returns pay-first plan, fallback chain, idempotency key, saving vs blind first-pay.",
+     "inputSchema": {"type": "object", "required": ["intent", "candidates"], "properties": {
+         "intent": {"type": "object"}, "candidates": {"type": "array"},
+         "history": {"type": "array"}, "policy": {"type": "object"}}}},
     {"name": "observatory_scan",
      "description": "Live scan of recent Horizon operations: top recipients/facilitators, settled vs failed, likely-x402 signal split.",
      "inputSchema": {"type": "object", "properties": {
@@ -56,6 +61,9 @@ def call_tool(name, args):
     if name == "bind_x402":
         receipt = verify_receipt(args["tx_hash"], network=args.get("network", "testnet"))
         return {"receipt": receipt, "binding": bind_x402(receipt, args["challenge"])}
+    if name == "route_payment":
+        return route_payment(args["intent"], args["candidates"],
+                             history=args.get("history"), policy=args.get("policy"))
     if name == "observatory_scan":
         return scan(args.get("network", "testnet"), int(args.get("limit", 200)))
     raise ValueError(f"unknown tool {name}")

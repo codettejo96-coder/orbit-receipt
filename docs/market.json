@@ -1,0 +1,373 @@
+{
+  "product": "OrbitReceipt Market Scan",
+  "generated_at": "2026-12-16T18:42:21Z",
+  "operations_scanned": 20000,
+  "payment_legs": 12431,
+  "window": {
+    "from": "2026-12-16T18:39:07Z",
+    "to": "2026-12-16T18:40:52Z",
+    "seconds": 105.0
+  },
+  "by_label": {
+    "likely_x402": {
+      "legs": 30,
+      "settled": 30,
+      "failed": 0,
+      "failure_rate": 0.0,
+      "settled_per_day_run_rate": 24685.7,
+      "stablecoin_volume_settled": "2631.6885898",
+      "stablecoin_amount_p50": "0.3700000",
+      "stablecoin_amount_p90": "104.7962320",
+      "unique_payers": 16,
+      "unique_merchants": 17,
+      "unique_facilitators": 12
+    },
+    "possible_agent": {
+      "legs": 142,
+      "settled": 126,
+      "failed": 16,
+      "failure_rate": 0.1127,
+      "settled_per_day_run_rate": 103680.0,
+      "stablecoin_volume_settled": "10517.4460620",
+      "stablecoin_amount_p50": "0.6000000",
+      "stablecoin_amount_p90": "201.6436169",
+      "unique_payers": 51,
+      "unique_merchants": 63,
+      "unique_facilitators": 11
+    },
+    "other": {
+      "legs": 12259,
+      "settled": 10218,
+      "failed": 2041,
+      "failure_rate": 0.1665,
+      "settled_per_day_run_rate": 8407954.3,
+      "stablecoin_volume_settled": "370107.3975769",
+      "stablecoin_amount_p50": "20.5800000",
+      "stablecoin_amount_p90": "493.6900000",
+      "unique_payers": 202,
+      "unique_merchants": 9303,
+      "unique_facilitators": 0
+    }
+  },
+  "stablecoin_micropayments_le_1": {
+    "settled_legs": 80,
+    "per_day_run_rate": 65828.6,
+    "volume": "26.2879422"
+  },
+  "repeat_actors_agent_signal": {
+    "facilitators": {
+      "unique": 18,
+      "repeat_ge2": 13,
+      "top": [
+        {
+          "account": "GASOUEUSWT35VZPGOPE4DM43ZCP3PR7CZFN3EFAVKTH3IKMM652QK2PM",
+          "settlements": 20,
+          "stablecoin_volume": "3.2712256"
+        },
+        {
+          "account": "GBGNZTPHTBFSCJZSCNWSEXUHJNFG7FMBGTHPI5VFSBDGHJ6UXAI2LLGZ",
+          "settlements": 10,
+          "stablecoin_volume": "618.9308507"
+        },
+        {
+          "account": "GCULRX7VATAF6OM65UZM54REHPFYHJHRRAYHDODUHYGPV7KJGZ23WWUB",
+          "settlements": 7,
+          "stablecoin_volume": "6061.9059333"
+        },
+        {
+          "account": "GCFERAJF2G763VG6DDZ34K5ZGYAYT533LYO7SFGXS37YEVXOMSNOOHGY",
+          "settlements": 7,
+          "stablecoin_volume": "0.0067623"
+        },
+        {
+          "account": "GCOO7SJ4UHMPZ5VAXZUBL7JYHHVMB4GKQGEAMWFZRDYYIEXW7JBZ6DVY",
+          "settlements": 7,
+          "stablecoin_volume": "5.3785287"
+        },
+        {
+          "account": "GBTB3MJPQKPIWLYX34IKBE7ENT46ZDVQGPAVHGBDOMNA4HP6Q2KKJFLH",
+          "settlements": 6,
+          "stablecoin_volume": "0"
+        },
+        {
+          "account": "GCOECOGSLOXRTLRNNYPHUW6MTELGKEVO6AHMHWOL4KFOU2S5GIWIJVTM",
+          "settlements": 6,
+          "stablecoin_volume": "305.6000000"
+        },
+        {
+          "account": "GCQN6GZ4ATLRCYPBQB5ZBZEF5WUWYKO76CB7SOSSQXTCDBZPMVOGM7DT",
+          "settlements": 5,
+          "stablecoin_volume": "9.0487800"
+        },
+        {
+          "account": "GBJSV6HLORSW7JT2HS4NY6PILXNODOAALPRZGBK5A62GPBOVBZKIPLAX",
+          "settlements": 4,
+          "stablecoin_volume": "0"
+        },
+        {
+          "account": "GDQJ6ZIOEFMEB7P3FXOZ4OWJ2HLACVBHLW2DCJGVXEW56JNXJY3BEOHU",
+          "settlements": 3,
+          "stablecoin_volume": "0.4221657"
+        }
+      ]
+    },
+    "merchants": {
+      "unique": 70,
+      "repeat_ge2": 28,
+      "top": [
+        {
+          "account": "GCAQSQVXUJZPDND4EUWQYRCJ64IGQ3REQK2CVSXHUQQ26GCTEMIGJDSC",
+          "settlements": 17,
+          "stablecoin_volume": "3.5400000"
+        },
+        {
+          "account": "GBQZIOADTIHYU2YFCPZW576PBWLGF3WYI37TCFA7SJ5XMWAYJ6NFKCVA",
+          "settlements": 12,
+          "stablecoin_volume": "5.3700000"
+        },
+        {
+          "account": "CCKXBE5GKJOCE7IKL64HLYKW3IJSUPVOLC4CS77GQT5QQHDZLDYV3DFT",
+          "settlements": 7,
+          "stablecoin_volume": "1.6356128"
+        },
+        {
+          "account": "CB2THYH3SMWJQJUIDTZ6IJU5GJHIIBVBI4SI5NCNBG6BPQJL6UJSWGKE",
+          "settlements": 5,
+          "stablecoin_volume": "2376.8740250"
+        },
+        {
+          "account": "CCQYCHE4XHPWIO67XY7UW6D2M5JITNMMWPZRML7LGTCUBUYOFFMZNNDY",
+          "settlements": 5,
+          "stablecoin_volume": "42.3190931"
+        },
+        {
+          "account": "CCL3WITWFFXIHV2I52ECV5DPIEOFSTU3PBPR53ILPLF2IP5KHECXRUTY",
+          "settlements": 5,
+          "stablecoin_volume": "42.3190931"
+        },
+        {
+          "account": "CDVA4UOZKJ7BL2DOJ27MJ7ENXYEUXW4FQGRT4UMRYGUAMTDWDFQ3R6ZI",
+          "settlements": 5,
+          "stablecoin_volume": "2322.8258671"
+        },
+        {
+          "account": "CALFCZ4TY2CLHDHNJWCZX6JKYGUPV7P3GNQ3UVABXNE5JCV2E774APUM",
+          "settlements": 5,
+          "stablecoin_volume": "2322.8258671"
+        },
+        {
+          "account": "CCQIXK6N7YEHDHHOYX3JQ7N3OPXN6DYQECCB5ML7OTXJWCJPJ3TOZLMH",
+          "settlements": 5,
+          "stablecoin_volume": "11.7290648"
+        },
+        {
+          "account": "CDOU4OEOBWACSNAH7T72IAR4JXJDNS4ZFVHT7TWILVKVBOR3DZT3VSK2",
+          "settlements": 5,
+          "stablecoin_volume": "11.7290648"
+        }
+      ]
+    },
+    "payers": {
+      "unique": 59,
+      "repeat_ge2": 23,
+      "top": [
+        {
+          "account": "GAUA7XL5K54CC2DDGP77FJ2YBHRJLT36CPZDXWPM6MP7MANOGG77PNJU",
+          "settlements": 28,
+          "stablecoin_volume": "9.0700000"
+        },
+        {
+          "account": "CB2THYH3SMWJQJUIDTZ6IJU5GJHIIBVBI4SI5NCNBG6BPQJL6UJSWGKE",
+          "settlements": 15,
+          "stablecoin_volume": "2376.8740250"
+        },
+        {
+          "account": "GAXKIZGOZ4QKIHDGCWSJO6FOYIS6U2P4GJNJ6L2MFZ7R7QQJXEONYYVT",
+          "settlements": 14,
+          "stablecoin_volume": "5.3900000"
+        },
+        {
+          "account": "CCKXBE5GKJOCE7IKL64HLYKW3IJSUPVOLC4CS77GQT5QQHDZLDYV3DFT",
+          "settlements": 10,
+          "stablecoin_volume": "1.6356128"
+        },
+        {
+          "account": "CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD",
+          "settlements": 5,
+          "stablecoin_volume": "2224.2566504"
+        },
+        {
+          "account": "CCQYCHE4XHPWIO67XY7UW6D2M5JITNMMWPZRML7LGTCUBUYOFFMZNNDY",
+          "settlements": 5,
+          "stablecoin_volume": "42.3190931"
+        },
+        {
+          "account": "CDVA4UOZKJ7BL2DOJ27MJ7ENXYEUXW4FQGRT4UMRYGUAMTDWDFQ3R6ZI",
+          "settlements": 5,
+          "stablecoin_volume": "2322.8258671"
+        },
+        {
+          "account": "CCQIXK6N7YEHDHHOYX3JQ7N3OPXN6DYQECCB5ML7OTXJWCJPJ3TOZLMH",
+          "settlements": 5,
+          "stablecoin_volume": "11.7290648"
+        },
+        {
+          "account": "CDEXKHTLZ24O7OIKNCUMA6I4KFINHOQQAHZ3RNYUH3THVKAFDLOGAXIS",
+          "settlements": 3,
+          "stablecoin_volume": "0.4221657"
+        },
+        {
+          "account": "CDA36WLKSYEQ5L7QLSZ5HP4SMAJ5M77QVIK4DVYAHSSMVLEUCHR6ZVJC",
+          "settlements": 3,
+          "stablecoin_volume": "9.0487800"
+        }
+      ]
+    }
+  },
+  "honest_limits": [
+    "Labels are heuristic signal with reasons, not proof a payment was x402/MPP.",
+    "Run-rates extrapolate one recent window; agent traffic is bursty.",
+    "These actors use Stellar payment rails; they are not OrbitReceipt users.",
+    "OrbitReceipt claims zero known external users until one integrates publicly."
+  ],
+  "sampled_day": {
+    "samples": [
+      {
+        "ledger": 66031044,
+        "window_to": "2026-12-16T18:42:17Z",
+        "operations": 971,
+        "payment_legs": 631,
+        "likely_x402_settled": 0,
+        "possible_agent_settled": 8,
+        "stablecoin_micro_le_1": 8
+      },
+      {
+        "ledger": 66029604,
+        "window_to": "2026-12-16T16:42:15Z",
+        "operations": 677,
+        "payment_legs": 291,
+        "likely_x402_settled": 0,
+        "possible_agent_settled": 7,
+        "stablecoin_micro_le_1": 7
+      },
+      {
+        "ledger": 66028164,
+        "window_to": "2026-12-16T14:42:14Z",
+        "operations": 671,
+        "payment_legs": 270,
+        "likely_x402_settled": 9,
+        "possible_agent_settled": 17,
+        "stablecoin_micro_le_1": 14
+      },
+      {
+        "ledger": 66026724,
+        "window_to": "2026-12-16T12:42:13Z",
+        "operations": 991,
+        "payment_legs": 426,
+        "likely_x402_settled": 0,
+        "possible_agent_settled": 10,
+        "stablecoin_micro_le_1": 10
+      },
+      {
+        "ledger": 66025284,
+        "window_to": "2026-12-16T10:42:10Z",
+        "operations": 481,
+        "payment_legs": 237,
+        "likely_x402_settled": 0,
+        "possible_agent_settled": 7,
+        "stablecoin_micro_le_1": 6
+      },
+      {
+        "ledger": 66023844,
+        "window_to": "2026-12-16T08:42:09Z",
+        "operations": 859,
+        "payment_legs": 486,
+        "likely_x402_settled": 0,
+        "possible_agent_settled": 86,
+        "stablecoin_micro_le_1": 85
+      },
+      {
+        "ledger": 66022404,
+        "window_to": "2026-12-16T06:42:08Z",
+        "operations": 678,
+        "payment_legs": 401,
+        "likely_x402_settled": 0,
+        "possible_agent_settled": 2,
+        "stablecoin_micro_le_1": 2
+      },
+      {
+        "ledger": 66020964,
+        "window_to": "2026-12-16T04:42:07Z",
+        "operations": 668,
+        "payment_legs": 379,
+        "likely_x402_settled": 0,
+        "possible_agent_settled": 6,
+        "stablecoin_micro_le_1": 6
+      },
+      {
+        "ledger": 66019524,
+        "window_to": "2026-12-16T02:42:06Z",
+        "operations": 710,
+        "payment_legs": 378,
+        "likely_x402_settled": 1,
+        "possible_agent_settled": 1,
+        "stablecoin_micro_le_1": 0
+      },
+      {
+        "ledger": 66018084,
+        "window_to": "2026-12-16T00:42:05Z",
+        "operations": 965,
+        "payment_legs": 603,
+        "likely_x402_settled": 0,
+        "possible_agent_settled": 11,
+        "stablecoin_micro_le_1": 10
+      },
+      {
+        "ledger": 66016644,
+        "window_to": "2026-12-15T22:42:04Z",
+        "operations": 488,
+        "payment_legs": 182,
+        "likely_x402_settled": 0,
+        "possible_agent_settled": 2,
+        "stablecoin_micro_le_1": 2
+      },
+      {
+        "ledger": 66015204,
+        "window_to": "2026-12-15T20:42:03Z",
+        "operations": 413,
+        "payment_legs": 172,
+        "likely_x402_settled": 0,
+        "possible_agent_settled": 3,
+        "stablecoin_micro_le_1": 3
+      }
+    ],
+    "assumed_ledger_seconds": 5,
+    "daily_estimates": {
+      "likely_x402_settled": {
+        "per_sample_min": 0,
+        "per_sample_max": 9,
+        "per_sample_mean": 0.83,
+        "est_per_day": 14400
+      },
+      "possible_agent_settled": {
+        "per_sample_min": 1,
+        "per_sample_max": 86,
+        "per_sample_mean": 13.33,
+        "est_per_day": 230400
+      },
+      "stablecoin_micro_le_1": {
+        "per_sample_min": 0,
+        "per_sample_max": 85,
+        "per_sample_mean": 12.75,
+        "est_per_day": 220320
+      },
+      "payment_legs": {
+        "per_sample_min": 172,
+        "per_sample_max": 631,
+        "per_sample_mean": 371.33,
+        "est_per_day": 6416640
+      }
+    }
+  },
+  "network": "mainnet"
+}

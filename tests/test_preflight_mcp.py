@@ -35,7 +35,7 @@ def test_mcp_initialize_list_call():
     lines = [json.loads(l) for l in out.stdout.strip().splitlines()]
     assert lines[0]["result"]["serverInfo"]["name"] == "orbit-receipt", lines
     names = [t["name"] for t in lines[1]["result"]["tools"]]
-    assert names == ["preflight_payment", "verify_receipt", "bind_x402", "observatory_scan"], names
+    assert names == ["preflight_payment", "verify_receipt", "bind_x402", "route_payment", "observatory_scan"], names
     assert lines[2]["result"]["structuredContent"]["verdict"] == "GO", lines[2]
 
 if __name__ == "__main__":

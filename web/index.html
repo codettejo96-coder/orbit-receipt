@@ -22,7 +22,7 @@ a{color:#ffd166;cursor:pointer}code{word-break:break-all}.big{font-size:1.25rem;
 <h2>Proof in 30 seconds — third-party facilitator settlement, BOUND</h2>
 <p class="big">SDF demo endpoint charged 0.01 USDC &rarr; its facilitator settled on-chain &rarr; OrbitReceipt: <span class="BOUND">BOUND</span></p>
 <p>Merchant <code>stellar.org/x402-demo</code> (third party) · facilitator submitted + sponsored the fee (tx source <code>GB7FDKSN…LVOM7</code> &ne; payer) · we only signed the auth entry.<br>
-Payment tx <code>56b4a0d246e4095ec5a84eeae12b9106bd13e913f138c22f6a48130772626803</code> (ledger 6284401, classified <b>likely_x402</b>)<br>
+Payment tx <a href="https://stellar.expert/explorer/testnet/tx/56b4a0d246e4095ec5a84eeae12b9106bd13e913f138c22f6a48130772626803" target="_blank" rel="noopener"><code>56b4a0d246e4095ec5a84eeae12b9106bd13e913f138c22f6a48130772626803</code></a> (ledger 6284401, classified <b>likely_x402</b>)<br>
 Binding <code>9a7f28bd29d436a7d6d16ff140380c6555043dab5989eb68e1ef0b433fb56fde</code> anchored tx <code>75f08ba135dc600d1291f2d4974fb631f7abacbc6552a25dc5d27f4af838ce58</code></p>
 <div class="row"><button id="bound">Re-verify BOUND live in your browser</button>
 <button class="ghost" id="breach">Try POLICY_BREACH (cap 5 on a 10 XLM settlement)</button></div>
@@ -89,7 +89,9 @@ async function verify(){
  $("out").textContent="Fetching from Horizon…";
  try{
   const receipt=await fetchReceipt(net,h,cap,capSpecs);
-  $("out").innerHTML=`<div class="verdict ${esc(receipt.verdict)}">${esc(receipt.verdict)}</div><pre>${esc(JSON.stringify(receipt,null,2))}</pre><div id="anchor">Checking Soroban anchor read-back…</div>`;
+  const share=location.origin+location.pathname+"?tx="+encodeURIComponent(h)+"&net="+net+(capRaw?"&cap="+encodeURIComponent(capRaw):"");
+  const expl="https://stellar.expert/explorer/"+net+"/tx/"+h;
+  $("out").innerHTML=`<div class="verdict ${esc(receipt.verdict)}">${esc(receipt.verdict)}</div><p>${esc(receipt.payment_legs.map(l=>l.amount+" "+l.asset+" "+String(l.from).slice(0,6)+"…→"+String(l.to).slice(0,6)+"…").join(" · "))} · ledger ${esc(receipt.ledger)} · <a href="${esc(expl)}" target="_blank" rel="noopener">explorer</a> · <a href="${esc(share)}">permalink receipt</a></p><pre>${esc(JSON.stringify(receipt,null,2))}</pre><div id="anchor">Checking Soroban anchor read-back…</div>`;
   try{
     const a=await readAnchor(net,receipt.receipt_sha256);
     $("anchor").innerHTML=a?`<p><b>Anchored on Soroban</b> — verdict ${esc(a.verdict_label)}, ledger ${esc(a.ledger)}, anchored_at ${esc(a.anchored_at)}, reporter <code>${esc(a.reporter)}</code></p>`
@@ -116,5 +118,9 @@ $("go").onclick=verify;
 $("scan").onclick=scan;
 $("bound").onclick=verifyBound;
 $("breach").onclick=()=>{$("hash").value="0df975d23aa4540df8f62f797e40d260b09ab490ae8eb9c12084e87cf0192cbe";$("cap").value="5";$("net").value="testnet";verify();$("out").scrollIntoView()};
+const q=new URLSearchParams(location.search);
+if(q.get("tx"))$("hash").value=q.get("tx");
+if(q.get("net"))$("net").value=q.get("net")==="mainnet"?"mainnet":"testnet";
+if(q.get("cap"))$("cap").value=q.get("cap");
 verifyBound(); verify(); scan();
 </script></body></html>

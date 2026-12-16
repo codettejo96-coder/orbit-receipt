@@ -4,7 +4,9 @@ Agents got wallets in 2026. Nobody got receipts.
 
 **Live dashboard (auto-runs the proof):** https://codettejo96-coder.github.io/orbit-receipt/
 **Repo:** https://github.com/codettejo96-coder/orbit-receipt
-**Demo:** docs/demo.mp4
+**Demo:** [docs/demo.mp4](docs/demo.mp4) (68s, facilitator proof first)
+
+![OrbitReceipt demo contact sheet](docs/demo-contact-sheet.png)
 
 > **Proof in 30 seconds.** SDF's public x402 demo endpoint charged 0.01 USDC;
 > its **third-party facilitator** settled on-chain (tx source != payer, fee
@@ -17,6 +19,8 @@ Agents got wallets in 2026. Nobody got receipts.
 OrbitReceipt is the public observatory + receipt verifier for x402 agent
 payments on Stellar — the tracker the hackathon Ideas tab says does not exist
 yet ("public trackers don't cover x402 and MPP payments on Stellar yet").
+Scope honesty: x402 binding is built and proven below; MPP binding is
+not built yet and is not claimed.
 Three guardrails around every agent payment:
 
 1. **Preflight GO/NO-GO** before signing: cap, payTo allowlist, asset/network
@@ -30,8 +34,9 @@ Three guardrails around every agent payment:
    bought*, not just that money moved — exact amount to the atomic unit,
    payTo, network, scheme, known SAC asset + issuer. Verdict
    `BOUND` / `BOUND_ASSET_UNVERIFIED` / `MISMATCH`, plus a `binding_sha256`
-   anchored on Soroban with web+CLI read-back, so the receipt cannot be
-   quietly rewritten after a dispute starts.
+   anchored on Soroban with web+CLI read-back: one anchor per hash,
+   duplicates rejected by the contract, so a later rewrite is detectable
+   against the anchored claim (trust model + TTL note below).
 
 Why not just an explorer? Explorers show a transfer. They do not know the
 402 challenge it was supposed to satisfy, your spending policy, or whether
@@ -40,6 +45,39 @@ anchored, reproducible verdict. OrbitReceipt is that missing layer, as a
 dashboard, a zero-dependency CLI/SDK, and an MCP server agents call directly.
 
 Built from scratch during Stellar Hacks: Full Orbit (Dec 2026).
+
+## OrbitRouter — from passive observer to active agent
+
+Third-party payment agents have existed for years; their weakness is known:
+blind first-pay (first 402 challenge wins), balance as the only policy,
+retries at the same failing merchant, and no learning from settlement data.
+OrbitReceipt renovates that loop into an active conductor:
+
+`intent -> route -> pay -> receipt -> reputation -> route better`
+
+`verifier/router.py` (SDK `route_payment`, MCP `route_payment`) ranks
+candidate x402 challenges by **expected cost** (price / proven success
+probability), **reputation earned only from verified BOUND receipts**,
+tag fit (tepat sasaran), fee sponsorship and speed. It returns an
+executable plan: pay-first merchant/facilitator, fallback chain, max
+attempts inside budget, an idempotency key (retries never double-pay),
+and the saving versus blind first-pay. Every receipt verdict feeds back
+into history, so a merchant that fails is demoted and the next route
+moves automatically — proven in `tests/test_router.py` (learning-loop
+reroute test).
+
+Motivation is built in, both sides: merchants/facilitators earn routing
+priority and badge tiers (BRONZE/SILVER/GOLD) only by settling correctly;
+agents send volume to the cheapest reliable endpoint, so price and
+reliability compete openly instead of first-listed winning by default.
+
+```sh
+python3 verifier/router.py docs/route-example.json   # artifact: docs/route-proof.json
+python3 tests/test_router.py                          # 4/4 PASS
+```
+Example honesty: candidate A is the real SDF demo challenge with its real
+BOUND history; the pricier/over-cap candidates are illustrative. Router
+saving on that example: 75% expected-cost versus blind first-pay.
 
 ## Who it is for
 
@@ -76,6 +114,15 @@ challenge (**BOUND**, classified `likely_x402` score 11) and anchors
 - Anchor tx: `75f08ba135dc600d1291f2d4974fb631f7abacbc6552a25dc5d27f4af838ce58` (ledger 6284485)
 - Binding: `9a7f28bd29d436a7d6d16ff140380c6555043dab5989eb68e1ef0b433fb56fde` verdict **BOUND**
 
+## Third-party mainnet gallery (verified in the wild)
+
+[docs/GALLERY.md](docs/GALLERY.md) — 8 settled mainnet receipts observed
+live (3 `likely_x402`, 5 `possible_agent`, labels are signal not proof),
+none created by this project, each with explorer link, verdict,
+`receipt_sha256` and a one-line re-verify command; plus the honest
+"why not an explorer / why not a guard tool" comparison. Regenerate:
+`python3 scripts/make_gallery.py --network mainnet --limit 4000 --target 8`.
+
 ## Closed x402 loop proof (not a mock)
 
 `scripts/x402_loop.py` runs the whole loop on testnet: local paid endpoint
@@ -97,15 +144,17 @@ settlement, binding and anchor are real testnet chain events.
 python3 mcp/orbit_receipt_mcp.py   # stdio MCP, zero dependencies
 ```
 Tools: `preflight_payment` (GO/NO-GO before signing), `verify_receipt`,
-`bind_x402`, `observatory_scan`. Client config:
+`bind_x402`, `route_payment` (active routing), `observatory_scan`. Client config:
 `{"mcpServers": {"orbit-receipt": {"command": "python3", "args": ["mcp/orbit_receipt_mcp.py"]}}}`
 
 Python SDK (`verifier/sdk.py`): `verify_receipt()`, `bind_x402()`,
-`preflight_payment()` — three calls, stdlib only.
+`preflight_payment()`, `route_payment()` — stdlib only.
 
 ## How to run (judges: start here)
 
 ```sh
+sh scripts/run_all_tests.sh   # every offline test, one command, zero dependencies (no lockfile needed: stdlib only)
+
 # 1. Verifier CLI — Python 3, zero dependencies
 python3 verifier/orbit_receipt.py 0df975d23aa4540df8f62f797e40d260b09ab490ae8eb9c12084e87cf0192cbe
 python3 verifier/orbit_receipt.py 0df975d23aa4540df8f62f797e40d260b09ab490ae8eb9c12084e87cf0192cbe --cap 5
@@ -140,7 +189,7 @@ tx hash ──► Horizon (tx + operations)
         ──► anchor(receipt_hash, tx_hash, verdict, ledger) on Soroban
 ```
 
-The contract (`contracts/receipt-anchor`) stores one immutable record
+The contract (`contracts/receipt-anchor`) stores one record
 per receipt hash: reporter, tx hash, verdict code, ledger, timestamp.
 `get(receipt_hash)` reads it back; `count()` is the registry size.
 
@@ -157,6 +206,8 @@ per receipt hash: reporter, tx hash, verdict code, ledger, timestamp.
   facilitator settlement above scores `likely_x402` (11), our self-dealt
   loop scores `possible_agent` (5). Precision/recall on a labelled corpus
   is future work; labels always carry their reasons.
+- Anchors live in Soroban persistent storage; TTL extension policy is
+  roadmap item 3 — an anchor is a reporter's claim, not eternal truth.
 - Anchor contract is on testnet; verifier + observatory already read
   mainnet live. Mainnet anchor is a redeploy, not a redesign.
 
@@ -165,7 +216,8 @@ per receipt hash: reporter, tx hash, verdict code, ledger, timestamp.
 1. Indexed facilitator/merchant leaderboard (today: live scan).
 2. x402 endpoint discovery (today: bind a challenge you supply).
 3. Mainnet anchor redeploy + TTL extension policy for anchors.
-4. Labelled classifier corpus (precision/recall), permalink/badge receipts.
+4. Labelled classifier corpus (precision/recall), embeddable verified badge
+   (permalink receipts already live: dashboard `?tx=&net=&cap=`).
 
 MIT licensed. Built during Stellar Hacks: Full Orbit (Dec 2026).
 
@@ -180,7 +232,7 @@ STELLAR_SECRET=S... python3 scripts/anchor_receipt.py <receipt_sha256> <tx_hash>
 Explorer: https://stellar.expert/explorer/testnet/contract/CCGDKDJXRD2LNRGT2SJ6R7DXZNEMLHOAXTW36QL7DO6IGMLDN32I53UC
 Demo video: docs/demo.mp4
 
-Trust model, stated plainly: an anchor is an immutable *reporter's claim*
+Trust model, stated plainly: an anchor is a *reporter's claim*
 (receipt hash + verdict + ledger), not a universal truth oracle. Anyone can
 re-run the verifier on the same tx hash and policy and check the hash matches.
 

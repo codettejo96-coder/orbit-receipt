@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from orbit_receipt import build_receipt, read_anchor  # noqa: E402
 from x402_binding import bind  # noqa: E402
 from preflight import preflight  # noqa: E402
+from router import route as _route, reputation  # noqa: E402
 
 
 def verify_receipt(tx_hash, network="testnet", cap=None, allowlist=None, cap_asset=None):
@@ -31,4 +32,11 @@ def preflight_payment(challenge, caps=None, allowlist=None):
     return preflight(challenge, caps=caps, allowlist=allowlist)
 
 
-__all__ = ["verify_receipt", "bind_x402", "preflight_payment", "read_anchor"]
+def route_payment(intent, candidates, history=None, policy=None):
+    """Active routing: cheapest reliable tepat-sasaran merchant first,
+    fallback chain, idempotency key, reputation from BOUND receipts."""
+    return _route(intent, candidates, history, policy)
+
+
+__all__ = ["verify_receipt", "bind_x402", "preflight_payment", "route_payment",
+           "reputation", "read_anchor"]

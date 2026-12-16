@@ -11,3 +11,5 @@
 - SDK: `verifier/sdk.py` verify_receipt/bind_x402/preflight_payment
 - Facilitator proof: `examples/facilitator-proof/pay.mjs` then `scripts/bind_facilitator_proof.py`; artifact `docs/facilitator-proof.json`
 - Tests: `python3 tests/test_preflight_mcp.py` (4/4), web parity 8/8 incl. BOUND binding
+
+- Router: `python3 verifier/router.py docs/route-example.json`; tests `python3 tests/test_router.py` (4/4); MCP tool `route_payment`

@@ -1,0 +1,722 @@
+{
+  "product": "OrbitReceipt Gallery",
+  "generated_at": "2026-12-16T18:38:30Z",
+  "network": "mainnet",
+  "scan": {
+    "operations_scanned": 4000,
+    "payment_legs": 2362,
+    "settled_legs": 1817,
+    "failed_legs": 545,
+    "likely_x402_legs": 4,
+    "possible_agent_legs": 33,
+    "candidate_txs": 16,
+    "note": "Scan label counts are the observatory per-operation view; entry labels are the receipt whole-transaction view."
+  },
+  "counts": {
+    "total": 8,
+    "likely_x402": 3,
+    "possible_agent": 5
+  },
+  "honest_scope": [
+    "Labels are heuristic signals with reasons, not proof of x402.",
+    "No MPP claim is made anywhere in this gallery.",
+    "Entries are mainnet transactions observed live; none was created by this project (its proofs are testnet).",
+    "Multi-leg likely_x402 rows are swap/routing-shaped and are the weakest signal in the gallery; they are capped and flagged."
+  ],
+  "entries": [
+    {
+      "tx_hash": "8d7d92eb71e281e71a925133a6c7cae649f666d55dbc1dbbf6c9457eb309acc2",
+      "ledger": 66030991,
+      "created_at": "2026-12-16T18:37:52Z",
+      "amount": "262.9737000",
+      "asset": "USDC",
+      "asset_issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+      "payer": "CBZL2IH7F6BIDAA3WBNXYKIXSATJGMSW7K5P5MJ6STX5RXN47TZJDF5T",
+      "merchant": "GAMNA2Q6NTZSUBLMEXLTIXYORE7OXJJBMEGIX7T2OXDAKIA7CCKN4RJV",
+      "facilitator": "GAMNA2Q6NTZSUBLMEXLTIXYORE7OXJJBMEGIX7T2OXDAKIA7CCKN4RJV",
+      "label": "likely_x402",
+      "score": 9,
+      "reasons": [
+        "SEP-41 Soroban transfer",
+        "single transfer leg (x402 exact shape)",
+        "facilitator-sponsored: tx source != payer",
+        "stablecoin USDC"
+      ],
+      "shape": [
+        "payer is a contract (C) address",
+        "facilitator is also the merchant"
+      ],
+      "verdict": "SETTLED",
+      "receipt_sha256": "779133d407715274480145fb2a79bf6cef3606b89f7cefb607650967389c8701",
+      "explorer_url": "https://stellar.expert/explorer/mainnet/tx/8d7d92eb71e281e71a925133a6c7cae649f666d55dbc1dbbf6c9457eb309acc2",
+      "reverify_command": "python3 verifier/orbit_receipt.py 8d7d92eb71e281e71a925133a6c7cae649f666d55dbc1dbbf6c9457eb309acc2 --network mainnet",
+      "receipt": {
+        "product": "OrbitReceipt",
+        "version": 3,
+        "policy": {
+          "caps": null,
+          "allowlist": null
+        },
+        "network": "mainnet",
+        "tx_hash": "8d7d92eb71e281e71a925133a6c7cae649f666d55dbc1dbbf6c9457eb309acc2",
+        "ledger": 66030991,
+        "created_at": "2026-12-16T18:37:52Z",
+        "successful": true,
+        "source_account": "GAMNA2Q6NTZSUBLMEXLTIXYORE7OXJJBMEGIX7T2OXDAKIA7CCKN4RJV",
+        "fee_charged_stroops": "253765",
+        "memo": null,
+        "operation_count": 1,
+        "payment_legs": [
+          {
+            "from": "CBZL2IH7F6BIDAA3WBNXYKIXSATJGMSW7K5P5MJ6STX5RXN47TZJDF5T",
+            "to": "GAMNA2Q6NTZSUBLMEXLTIXYORE7OXJJBMEGIX7T2OXDAKIA7CCKN4RJV",
+            "amount": "262.9737000",
+            "asset": "USDC",
+            "asset_issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "likely_x402",
+              "score": 9,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "single transfer leg (x402 exact shape)",
+                "facilitator-sponsored: tx source != payer",
+                "stablecoin USDC"
+              ]
+            }
+          }
+        ],
+        "policy_checks": [],
+        "verdict": "SETTLED",
+        "receipt_sha256": "779133d407715274480145fb2a79bf6cef3606b89f7cefb607650967389c8701"
+      }
+    },
+    {
+      "tx_hash": "1bfd81a27c7ec3f3848b925d0a3b9a245a8d659579f02fa18ef86812e3f6279b",
+      "ledger": 66030989,
+      "created_at": "2026-12-16T18:37:42Z",
+      "amount": "25.0000000",
+      "asset": "USDC",
+      "asset_issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+      "payer": "CBAKAZUEJBAFA2DCGBRS2WKJT3FNIMJBHTFL76AY7XMAVEINQNNIQWAO",
+      "merchant": "GCDEUTEM6FP54XCEKUUCVHPORV5TLA35WVLJNSWWPA27SJEEFTTCDHJM",
+      "facilitator": "GCSTSCGQAUKWA5OW2C3QJDYKASEXF7FNLYCVENT4Z4GBGZ45UPA7L4CE",
+      "label": "likely_x402",
+      "score": 9,
+      "reasons": [
+        "SEP-41 Soroban transfer",
+        "single transfer leg (x402 exact shape)",
+        "facilitator-sponsored: tx source != payer",
+        "stablecoin USDC"
+      ],
+      "shape": [
+        "payer is a contract (C) address"
+      ],
+      "verdict": "SETTLED",
+      "receipt_sha256": "daf75bc14bfd147e52edbf0b157a74e6239b69e236164c8b1ed0b5c2d8b93d1d",
+      "explorer_url": "https://stellar.expert/explorer/mainnet/tx/1bfd81a27c7ec3f3848b925d0a3b9a245a8d659579f02fa18ef86812e3f6279b",
+      "reverify_command": "python3 verifier/orbit_receipt.py 1bfd81a27c7ec3f3848b925d0a3b9a245a8d659579f02fa18ef86812e3f6279b --network mainnet",
+      "receipt": {
+        "product": "OrbitReceipt",
+        "version": 3,
+        "policy": {
+          "caps": null,
+          "allowlist": null
+        },
+        "network": "mainnet",
+        "tx_hash": "1bfd81a27c7ec3f3848b925d0a3b9a245a8d659579f02fa18ef86812e3f6279b",
+        "ledger": 66030989,
+        "created_at": "2026-12-16T18:37:42Z",
+        "successful": true,
+        "source_account": "GCSTSCGQAUKWA5OW2C3QJDYKASEXF7FNLYCVENT4Z4GBGZ45UPA7L4CE",
+        "fee_charged_stroops": "21190",
+        "memo": null,
+        "operation_count": 1,
+        "payment_legs": [
+          {
+            "from": "CBAKAZUEJBAFA2DCGBRS2WKJT3FNIMJBHTFL76AY7XMAVEINQNNIQWAO",
+            "to": "GCDEUTEM6FP54XCEKUUCVHPORV5TLA35WVLJNSWWPA27SJEEFTTCDHJM",
+            "amount": "25.0000000",
+            "asset": "USDC",
+            "asset_issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "likely_x402",
+              "score": 9,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "single transfer leg (x402 exact shape)",
+                "facilitator-sponsored: tx source != payer",
+                "stablecoin USDC"
+              ]
+            }
+          }
+        ],
+        "policy_checks": [],
+        "verdict": "SETTLED",
+        "receipt_sha256": "daf75bc14bfd147e52edbf0b157a74e6239b69e236164c8b1ed0b5c2d8b93d1d"
+      }
+    },
+    {
+      "tx_hash": "761da5905716759c2ae9fdcea0fdbdfb8d062df1d12f71f4099b08f8da40f5b3",
+      "ledger": 66030991,
+      "created_at": "2026-12-16T18:37:52Z",
+      "amount": "0.1127745",
+      "asset": "USDC",
+      "asset_issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+      "payer": "CBN2N5L4UM5PPQE5UQNC3HVGT56TDQMAXMT3LVFMNN6XLFXZMCJY6KOU",
+      "merchant": "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK",
+      "facilitator": "GDM22NKY7E67YQ25HDWZFQCNN3XUITQDXAWC5RAIUTCEJUQMJRNW5DHK",
+      "label": "likely_x402",
+      "score": 9,
+      "reasons": [
+        "SEP-41 Soroban transfer",
+        "facilitator-sponsored: tx source != payer",
+        "stablecoin USDC",
+        "micropayment <= 1 stablecoin"
+      ],
+      "shape": [
+        "12 payment legs (multi-leg, swap/routing-like; weakest signal)",
+        "payer is a contract (C) address",
+        "merchant is a contract (C) address"
+      ],
+      "verdict": "SETTLED",
+      "receipt_sha256": "18dc77e76476dad0a26d443d9470ffd3a70de289a9a4b8358bc9060691e2c489",
+      "explorer_url": "https://stellar.expert/explorer/mainnet/tx/761da5905716759c2ae9fdcea0fdbdfb8d062df1d12f71f4099b08f8da40f5b3",
+      "reverify_command": "python3 verifier/orbit_receipt.py 761da5905716759c2ae9fdcea0fdbdfb8d062df1d12f71f4099b08f8da40f5b3 --network mainnet",
+      "receipt": {
+        "product": "OrbitReceipt",
+        "version": 3,
+        "policy": {
+          "caps": null,
+          "allowlist": null
+        },
+        "network": "mainnet",
+        "tx_hash": "761da5905716759c2ae9fdcea0fdbdfb8d062df1d12f71f4099b08f8da40f5b3",
+        "ledger": 66030991,
+        "created_at": "2026-12-16T18:37:52Z",
+        "successful": true,
+        "source_account": "GDM22NKY7E67YQ25HDWZFQCNN3XUITQDXAWC5RAIUTCEJUQMJRNW5DHK",
+        "fee_charged_stroops": "66486",
+        "memo": null,
+        "operation_count": 1,
+        "payment_legs": [
+          {
+            "from": "GDM22NKY7E67YQ25HDWZFQCNN3XUITQDXAWC5RAIUTCEJUQMJRNW5DHK",
+            "to": "CCPGFQUTSEHDIQODRE3GJDNE64A35HZ32L7LPDN7GXOCIYNBJSMS6V6B",
+            "amount": "21.4201729",
+            "asset": "BLND",
+            "asset_issuer": "GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "other",
+              "score": 2,
+              "reasons": [
+                "SEP-41 Soroban transfer"
+              ]
+            }
+          },
+          {
+            "from": "CCPGFQUTSEHDIQODRE3GJDNE64A35HZ32L7LPDN7GXOCIYNBJSMS6V6B",
+            "to": "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK",
+            "amount": "21.4201729",
+            "asset": "BLND",
+            "asset_issuer": "GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "possible_agent",
+              "score": 5,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "facilitator-sponsored: tx source != payer"
+              ]
+            }
+          },
+          {
+            "from": "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK",
+            "to": "CAB6MICC2WKRT372U3FRPKGGVB5R3FDJSMWSLPF2UJNJPYMBZ76RQVYE",
+            "amount": "21.4201729",
+            "asset": "BLND",
+            "asset_issuer": "GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "possible_agent",
+              "score": 5,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "facilitator-sponsored: tx source != payer"
+              ]
+            }
+          },
+          {
+            "from": "CAB6MICC2WKRT372U3FRPKGGVB5R3FDJSMWSLPF2UJNJPYMBZ76RQVYE",
+            "to": "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK",
+            "amount": "614.0548455",
+            "asset": "AQUA",
+            "asset_issuer": "GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "possible_agent",
+              "score": 5,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "facilitator-sponsored: tx source != payer"
+              ]
+            }
+          },
+          {
+            "from": "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK",
+            "to": "CDCT6W2XW64ZCIUEMRG46CJVE734SZDL6WDEH2QQOABBNU2XUSCTQEMR",
+            "amount": "614.0548455",
+            "asset": "AQUA",
+            "asset_issuer": "GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "possible_agent",
+              "score": 5,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "facilitator-sponsored: tx source != payer"
+              ]
+            }
+          },
+          {
+            "from": "CDCT6W2XW64ZCIUEMRG46CJVE734SZDL6WDEH2QQOABBNU2XUSCTQEMR",
+            "to": "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK",
+            "amount": "0.0878813",
+            "asset": "CODY",
+            "asset_issuer": "GAW55YAX46HLIDRONLOLUWP672HTFXW5WWTEI2T7OXVEFEDE5UKQDJAK",
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "possible_agent",
+              "score": 5,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "facilitator-sponsored: tx source != payer"
+              ]
+            }
+          },
+          {
+            "from": "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK",
+            "to": "CBN2N5L4UM5PPQE5UQNC3HVGT56TDQMAXMT3LVFMNN6XLFXZMCJY6KOU",
+            "amount": "0.0878813",
+            "asset": "CODY",
+            "asset_issuer": "GAW55YAX46HLIDRONLOLUWP672HTFXW5WWTEI2T7OXVEFEDE5UKQDJAK",
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "possible_agent",
+              "score": 5,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "facilitator-sponsored: tx source != payer"
+              ]
+            }
+          },
+          {
+            "from": "CBN2N5L4UM5PPQE5UQNC3HVGT56TDQMAXMT3LVFMNN6XLFXZMCJY6KOU",
+            "to": "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK",
+            "amount": "0.1127745",
+            "asset": "USDC",
+            "asset_issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "likely_x402",
+              "score": 9,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "facilitator-sponsored: tx source != payer",
+                "stablecoin USDC",
+                "micropayment <= 1 stablecoin"
+              ]
+            }
+          },
+          {
+            "from": "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK",
+            "to": "CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE",
+            "amount": "0.1127745",
+            "asset": "USDC",
+            "asset_issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "likely_x402",
+              "score": 9,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "facilitator-sponsored: tx source != payer",
+                "stablecoin USDC",
+                "micropayment <= 1 stablecoin"
+              ]
+            }
+          },
+          {
+            "from": "CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE",
+            "to": "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK",
+            "amount": "1.0072813",
+            "asset": "XLM",
+            "asset_issuer": null,
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "possible_agent",
+              "score": 6,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "facilitator-sponsored: tx source != payer",
+                "small XLM payment"
+              ]
+            }
+          },
+          {
+            "from": "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK",
+            "to": "CCPGFQUTSEHDIQODRE3GJDNE64A35HZ32L7LPDN7GXOCIYNBJSMS6V6B",
+            "amount": "1.0072813",
+            "asset": "XLM",
+            "asset_issuer": null,
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "possible_agent",
+              "score": 6,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "facilitator-sponsored: tx source != payer",
+                "small XLM payment"
+              ]
+            }
+          },
+          {
+            "from": "CCPGFQUTSEHDIQODRE3GJDNE64A35HZ32L7LPDN7GXOCIYNBJSMS6V6B",
+            "to": "GDM22NKY7E67YQ25HDWZFQCNN3XUITQDXAWC5RAIUTCEJUQMJRNW5DHK",
+            "amount": "1.0072813",
+            "asset": "XLM",
+            "asset_issuer": null,
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "possible_agent",
+              "score": 6,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "facilitator-sponsored: tx source != payer",
+                "small XLM payment"
+              ]
+            }
+          }
+        ],
+        "policy_checks": [],
+        "verdict": "SETTLED",
+        "receipt_sha256": "18dc77e76476dad0a26d443d9470ffd3a70de289a9a4b8358bc9060691e2c489"
+      }
+    },
+    {
+      "tx_hash": "040b52141a53c2f86f23c8062a26df829c34e1a95d13a05f4f428f06cd546c87",
+      "ledger": 66030991,
+      "created_at": "2026-12-16T18:37:52Z",
+      "amount": "0.6000000",
+      "asset": "USDC",
+      "asset_issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+      "payer": "GC2TLCKHIBNISXVIME3UI36LGSI3TRJRWXBJZXP27DDEIUBMHWM4QED5",
+      "merchant": "GARCYOI66ZQGBRHK4SZH5YBJYBE35N2BLSPFDEKKGXHR63Y7GFXKH7CN",
+      "facilitator": null,
+      "label": "possible_agent",
+      "score": 4,
+      "reasons": [
+        "stablecoin USDC",
+        "micropayment <= 1 stablecoin"
+      ],
+      "shape": [
+        "self-sponsored (tx source == payer)"
+      ],
+      "verdict": "SETTLED",
+      "receipt_sha256": "44998aae1df1f18b1dc60c29d6519c96b7cc9f898f1f3a9a03e49a024d8b66df",
+      "explorer_url": "https://stellar.expert/explorer/mainnet/tx/040b52141a53c2f86f23c8062a26df829c34e1a95d13a05f4f428f06cd546c87",
+      "reverify_command": "python3 verifier/orbit_receipt.py 040b52141a53c2f86f23c8062a26df829c34e1a95d13a05f4f428f06cd546c87 --network mainnet",
+      "receipt": {
+        "product": "OrbitReceipt",
+        "version": 3,
+        "policy": {
+          "caps": null,
+          "allowlist": null
+        },
+        "network": "mainnet",
+        "tx_hash": "040b52141a53c2f86f23c8062a26df829c34e1a95d13a05f4f428f06cd546c87",
+        "ledger": 66030991,
+        "created_at": "2026-12-16T18:37:52Z",
+        "successful": true,
+        "source_account": "GC2TLCKHIBNISXVIME3UI36LGSI3TRJRWXBJZXP27DDEIUBMHWM4QED5",
+        "fee_charged_stroops": "100",
+        "memo": null,
+        "operation_count": 1,
+        "payment_legs": [
+          {
+            "from": "GC2TLCKHIBNISXVIME3UI36LGSI3TRJRWXBJZXP27DDEIUBMHWM4QED5",
+            "to": "GARCYOI66ZQGBRHK4SZH5YBJYBE35N2BLSPFDEKKGXHR63Y7GFXKH7CN",
+            "amount": "0.6000000",
+            "asset": "USDC",
+            "asset_issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+            "type": "payment",
+            "classification": {
+              "label": "possible_agent",
+              "score": 4,
+              "reasons": [
+                "stablecoin USDC",
+                "micropayment <= 1 stablecoin"
+              ]
+            }
+          }
+        ],
+        "policy_checks": [],
+        "verdict": "SETTLED",
+        "receipt_sha256": "44998aae1df1f18b1dc60c29d6519c96b7cc9f898f1f3a9a03e49a024d8b66df"
+      }
+    },
+    {
+      "tx_hash": "93232cc0e81f63ad63852108ab899b8d9683505c7fb30df4759acdc243c9b2e0",
+      "ledger": 66030991,
+      "created_at": "2026-12-16T18:37:52Z",
+      "amount": "0.1900000",
+      "asset": "USDC",
+      "asset_issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+      "payer": "GAXKIZGOZ4QKIHDGCWSJO6FOYIS6U2P4GJNJ6L2MFZ7R7QQJXEONYYVT",
+      "merchant": "GBQZIOADTIHYU2YFCPZW576PBWLGF3WYI37TCFA7SJ5XMWAYJ6NFKCVA",
+      "facilitator": "GD7GG4DL7GWTC4M23VNB76PX726KTQSE63WPRR76X2OC22RTMOIP2IJS",
+      "label": "possible_agent",
+      "score": 4,
+      "reasons": [
+        "stablecoin USDC",
+        "micropayment <= 1 stablecoin"
+      ],
+      "shape": [
+        "facilitator-sponsored source on a classic payment (classifier awards facilitator points only for SEP-41)"
+      ],
+      "verdict": "SETTLED",
+      "receipt_sha256": "6b55fe5b962fd0fb1e4a6eaf065f0391010b8aabae3c5a018dbef78d72b944b2",
+      "explorer_url": "https://stellar.expert/explorer/mainnet/tx/93232cc0e81f63ad63852108ab899b8d9683505c7fb30df4759acdc243c9b2e0",
+      "reverify_command": "python3 verifier/orbit_receipt.py 93232cc0e81f63ad63852108ab899b8d9683505c7fb30df4759acdc243c9b2e0 --network mainnet",
+      "receipt": {
+        "product": "OrbitReceipt",
+        "version": 3,
+        "policy": {
+          "caps": null,
+          "allowlist": null
+        },
+        "network": "mainnet",
+        "tx_hash": "93232cc0e81f63ad63852108ab899b8d9683505c7fb30df4759acdc243c9b2e0",
+        "ledger": 66030991,
+        "created_at": "2026-12-16T18:37:52Z",
+        "successful": true,
+        "source_account": "GD7GG4DL7GWTC4M23VNB76PX726KTQSE63WPRR76X2OC22RTMOIP2IJS",
+        "fee_charged_stroops": "100",
+        "memo": "RAFDKMRFWX1291CT13DATE2SQ1G",
+        "operation_count": 1,
+        "payment_legs": [
+          {
+            "from": "GAXKIZGOZ4QKIHDGCWSJO6FOYIS6U2P4GJNJ6L2MFZ7R7QQJXEONYYVT",
+            "to": "GBQZIOADTIHYU2YFCPZW576PBWLGF3WYI37TCFA7SJ5XMWAYJ6NFKCVA",
+            "amount": "0.1900000",
+            "asset": "USDC",
+            "asset_issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+            "type": "payment",
+            "classification": {
+              "label": "possible_agent",
+              "score": 4,
+              "reasons": [
+                "stablecoin USDC",
+                "micropayment <= 1 stablecoin"
+              ]
+            }
+          }
+        ],
+        "policy_checks": [],
+        "verdict": "SETTLED",
+        "receipt_sha256": "6b55fe5b962fd0fb1e4a6eaf065f0391010b8aabae3c5a018dbef78d72b944b2"
+      }
+    },
+    {
+      "tx_hash": "fefcd4468882463c7d7a318aea5904d04236f1ae69afc932416a0d7b059dcf6c",
+      "ledger": 66030991,
+      "created_at": "2026-12-16T18:37:52Z",
+      "amount": "0.0046314",
+      "asset": "EURC",
+      "asset_issuer": "GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+      "payer": "GDDR52EZJTHGPRB2LVT4BSUUZ7CIF3Y5LXKVUGRS53MJLLP5LCFFSZXQ",
+      "merchant": "GCAQSQVXUJZPDND4EUWQYRCJ64IGQ3REQK2CVSXHUQQ26GCTEMIGJDSC",
+      "facilitator": "GDHMIABW2TSFTUXEKEPUMDJDPQQ7QFXZCFZYSPREAOK4UPMXX7E6ZWC3",
+      "label": "possible_agent",
+      "score": 4,
+      "reasons": [
+        "stablecoin EURC",
+        "micropayment <= 1 stablecoin"
+      ],
+      "shape": [
+        "facilitator-sponsored source on a classic payment (classifier awards facilitator points only for SEP-41)"
+      ],
+      "verdict": "SETTLED",
+      "receipt_sha256": "cbfecfc9721ba7838abcd1fd518f283d8f9c0cc8ad9a83d02981659ec5e5817d",
+      "explorer_url": "https://stellar.expert/explorer/mainnet/tx/fefcd4468882463c7d7a318aea5904d04236f1ae69afc932416a0d7b059dcf6c",
+      "reverify_command": "python3 verifier/orbit_receipt.py fefcd4468882463c7d7a318aea5904d04236f1ae69afc932416a0d7b059dcf6c --network mainnet",
+      "receipt": {
+        "product": "OrbitReceipt",
+        "version": 3,
+        "policy": {
+          "caps": null,
+          "allowlist": null
+        },
+        "network": "mainnet",
+        "tx_hash": "fefcd4468882463c7d7a318aea5904d04236f1ae69afc932416a0d7b059dcf6c",
+        "ledger": 66030991,
+        "created_at": "2026-12-16T18:37:52Z",
+        "successful": true,
+        "source_account": "GDHMIABW2TSFTUXEKEPUMDJDPQQ7QFXZCFZYSPREAOK4UPMXX7E6ZWC3",
+        "fee_charged_stroops": "200",
+        "memo": null,
+        "operation_count": 1,
+        "payment_legs": [
+          {
+            "from": "GDDR52EZJTHGPRB2LVT4BSUUZ7CIF3Y5LXKVUGRS53MJLLP5LCFFSZXQ",
+            "to": "GCAQSQVXUJZPDND4EUWQYRCJ64IGQ3REQK2CVSXHUQQ26GCTEMIGJDSC",
+            "amount": "0.0046314",
+            "asset": "EURC",
+            "asset_issuer": "GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+            "type": "payment",
+            "classification": {
+              "label": "possible_agent",
+              "score": 4,
+              "reasons": [
+                "stablecoin EURC",
+                "micropayment <= 1 stablecoin"
+              ]
+            }
+          }
+        ],
+        "policy_checks": [],
+        "verdict": "SETTLED",
+        "receipt_sha256": "cbfecfc9721ba7838abcd1fd518f283d8f9c0cc8ad9a83d02981659ec5e5817d"
+      }
+    },
+    {
+      "tx_hash": "0699e766fe89ffade3e6ec1ddbe302ab6a38e7602da19ba5b034152335ea8b6a",
+      "ledger": 66030990,
+      "created_at": "2026-12-16T18:37:47Z",
+      "amount": "0.5300000",
+      "asset": "USDC",
+      "asset_issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+      "payer": "GAXKIZGOZ4QKIHDGCWSJO6FOYIS6U2P4GJNJ6L2MFZ7R7QQJXEONYYVT",
+      "merchant": "GBQZIOADTIHYU2YFCPZW576PBWLGF3WYI37TCFA7SJ5XMWAYJ6NFKCVA",
+      "facilitator": "GCR3DTLRTT2JDET7VM7XRBMURTLLKD5AAIA33YLG7TXIUS47PHLZOAI2",
+      "label": "possible_agent",
+      "score": 4,
+      "reasons": [
+        "stablecoin USDC",
+        "micropayment <= 1 stablecoin"
+      ],
+      "shape": [
+        "facilitator-sponsored source on a classic payment (classifier awards facilitator points only for SEP-41)"
+      ],
+      "verdict": "SETTLED",
+      "receipt_sha256": "a8839eb3166567462b2e93fba6611532eba4682d4ff284e71590431a16ec70f3",
+      "explorer_url": "https://stellar.expert/explorer/mainnet/tx/0699e766fe89ffade3e6ec1ddbe302ab6a38e7602da19ba5b034152335ea8b6a",
+      "reverify_command": "python3 verifier/orbit_receipt.py 0699e766fe89ffade3e6ec1ddbe302ab6a38e7602da19ba5b034152335ea8b6a --network mainnet",
+      "receipt": {
+        "product": "OrbitReceipt",
+        "version": 3,
+        "policy": {
+          "caps": null,
+          "allowlist": null
+        },
+        "network": "mainnet",
+        "tx_hash": "0699e766fe89ffade3e6ec1ddbe302ab6a38e7602da19ba5b034152335ea8b6a",
+        "ledger": 66030990,
+        "created_at": "2026-12-16T18:37:47Z",
+        "successful": true,
+        "source_account": "GCR3DTLRTT2JDET7VM7XRBMURTLLKD5AAIA33YLG7TXIUS47PHLZOAI2",
+        "fee_charged_stroops": "100",
+        "memo": "RAFC9HG91T51SH0NW7BBCBS3MJ0",
+        "operation_count": 1,
+        "payment_legs": [
+          {
+            "from": "GAXKIZGOZ4QKIHDGCWSJO6FOYIS6U2P4GJNJ6L2MFZ7R7QQJXEONYYVT",
+            "to": "GBQZIOADTIHYU2YFCPZW576PBWLGF3WYI37TCFA7SJ5XMWAYJ6NFKCVA",
+            "amount": "0.5300000",
+            "asset": "USDC",
+            "asset_issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+            "type": "payment",
+            "classification": {
+              "label": "possible_agent",
+              "score": 4,
+              "reasons": [
+                "stablecoin USDC",
+                "micropayment <= 1 stablecoin"
+              ]
+            }
+          }
+        ],
+        "policy_checks": [],
+        "verdict": "SETTLED",
+        "receipt_sha256": "a8839eb3166567462b2e93fba6611532eba4682d4ff284e71590431a16ec70f3"
+      }
+    },
+    {
+      "tx_hash": "adbc6a9aa28e341e6c21e3328e28e13a4dd011b39d301368b43a867be3a0aeb7",
+      "ledger": 66030992,
+      "created_at": "2026-12-16T18:37:57Z",
+      "amount": "5.0000000",
+      "asset": "USDC",
+      "asset_issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+      "payer": "GA5P3TTBD4P57RLR22TJFAATH6FA6WPL3MZI3LNNTCJD7BGBM2DDV2CT",
+      "merchant": "CAMKDKWHLJZG3QMFP2447QWS7EUW2XDCZJZ2HYX2JAT2JI4BM5EJ2SYC",
+      "facilitator": null,
+      "label": "possible_agent",
+      "score": 6,
+      "reasons": [
+        "SEP-41 Soroban transfer",
+        "single transfer leg (x402 exact shape)",
+        "stablecoin USDC"
+      ],
+      "shape": [
+        "merchant is a contract (C) address",
+        "self-sponsored (tx source == payer)"
+      ],
+      "verdict": "SETTLED",
+      "receipt_sha256": "40dbeb6de2970b09c1078727d0702d734badf845304ccf73df2b6d3bf7be0f42",
+      "explorer_url": "https://stellar.expert/explorer/mainnet/tx/adbc6a9aa28e341e6c21e3328e28e13a4dd011b39d301368b43a867be3a0aeb7",
+      "reverify_command": "python3 verifier/orbit_receipt.py adbc6a9aa28e341e6c21e3328e28e13a4dd011b39d301368b43a867be3a0aeb7 --network mainnet",
+      "receipt": {
+        "product": "OrbitReceipt",
+        "version": 3,
+        "policy": {
+          "caps": null,
+          "allowlist": null
+        },
+        "network": "mainnet",
+        "tx_hash": "adbc6a9aa28e341e6c21e3328e28e13a4dd011b39d301368b43a867be3a0aeb7",
+        "ledger": 66030992,
+        "created_at": "2026-12-16T18:37:57Z",
+        "successful": true,
+        "source_account": "GA5P3TTBD4P57RLR22TJFAATH6FA6WPL3MZI3LNNTCJD7BGBM2DDV2CT",
+        "fee_charged_stroops": "6661",
+        "memo": null,
+        "operation_count": 1,
+        "payment_legs": [
+          {
+            "from": "GA5P3TTBD4P57RLR22TJFAATH6FA6WPL3MZI3LNNTCJD7BGBM2DDV2CT",
+            "to": "CAMKDKWHLJZG3QMFP2447QWS7EUW2XDCZJZ2HYX2JAT2JI4BM5EJ2SYC",
+            "amount": "5.0000000",
+            "asset": "USDC",
+            "asset_issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "possible_agent",
+              "score": 6,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "single transfer leg (x402 exact shape)",
+                "stablecoin USDC"
+              ]
+            }
+          }
+        ],
+        "policy_checks": [],
+        "verdict": "SETTLED",
+        "receipt_sha256": "40dbeb6de2970b09c1078727d0702d734badf845304ccf73df2b6d3bf7be0f42"
+      }
+    }
+  ]
+}

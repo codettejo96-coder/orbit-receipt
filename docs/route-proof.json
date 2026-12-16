@@ -1,0 +1,107 @@
+{
+  "verdict": "PAY",
+  "pay_first": "sdf-x402-demo",
+  "plan": {
+    "merchant": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+    "facilitator": "GB7FDKSNH3KPFPP2WKDNYWCLKNZP5V6RJUDXVJIEC4WGCDRWFJWLVOM7",
+    "resource": "https://stellar.org/x402-demo/api/protected/testnet",
+    "price": "0.01",
+    "asset": "USDC",
+    "expected_cost": "0.0166667",
+    "success_prob": 0.6,
+    "max_attempts_in_budget": 5,
+    "idempotency_key": "40ac60819870ed656b66cb8656ed6529",
+    "retry_rule": "same idempotency key; on FAILED receipt, demote merchant and move to next fallback, never re-pay a BOUND receipt"
+  },
+  "fallback_chain": [
+    "expensive-first-listed"
+  ],
+  "ranking": [
+    {
+      "id": "sdf-x402-demo",
+      "resource": "https://stellar.org/x402-demo/api/protected/testnet",
+      "merchant": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+      "facilitator": "GB7FDKSNH3KPFPP2WKDNYWCLKNZP5V6RJUDXVJIEC4WGCDRWFJWLVOM7",
+      "preflight": "GO",
+      "preflight_reasons": [],
+      "warnings": [],
+      "price": "0.01",
+      "asset": "USDC",
+      "success_prob": 0.6,
+      "expected_cost": "0.0166667",
+      "tag_fit": 1.0,
+      "merchant_tier": "ORBIT_BRONZE",
+      "merchant_score": 3.0,
+      "fees_sponsored": true,
+      "latency_ms": null,
+      "route_score": 90.0
+    },
+    {
+      "id": "expensive-first-listed",
+      "resource": "https://example.invalid/pricey",
+      "merchant": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+      "facilitator": null,
+      "preflight": "GO",
+      "preflight_reasons": [],
+      "warnings": [
+        "FEES_NOT_SPONSORED payer also needs XLM for fees"
+      ],
+      "price": "0.04",
+      "asset": "USDC",
+      "success_prob": 0.6,
+      "expected_cost": "0.0666667",
+      "tag_fit": 0.5,
+      "merchant_tier": "ORBIT_BRONZE",
+      "merchant_score": 3.0,
+      "fees_sponsored": false,
+      "latency_ms": null,
+      "route_score": 35.0
+    }
+  ],
+  "rejected": [
+    {
+      "id": "over-cap",
+      "resource": "https://example.invalid/overcap",
+      "merchant": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+      "facilitator": null,
+      "preflight": "NO-GO",
+      "preflight_reasons": [
+        "OVER_CAP 2 USDC > 1"
+      ],
+      "warnings": [],
+      "price": "2",
+      "asset": "USDC",
+      "success_prob": 0.6,
+      "expected_cost": "3.3333333",
+      "tag_fit": 1.0,
+      "merchant_tier": "ORBIT_BRONZE",
+      "merchant_score": 3.0,
+      "fees_sponsored": true,
+      "latency_ms": null
+    }
+  ],
+  "saving": {
+    "vs_blind_first_pay_pct": 75.0,
+    "blind_candidate": "expensive-first-listed"
+  },
+  "motivation": "merchants/facilitators earn routing priority + badge tiers (BRONZE 3 / SILVER 10 / GOLD 25) only from verified BOUND receipts; FAILED/POLICY_BREACH demotes. Correct settlement wins the next transaction.",
+  "learn_rule": "feed every receipt verdict back into history; the next route re-ranks automatically",
+  "reputation": {
+    "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W": {
+      "score": 3.0,
+      "bound": 1,
+      "settled": 0,
+      "failed": 0,
+      "success_prob": 0.6,
+      "tier": "ORBIT_BRONZE"
+    },
+    "GB7FDKSNH3KPFPP2WKDNYWCLKNZP5V6RJUDXVJIEC4WGCDRWFJWLVOM7": {
+      "score": 3.0,
+      "bound": 1,
+      "settled": 0,
+      "failed": 0,
+      "success_prob": 0.6,
+      "tier": "ORBIT_BRONZE"
+    }
+  }
+}
