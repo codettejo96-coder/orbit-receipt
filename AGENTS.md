@@ -7,3 +7,7 @@
 - Observatory: `python3 verifier/observatory.py [--network testnet|mainnet] [--limit N]`
 - Parity test: `node tests/test_web_parity.js`; observatory test: `python3 tests/test_observatory.py`
 - x402 binding tests: `python3 tests/test_x402_binding.py`
+- MCP: `python3 mcp/orbit_receipt_mcp.py` (tools preflight_payment, verify_receipt, bind_x402, observatory_scan)
+- SDK: `verifier/sdk.py` verify_receipt/bind_x402/preflight_payment
+- Facilitator proof: `examples/facilitator-proof/pay.mjs` then `scripts/bind_facilitator_proof.py`; artifact `docs/facilitator-proof.json`
+- Tests: `python3 tests/test_preflight_mcp.py` (4/4), web parity 8/8 incl. BOUND binding

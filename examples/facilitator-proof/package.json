@@ -1,0 +1,10 @@
+{
+  "name": "orbit-receipt-facilitator-proof",
+  "private": true,
+  "type": "module",
+  "description": "Pay SDF's public x402 demo endpoint on Stellar testnet; settlement via third-party facilitator, then OrbitReceipt binds it BOUND.",
+  "dependencies": {
+    "@x402/fetch": "2.34.0",
+    "@x402/stellar": "2.34.0"
+  }
+}

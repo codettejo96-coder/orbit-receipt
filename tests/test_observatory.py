@@ -23,7 +23,7 @@ def test_summarize():
     assert s["payment_legs"] == 3 and s["settled_legs"] == 2 and s["failed_legs"] == 1
     assert s["top_recipients"][0]["account"] == "GMERCH"
     assert s["top_recipients"][0]["payments"] == 2
-    assert abs(s["volume_by_asset"]["USDC"] - 0.03) < 1e-9
+    from decimal import Decimal; assert Decimal(s["volume_by_asset"]["USDC"]) == Decimal("0.03")
     assert s["recent_failures"][0]["tx_hash"] == "ccc"
 
 if __name__ == "__main__":

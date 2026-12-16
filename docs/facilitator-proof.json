@@ -1,0 +1,140 @@
+{
+  "proof": "third-party merchant + third-party facilitator settlement, bound BOUND",
+  "merchant_endpoint": "https://stellar.org/x402-demo/api/protected/testnet",
+  "challenge": {
+    "x402Version": 2,
+    "error": "Payment required",
+    "resource": {
+      "url": "https://stellar.org/x402-demo/api/protected/testnet",
+      "description": "Access to protected content",
+      "mimeType": ""
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "stellar:testnet",
+        "amount": "100000",
+        "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+        "payTo": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "areFeesSponsored": true
+        }
+      }
+    ]
+  },
+  "http_status_after_payment": 200,
+  "settle_response": {
+    "success": true,
+    "payer": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+    "transaction": "56b4a0d246e4095ec5a84eeae12b9106bd13e913f138c22f6a48130772626803",
+    "network": "stellar:testnet"
+  },
+  "receipt": {
+    "product": "OrbitReceipt",
+    "version": 3,
+    "policy": {
+      "caps": null,
+      "allowlist": null
+    },
+    "network": "testnet",
+    "tx_hash": "56b4a0d246e4095ec5a84eeae12b9106bd13e913f138c22f6a48130772626803",
+    "ledger": 6284401,
+    "created_at": "2026-12-16T18:27:39Z",
+    "successful": true,
+    "source_account": "GB7FDKSNH3KPFPP2WKDNYWCLKNZP5V6RJUDXVJIEC4WGCDRWFJWLVOM7",
+    "fee_charged_stroops": "11781",
+    "memo": null,
+    "operation_count": 1,
+    "payment_legs": [
+      {
+        "from": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+        "to": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+        "amount": "0.0100000",
+        "asset": "USDC",
+        "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+        "type": "soroban_transfer",
+        "classification": {
+          "label": "likely_x402",
+          "score": 11,
+          "reasons": [
+            "SEP-41 Soroban transfer",
+            "single transfer leg (x402 exact shape)",
+            "facilitator-sponsored: tx source != payer",
+            "stablecoin USDC",
+            "micropayment <= 1 stablecoin"
+          ]
+        }
+      }
+    ],
+    "policy_checks": [],
+    "verdict": "SETTLED",
+    "receipt_sha256": "53add9325be87c24290e79e4c2a9a550c9cd8f59575d6d483262b42e0f5f5668"
+  },
+  "binding": {
+    "product": "OrbitReceipt x402 binding",
+    "version": 1,
+    "receipt_sha256": "53add9325be87c24290e79e4c2a9a550c9cd8f59575d6d483262b42e0f5f5668",
+    "tx_hash": "56b4a0d246e4095ec5a84eeae12b9106bd13e913f138c22f6a48130772626803",
+    "challenge_sha256": "c32964d781f0b6f70c9d0d8cc44319dfa0e4f9a62736d07739f5d8854733b3be",
+    "resource": {
+      "url": "https://stellar.org/x402-demo/api/protected/testnet",
+      "description": "Access to protected content",
+      "mimeType": ""
+    },
+    "requirements": {
+      "scheme": "exact",
+      "network": "stellar:testnet",
+      "amount": "100000",
+      "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "payTo": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "areFeesSponsored": true
+      }
+    },
+    "matched_leg": {
+      "from": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+      "to": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+      "type": "soroban_transfer",
+      "classification": {
+        "label": "likely_x402",
+        "score": 11,
+        "reasons": [
+          "SEP-41 Soroban transfer",
+          "single transfer leg (x402 exact shape)",
+          "facilitator-sponsored: tx source != payer",
+          "stablecoin USDC",
+          "micropayment <= 1 stablecoin"
+        ]
+      }
+    },
+    "checks": [],
+    "checks_passed": [
+      "SCHEME_EXACT",
+      "NETWORK_MATCH",
+      "SETTLED_ON_LEDGER",
+      "PAYTO_MATCH",
+      "AMOUNT_EXACT_ATOMIC",
+      "ASSET_SAC_KNOWN_ISSUER_MATCH"
+    ],
+    "verdict": "BOUND",
+    "binding_sha256": "9a7f28bd29d436a7d6d16ff140380c6555043dab5989eb68e1ef0b433fb56fde"
+  },
+  "anchor_tx": "75f08ba135dc600d1291f2d4974fb631f7abacbc6552a25dc5d27f4af838ce58",
+  "anchor_ledger": 6284485,
+  "anchor_readback": {
+    "anchored_at": 1797446079,
+    "ledger": 6284401,
+    "reporter": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+    "tx_hash": "56b4a0d246e4095ec5a84eeae12b9106bd13e913f138c22f6a48130772626803",
+    "verdict": 0,
+    "verdict_label": "SETTLED",
+    "last_modified_ledger": 6284485,
+    "contract": "CCGDKDJXRD2LNRGT2SJ6R7DXZNEMLHOAXTW36QL7DO6IGMLDN32I53UC"
+  },
+  "honest_scope": "Merchant is SDF's public x402 demo endpoint and settlement was submitted/sponsored by its facilitator (tx source != payer). We only signed the auth entry and verified + anchored the result."
+}

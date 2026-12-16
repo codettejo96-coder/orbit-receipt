@@ -7,6 +7,7 @@ and emits a canonical JSON receipt whose SHA-256 can be anchored in the
 Soroban receipt-anchor contract. No keys, no custody, read-only.
 """
 import argparse, base64, binascii, hashlib, json, struct, sys, urllib.request, urllib.error
+from decimal import Decimal, InvalidOperation
 
 HORIZON = {
     "testnet": "https://horizon-testnet.stellar.org",
@@ -65,7 +66,7 @@ def classify_leg(leg, op_source=None, legs_in_tx=1):
     transfer(from,to,amount) auth entry; facilitator is tx source and pays
     the fee, so source != payer. Honest label, never proof."""
     score, reasons = 0, []
-    amt = float(leg["amount"]) if leg.get("amount") is not None else None
+    amt = Decimal(str(leg["amount"])) if leg.get("amount") is not None else None
     if leg.get("type") == "soroban_transfer":
         score += 2; reasons.append("SEP-41 Soroban transfer")
         if legs_in_tx == 1:
@@ -85,13 +86,24 @@ def parse_caps(cap=None, cap_specs=None):
     """--cap N = legacy all-asset cap; --cap-asset USDC:1 repeatable."""
     caps = {}
     if cap is not None:
-        caps["*"] = cap
+        caps["*"] = Decimal(str(cap))
     for spec in cap_specs or []:
         asset, _, amount = spec.partition(":")
         if not asset or not amount:
             raise ValueError(f"bad --cap-asset {spec!r}, want ASSET:AMOUNT")
-        caps[asset.upper()] = float(amount)
+        caps[asset.upper()] = Decimal(amount)
     return caps or None
+
+def cap_str(d):
+    """Canonical cap string, byte-stable with legacy receipts: Decimal
+    internally (no float money), rendered like the old float str()."""
+    d = Decimal(str(d)).normalize()
+    if d == d.to_integral_value():
+        return f"{d:.1f}"
+    if abs(d) < Decimal("0.0001"):
+        mant, _, exp = format(d, "e").partition("e")
+        return f"{mant}e-{abs(int(exp)):02d}"
+    return format(d, "f")
 
 def _xdr_u32(n): return struct.pack(">I", n)
 def _xdr_bytes(b):
@@ -189,8 +201,8 @@ def build_receipt(network, tx_hash, cap=None, allowlist=None, cap_specs=None):
             if leg["amount"] is None:
                 continue
             limit = caps.get(leg["asset"], caps.get("*"))
-            if limit is not None and float(leg["amount"]) > limit:
-                checks.append(f"OVER_CAP {leg['amount']} {leg['asset']} > {limit} {leg['asset']}")
+            if limit is not None and Decimal(str(leg["amount"])) > limit:
+                checks.append(f"OVER_CAP {leg['amount']} {leg['asset']} > {cap_str(limit)} {leg['asset']}")
                 verdict = "POLICY_BREACH"
     if allowlist and tx.get("successful"):
         for leg in legs:
@@ -204,7 +216,7 @@ def build_receipt(network, tx_hash, cap=None, allowlist=None, cap_specs=None):
     receipt = {
         "product": "OrbitReceipt",
         "version": 3,
-        "policy": {"caps": {k: str(v) for k, v in sorted(caps.items())} if caps else None, "allowlist": sorted(allowlist) if allowlist else None},
+        "policy": {"caps": {k: cap_str(v) for k, v in sorted(caps.items())} if caps else None, "allowlist": sorted(allowlist) if allowlist else None},
         "network": network,
         "tx_hash": tx_hash,
         "ledger": tx.get("ledger"),
@@ -226,7 +238,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("tx_hash")
     ap.add_argument("--network", choices=HORIZON, default="testnet")
-    ap.add_argument("--cap", type=float, default=None, help="legacy per-leg cap for every asset")
+    ap.add_argument("--cap", type=Decimal, default=None, help="legacy per-leg cap for every asset")
     ap.add_argument("--cap-asset", action="append", default=None, metavar="ASSET:AMOUNT",
                     help="asset-aware cap, repeatable, e.g. --cap-asset USDC:1 --cap-asset XLM:5")
     ap.add_argument("--read-anchor", action="store_true",
@@ -244,6 +256,7 @@ def main():
         from x402_binding import bind
         with open(args.x402_challenge) as f:
             challenge = json.load(f)
+        challenge = challenge.get("challenge") or challenge
         accepts = challenge.get("accepts") or [challenge]
         resource = challenge.get("resource")
         # pick the Stellar exact requirement if several are offered

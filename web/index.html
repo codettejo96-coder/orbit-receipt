@@ -5,73 +5,116 @@
 body{font-family:ui-monospace,Menlo,monospace;background:#0b0e14;color:#e6e6e6;margin:0;padding:2rem}
 main{max-width:860px;margin:auto}h1{font-size:2.2rem;margin:.2em 0}.sub{color:#9fb3c8}
 .card{background:#131926;border:1px solid #26334d;border-radius:14px;padding:1.2rem;margin:1rem 0}
+.proof{border-color:#ffd166;background:linear-gradient(160deg,#1a2138,#131926)}
 input,select,button{font:inherit;padding:.7rem;border-radius:8px;border:1px solid #33415e;background:#0b0e14;color:#e6e6e6}
 input{width:100%;box-sizing:border-box}button{background:#ffd166;color:#111;font-weight:700;cursor:pointer;border:0}
-.verdict{font-size:1.6rem;font-weight:800}.SETTLED{color:#7bf1a8}.FAILED,.POLICY_BREACH{color:#ff7b7b}
+button.ghost{background:#26334d;color:#e6e6e6}
+.verdict{font-size:1.6rem;font-weight:800}.SETTLED,.BOUND,.GO{color:#7bf1a8}.FAILED,.POLICY_BREACH,.MISMATCH{color:#ff7b7b}
 pre{white-space:pre-wrap;word-break:break-all;color:#c9d6e8}.row{display:flex;gap:.6rem;flex-wrap:wrap}.row>*{flex:1}
 table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:.35rem;border-bottom:1px solid #26334d;text-align:left;word-break:break-all}
-a{color:#ffd166;cursor:pointer}
+a{color:#ffd166;cursor:pointer}code{word-break:break-all}.big{font-size:1.25rem;font-weight:800}
 </style></head><body><main>
 <p class="sub">STELLAR HACKS: FULL ORBIT · AGENT PAYMENTS OBSERVATORY</p>
 <h1>OrbitReceipt</h1>
-<section><h2>Closed x402 loop proof</h2><p>HTTP 402 challenge &rarr; SEP-41 payment &rarr; endpoint verifies <b>BOUND</b> before serving &rarr; binding anchored on Soroban.</p><p>Payment tx <code>2f3316633ebb88d241a4e6ac5ed833768ffc0c856ceb6ec7c75a7fd10c03a67a</code> (ledger 6284330)<br>Anchor tx <code>9877f26fb020820287e69a32ad7ac21b75576ba36261050699fd72d5e1e06403</code> (ledger 6284332)<br>Binding <code>01d8cba42b3c8dd65182d3556423507f42c7656332ca114ea04e313d5bfa955a</code> verdict <b>BOUND</b></p></section>
+<p class="sub">Agents got wallets. Nobody got receipts. OrbitReceipt is the public observatory + receipt verifier for x402 agent payments on Stellar: preflight GO/NO-GO before an agent pays, a human verdict after it settles, and a BOUND proof of <em>what was bought</em> — anchored on Soroban so nobody can rewrite it later.</p>
 
-<p class="sub">Agents got wallets. Nobody got receipts. Paste any Stellar transaction hash — get a human verdict: who paid whom, how much, settled or failed, inside policy or breached. Anchor the receipt hash on Soroban so nobody can rewrite it later. The receipt hash below is byte-identical to the CLI's.</p>
+<div class="card proof">
+<h2>Proof in 30 seconds — third-party facilitator settlement, BOUND</h2>
+<p class="big">SDF demo endpoint charged 0.01 USDC &rarr; its facilitator settled on-chain &rarr; OrbitReceipt: <span class="BOUND">BOUND</span></p>
+<p>Merchant <code>stellar.org/x402-demo</code> (third party) · facilitator submitted + sponsored the fee (tx source <code>GB7FDKSN…LVOM7</code> &ne; payer) · we only signed the auth entry.<br>
+Payment tx <code>56b4a0d246e4095ec5a84eeae12b9106bd13e913f138c22f6a48130772626803</code> (ledger 6284401, classified <b>likely_x402</b>)<br>
+Binding <code>9a7f28bd29d436a7d6d16ff140380c6555043dab5989eb68e1ef0b433fb56fde</code> anchored tx <code>75f08ba135dc600d1291f2d4974fb631f7abacbc6552a25dc5d27f4af838ce58</code></p>
+<div class="row"><button id="bound">Re-verify BOUND live in your browser</button>
+<button class="ghost" id="breach">Try POLICY_BREACH (cap 5 on a 10 XLM settlement)</button></div>
+<div id="boundout" style="margin-top:1rem"><span class="sub">Runs automatically below — no clone needed.</span></div>
+</div>
+
 <div class="card">
 <label>Transaction hash</label>
-<input id="hash" value="0df975d23aa4540df8f62f797e40d260b09ab490ae8eb9c12084e87cf0192cbe">
+<input id="hash" value="56b4a0d246e4095ec5a84eeae12b9106bd13e913f138c22f6a48130772626803">
 <div class="row" style="margin-top:.6rem">
 <select id="net"><option value="testnet">Testnet</option><option value="mainnet">Mainnet</option></select>
 <input id="cap" placeholder="Caps: 5 or USDC:1,XLM:5 (optional)">
 <button id="go">Verify receipt</button></div>
 </div>
-<div class="card" id="out"><span class="sub">Verdict appears here. Try the sample: a real testnet Soroban settlement of 10 XLM — set cap 5 and watch it flag POLICY_BREACH.</span></div>
+<div class="card" id="out"><span class="sub">Verdict appears here.</span></div>
 <div class="card">
 <h2>Observatory — who is getting paid right now?</h2>
-<p class="sub">Live scan of the 200 most recent Horizon operations: top recipients (facilitators/merchants), top payers (agents), settled vs failed, volume per asset. Click any settlement to verify its receipt.</p>
+<p class="sub">Live scan of the 200 most recent Horizon operations: top recipients (facilitators/merchants), top payers (agents), settled vs failed, likely-x402 signal split. Click any settlement to verify its receipt. Auto-runs on load.</p>
 <button id="scan">Scan recent payments</button>
-<div id="obs" style="margin-top:1rem"><span class="sub">No scan yet.</span></div>
+<div id="obs" style="margin-top:1rem"><span class="sub">Scanning…</span></div>
 </div>
-<p class="sub">Read-only. No keys, no custody. Data: Horizon. Receipt hash anchored in the Soroban receipt-anchor contract <code>CCGDKDJXRD2LNRGT2SJ6R7DXZNEMLHOAXTW36QL7DO6IGMLDN32I53UC</code> (testnet).</p>
+<p class="sub">Read-only. No keys, no custody. Data: Horizon. Receipt hash anchored in the Soroban receipt-anchor contract <code>CCGDKDJXRD2LNRGT2SJ6R7DXZNEMLHOAXTW36QL7DO6IGMLDN32I53UC</code> (testnet). Web receipt + binding hashes are byte-identical to the CLI's.</p>
 </main>
 <script src="app.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const FACILITATOR_TX="56b4a0d246e4095ec5a84eeae12b9106bd13e913f138c22f6a48130772626803";
+const CHALLENGE={resource:{url:"https://stellar.org/x402-demo/api/protected/testnet",description:"Access to protected content",mimeType:""},
+ accepts:[{scheme:"exact",network:"stellar:testnet",amount:"100000",
+  asset:"CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+  payTo:"GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+  maxTimeoutSeconds:300,extra:{areFeesSponsored:true}}]};
+async function fetchReceipt(net,h,cap,capSpecs){
+ const tx=await (await fetch(`${HORIZON[net]}/transactions/${h}`)).json();
+ if(tx.status&&tx.status!==200)throw new Error("Horizon HTTP "+tx.status);
+ const ops=(await (await fetch(`${HORIZON[net]}/transactions/${h}/operations?limit=200`)).json())._embedded.records;
+ const receipt=buildReceipt(net,h,tx,ops,cap,null,capSpecs);
+ receipt.receipt_sha256=await sha256Hex(canonical(receipt));
+ return receipt;
+}
+async function verifyBound(){
+ $("boundout").textContent="Fetching settlement from Horizon…";
+ try{
+  const receipt=await fetchReceipt("testnet",FACILITATOR_TX,null,null);
+  const binding=await bindX402(receipt,CHALLENGE.accepts[0],CHALLENGE.resource);
+  const leg=receipt.payment_legs[0];
+  $("boundout").innerHTML=`<div class="verdict ${binding.verdict}">${esc(binding.verdict)}</div>
+   <p>${esc(leg.amount)} ${esc(leg.asset)} · payer <code>${esc(leg.from)}</code> &rarr; merchant <code>${esc(leg.to)}</code><br>
+   facilitator (tx source) <code>${esc(receipt.source_account)}</code> · classification <b>${esc(leg.classification.label)}</b> (${esc(leg.classification.reasons.join("; "))})<br>
+   binding_sha256 <code>${esc(binding.binding_sha256)}</code></p><div id="banchor">Checking anchor read-back…</div>`;
+  try{
+   const a=await readAnchor("testnet",binding.binding_sha256);
+   $("banchor").innerHTML=a?`<p><b>Anchored on Soroban</b> — verdict ${esc(a.verdict_label)}, payment ledger ${esc(a.ledger)}, reporter <code>${esc(a.reporter)}</code></p>`
+    :'<p class="sub">Anchor not found.</p>';
+  }catch(e){$("banchor").textContent="Anchor read-back failed: "+e.message}
+ }catch(e){$("boundout").textContent="Could not verify: "+e.message}
+}
 async function verify(){
  const net=$("net").value,h=$("hash").value.trim();
  const capRaw=$("cap").value.trim();
  const capSpecs=capRaw.includes(":")?capRaw.split(",").map(x=>x.trim()):null;
- const cap=capRaw===""||capSpecs?null:parseFloat(capRaw);
+ const cap=capRaw===""||capSpecs?null:capRaw; // string -> BigInt stroops in app.js
  $("out").textContent="Fetching from Horizon…";
  try{
-  const tx=await (await fetch(`${HORIZON[net]}/transactions/${h}`)).json();
-  if(tx.status&&tx.status!==200)throw new Error("Horizon HTTP "+tx.status);
-  const ops=(await (await fetch(`${HORIZON[net]}/transactions/${h}/operations?limit=200`)).json())._embedded.records;
-  const receipt=buildReceipt(net,h,tx,ops,cap,null,capSpecs);
-  receipt.receipt_sha256=await sha256Hex(canonical(receipt));
-  let anchorHtml='<p class="sub">Checking Soroban anchor read-back…</p>';
-  $("out").innerHTML=`<div class="verdict ${receipt.verdict}">${receipt.verdict}</div><pre>${JSON.stringify(receipt,null,2)}</pre><div id="anchor">${anchorHtml}</div>`;
+  const receipt=await fetchReceipt(net,h,cap,capSpecs);
+  $("out").innerHTML=`<div class="verdict ${esc(receipt.verdict)}">${esc(receipt.verdict)}</div><pre>${esc(JSON.stringify(receipt,null,2))}</pre><div id="anchor">Checking Soroban anchor read-back…</div>`;
   try{
     const a=await readAnchor(net,receipt.receipt_sha256);
-    $("anchor").innerHTML=a?`<p><b>Anchored on Soroban</b> — verdict ${a.verdict_label}, ledger ${a.ledger}, anchored_at ${a.anchored_at}, reporter ${a.reporter}</p>`
+    $("anchor").innerHTML=a?`<p><b>Anchored on Soroban</b> — verdict ${esc(a.verdict_label)}, ledger ${esc(a.ledger)}, anchored_at ${esc(a.anchored_at)}, reporter <code>${esc(a.reporter)}</code></p>`
       :'<p class="sub">Not anchored yet for this receipt hash + policy. Anchor it with scripts/anchor_receipt.py.</p>';
   }catch(e){$("anchor").textContent="Anchor read-back failed: "+e.message}
  }catch(e){$("out").textContent="Could not verify: "+e.message+" (check network + hash)"}
 }
-$("go").onclick=verify;
-$("scan").onclick=async()=>{
+async function scan(){
  const net=$("net").value;$("obs").textContent="Scanning Horizon…";
  try{
   const ops=(await (await fetch(`${HORIZON[net]}/operations?order=desc&limit=200&include_failed=true`)).json())._embedded.records;
   const s=summarize(ops);
-  const rows=a=>a.map(r=>`<tr><td>${r.account}</td><td>${r.payments}</td><td>${JSON.stringify(r.volume||"")}</td></tr>`).join("");
-  const recent=s.recent_settlements.map(l=>`<tr><td><a data-hash="${l.tx_hash}">${(l.tx_hash||"").slice(0,12)}…</a></td><td>${l.amount} ${l.asset}</td><td>${l.to||""}</td></tr>`).join("");
-  $("obs").innerHTML=`<p><b>Agent signal:</b> ${s.agent_signal.likely_x402_legs} likely x402 · ${s.agent_signal.possible_agent_legs} possible agent · ${s.agent_signal.other_legs} other. <span class="sub">${s.agent_signal.note}</span></p>
-  <p><b>${s.payment_legs}</b> payment legs in ${s.operations_scanned} ops · settled ${s.settled_legs} · failed ${s.failed_legs} (${(s.failure_rate*100).toFixed(1)}%) · volume ${JSON.stringify(s.volume_by_asset)}</p>
-  <h3>Top facilitators (likely x402)</h3><table><tr><th>Account</th><th>Settlements</th></tr>${s.agent_signal.top_facilitators.map(r=>`<tr><td>${r.account}</td><td>${r.settlements}</td></tr>`).join('')}</table><h3>Top recipients</h3><table><tr><th>Account</th><th>Payments</th><th>Volume</th></tr>${rows(s.top_recipients)}</table>
+  const rows=a=>a.map(r=>`<tr><td>${esc(r.account)}</td><td>${esc(r.payments)}</td><td>${esc(JSON.stringify(r.volume||""))}</td></tr>`).join("");
+  const recent=s.recent_settlements.map(l=>`<tr><td><a data-hash="${esc(l.tx_hash)}">${esc((l.tx_hash||"").slice(0,12))}…</a></td><td>${esc(l.amount)} ${esc(l.asset)}</td><td>${esc(l.to||"")}</td></tr>`).join("");
+  $("obs").innerHTML=`<p><b>Agent signal:</b> ${s.agent_signal.likely_x402_legs} likely x402 · ${s.agent_signal.possible_agent_legs} possible agent · ${s.agent_signal.other_legs} other. <span class="sub">${esc(s.agent_signal.note)}</span></p>
+  <p><b>${s.payment_legs}</b> payment legs in ${s.operations_scanned} ops · settled ${s.settled_legs} · failed ${s.failed_legs} (${(s.failure_rate*100).toFixed(1)}%) · volume ${esc(JSON.stringify(s.volume_by_asset))}</p>
+  <h3>Top facilitators (likely x402)</h3><table><tr><th>Account</th><th>Settlements</th></tr>${s.agent_signal.top_facilitators.map(r=>`<tr><td>${esc(r.account)}</td><td>${esc(r.settlements)}</td></tr>`).join('')}</table><h3>Top recipients</h3><table><tr><th>Account</th><th>Payments</th><th>Volume</th></tr>${rows(s.top_recipients)}</table>
   <h3>Top payers</h3><table><tr><th>Account</th><th>Payments</th><th></th></tr>${rows(s.top_payers)}</table>
   <h3>Recent settlements (click to verify)</h3><table><tr><th>Tx</th><th>Amount</th><th>To</th></tr>${recent}</table>`;
   document.querySelectorAll("[data-hash]").forEach(a=>a.onclick=()=>{$("hash").value=a.dataset.hash;verify();window.scrollTo(0,0)});
  }catch(e){$("obs").textContent="Scan failed: "+e.message}
-};
+}
+$("go").onclick=verify;
+$("scan").onclick=scan;
+$("bound").onclick=verifyBound;
+$("breach").onclick=()=>{$("hash").value="0df975d23aa4540df8f62f797e40d260b09ab490ae8eb9c12084e87cf0192cbe";$("cap").value="5";$("net").value="testnet";verify();$("out").scrollIntoView()};
+verifyBound(); verify(); scan();
 </script></body></html>

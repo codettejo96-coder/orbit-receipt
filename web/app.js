@@ -32,8 +32,28 @@ function paymentLegs(ops) {
 // receipt, and JS String(5) === "5" while Python str(5.0) === "5.0".
 function pyFloatStr(x) {
   if (Number.isInteger(x)) return x.toFixed(1);
-  // Python str(1e-07) === "1e-07"; JS String(1e-7) === "1e-7" — pad exponent.
   return String(x).replace(/e([+-])(\d)$/, "e$10$2");
+}
+// Money is integer stroops (BigInt), never float. Horizon amounts are
+// decimal strings with <=7 places; caps likewise.
+function toStroops(v) {
+  if (v === null || v === undefined) return null;
+  const m = String(v).trim().match(/^(-?)(\d+)(?:\.(\d{1,7}))?$/);
+  if (!m) return null;
+  const n = BigInt(m[2]) * 10000000n + BigInt((m[3] || "").padEnd(7, "0"));
+  return m[1] ? -n : n;
+}
+function stroopsStr(n) { // fixed 7dp, mirrors Python Decimal sum rendering
+  const neg = n < 0n, a = neg ? -n : n;
+  return (neg ? "-" : "") + (a / 10000000n) + "." + String(a % 10000000n).padStart(7, "0");
+}
+function capStr(n) { // legacy canonical cap string: 5 -> "5.0", 1 stroop -> "1e-07"
+  if (n % 10000000n === 0n) return (n / 10000000n) + ".0";
+  if (n > 0n && n < 1000n) {
+    const digits = String(n).replace(/0+$/, "");
+    return (digits.length > 1 ? digits[0] + "." + digits.slice(1) : digits) + "e-07";
+  }
+  return stroopsStr(n).replace(/0+$/, "").replace(/\.$/, ".0");
 }
 // Python json.dumps default ensure_ascii=True escapes non-ASCII as \uXXXX.
 function pyJsonString(s) {
@@ -47,7 +67,7 @@ const SOROBAN_RPC = { testnet: "https://soroban-testnet.stellar.org", mainnet: "
 
 function classifyLeg(leg, opSource, legsInTx) {
   let score = 0; const reasons = [];
-  const amt = leg.amount !== null && leg.amount !== undefined ? parseFloat(leg.amount) : null;
+  const amt = toStroops(leg.amount);
   if (leg.type === "soroban_transfer") {
     score += 2; reasons.push("SEP-41 Soroban transfer");
     if (legsInTx === 1) { score += 2; reasons.push("single transfer leg (x402 exact shape)"); }
@@ -55,8 +75,8 @@ function classifyLeg(leg, opSource, legsInTx) {
   }
   if (STABLECOINS.has(leg.asset)) {
     score += 2; reasons.push(`stablecoin ${leg.asset}`);
-    if (amt !== null && amt > 0 && amt <= 1) { score += 2; reasons.push("micropayment <= 1 stablecoin"); }
-  } else if (leg.asset === "XLM" && amt !== null && amt > 0 && amt <= 5) {
+    if (amt !== null && amt > 0n && amt <= 10000000n) { score += 2; reasons.push("micropayment <= 1 stablecoin"); }
+  } else if (leg.asset === "XLM" && amt !== null && amt > 0n && amt <= 50000000n) {
     score += 1; reasons.push("small XLM payment");
   }
   return { label: score >= 9 ? "likely_x402" : score >= 4 ? "possible_agent" : "other", score, reasons };
@@ -64,11 +84,11 @@ function classifyLeg(leg, opSource, legsInTx) {
 
 function parseCaps(cap, capSpecs) {
   const caps = {};
-  if (cap !== null && cap !== undefined && !Number.isNaN(cap)) caps["*"] = cap;
+  if (cap !== null && cap !== undefined && cap !== "") caps["*"] = toStroops(cap);
   for (const spec of capSpecs || []) {
     const i = spec.indexOf(":");
     if (i < 1) throw new Error(`bad cap ${spec}, want ASSET:AMOUNT`);
-    caps[spec.slice(0, i).toUpperCase()] = parseFloat(spec.slice(i + 1));
+    caps[spec.slice(0, i).toUpperCase()] = toStroops(spec.slice(i + 1));
   }
   return Object.keys(caps).length ? caps : null;
 }
@@ -148,8 +168,8 @@ function buildReceipt(network, txHash, tx, ops, cap, allowlist, capSpecs) {
     for (const leg of legs) {
       if (leg.amount === null) continue;
       const limit = caps[leg.asset] !== undefined ? caps[leg.asset] : caps["*"];
-      if (limit !== undefined && parseFloat(leg.amount) > limit) {
-        checks.push(`OVER_CAP ${leg.amount} ${leg.asset} > ${pyFloatStr(limit)} ${leg.asset}`);
+      if (limit !== undefined && limit !== null && toStroops(leg.amount) > limit) {
+        checks.push(`OVER_CAP ${leg.amount} ${leg.asset} > ${capStr(limit)} ${leg.asset}`);
         verdict = "POLICY_BREACH";
       }
     }
@@ -168,7 +188,7 @@ function buildReceipt(network, txHash, tx, ops, cap, allowlist, capSpecs) {
   }
   return {
     product: "OrbitReceipt", version: 3,
-    policy: { caps: caps ? Object.fromEntries(Object.entries(caps).sort().map(([k, v]) => [k, pyFloatStr(v)])) : null,
+    policy: { caps: caps ? Object.fromEntries(Object.entries(caps).sort().map(([k, v]) => [k, capStr(v)])) : null,
               allowlist: allowlist && allowlist.length ? [...allowlist].sort() : null },
     network, tx_hash: txHash,
     ledger: tx.ledger ?? null, created_at: tx.created_at ?? null,
@@ -208,10 +228,10 @@ function summarize(ops) {
   const volume = {}, recipients = {}, payers = {}, recipVol = {};
   for (const leg of legs) {
     if (!leg.successful) continue;
-    const amt = parseFloat(leg.amount);
-    volume[leg.asset] = (volume[leg.asset] || 0) + amt;
+    const amt = toStroops(leg.amount) || 0n;
+    volume[leg.asset] = (volume[leg.asset] || 0n) + amt;
     if (leg.to) { recipients[leg.to] = (recipients[leg.to] || 0) + 1;
-      const k = leg.to + "|" + leg.asset; recipVol[k] = (recipVol[k] || 0) + amt; }
+      const k = leg.to + "|" + leg.asset; recipVol[k] = (recipVol[k] || 0n) + amt; }
     if (leg.from) payers[leg.from] = (payers[leg.from] || 0) + 1;
   }
   const top = (obj, n) => Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, n);
@@ -219,12 +239,12 @@ function summarize(ops) {
     operations_scanned: ops.length, payment_legs: legs.length,
     settled_legs: settled, failed_legs: failed,
     failure_rate: legs.length ? Math.round(failed / legs.length * 10000) / 10000 : 0,
-    volume_by_asset: volume,
+    volume_by_asset: Object.fromEntries(Object.entries(volume).map(([a, v]) => [a, stroopsStr(v)])),
     top_recipients: top(recipients, 10).map(([account, payments]) => ({
       account, payments,
       volume: Object.fromEntries(Object.entries(recipVol)
         .filter(([k]) => k.startsWith(account + "|"))
-        .map(([k, v]) => [k.split("|")[1], Math.round(v * 1e7) / 1e7])) })),
+        .map(([k, v]) => [k.split("|")[1], stroopsStr(v)])) })),
     top_payers: top(payers, 10).map(([account, payments]) => ({ account, payments })),
     recent_settlements: legs.filter(l => l.successful).slice(0, 10),
     recent_failures: legs.filter(l => !l.successful).slice(0, 10),
@@ -242,5 +262,64 @@ function summarize(ops) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { HORIZON, paymentLegs, buildReceipt, canonical, summarize, pyFloatStr, pyJsonString, classifyLeg, parseCaps, anchorLedgerKey, parseAnchorValue, readAnchor, ANCHOR_CONTRACT };
+  module.exports = { HORIZON, paymentLegs, buildReceipt, canonical, summarize, pyFloatStr, toStroops, capStr, pyJsonString, classifyLeg, parseCaps, anchorLedgerKey, parseAnchorValue, readAnchor, ANCHOR_CONTRACT };
 }
+
+// --- x402 binding — mirrors verifier/x402_binding.py bind() exactly ---
+const KNOWN_SAC = {
+  "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA": ["USDC", "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"],
+  "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75": ["USDC", "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"],
+  "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC": ["XLM", null],
+};
+function legAtomic(amountStr, decimals = 7) {
+  const [i, f = ""] = String(amountStr).split(".");
+  return BigInt(i) * 10n ** BigInt(decimals) + BigInt((f + "0".repeat(decimals)).slice(0, decimals) || "0");
+}
+function atomicHuman(atomicStr, decimals = 7) { // Python Decimal str: 100000/10^7 = 0.01
+  const a = BigInt(atomicStr), d = 10n ** BigInt(decimals);
+  const i = a / d; let f = String(a % d).padStart(decimals, "0").replace(/0+$/, "");
+  return f ? `${i}.${f}` : `${i}`;
+}
+async function bindX402(receipt, requirements, resource = null) {
+  const checks = []; const passed = []; let assetUnverified = false;
+  if (requirements.scheme !== "exact") checks.push(`UNSUPPORTED_SCHEME ${requirements.scheme}`); else passed.push("SCHEME_EXACT");
+  const wantNet = { testnet: "stellar:testnet", mainnet: "stellar:pubnet" }[receipt.network];
+  if (requirements.network !== wantNet) checks.push(`NETWORK_MISMATCH ${requirements.network} != ${wantNet}`); else passed.push("NETWORK_MATCH");
+  if (!["SETTLED", "POLICY_BREACH"].includes(receipt.verdict)) checks.push(`NOT_SETTLED verdict=${receipt.verdict}`); else passed.push("SETTLED_ON_LEDGER");
+  let wantAtomic = null;
+  try { wantAtomic = BigInt(requirements.amount); } catch { checks.push("BAD_AMOUNT in requirements"); }
+  const payTo = requirements.payTo, asset = requirements.asset || "";
+  let matched = null;
+  for (const leg of receipt.payment_legs || []) {
+    if (leg.amount === null || leg.to !== payTo) continue;
+    if (wantAtomic !== null && legAtomic(leg.amount) !== wantAtomic) continue;
+    matched = leg; break;
+  }
+  if (!matched) {
+    checks.push(`NO_LEG_MATCHES payTo=${payTo} amount=${wantAtomic !== null ? atomicHuman(requirements.amount) : "None"}`);
+  } else if (true) { passed.push("PAYTO_MATCH", "AMOUNT_EXACT_ATOMIC"); if (asset.startsWith("C") && asset.length === 56) {
+    const known = KNOWN_SAC[asset];
+    if (!known) { assetUnverified = true;
+      checks.push("ASSET_CONTRACT_UNVERIFIED Horizon leg has no SAC id; supply asset_contract_map"); }
+    else {
+      if (known[0] !== matched.asset) checks.push(`ASSET_MISMATCH ${known[0]} != ${matched.asset}`);
+      else if (known[1] && matched.asset_issuer && matched.asset_issuer !== known[1])
+        checks.push(`ASSET_ISSUER_MISMATCH ${known[1]} != ${matched.asset_issuer}`);
+      else passed.push("ASSET_SAC_KNOWN_ISSUER_MATCH");
+    }
+  } else if (asset && asset !== matched.asset) {
+    checks.push(`ASSET_MISMATCH ${asset} != ${matched.asset}`);
+  } else if (asset) passed.push("ASSET_MATCH");
+  }
+  const hard = checks.filter(c => !c.startsWith("ASSET_CONTRACT_UNVERIFIED"));
+  const verdict = hard.length ? "MISMATCH" : assetUnverified ? "BOUND_ASSET_UNVERIFIED" : "BOUND";
+  const binding = {
+    product: "OrbitReceipt x402 binding", version: 1,
+    receipt_sha256: receipt.receipt_sha256 || null, tx_hash: receipt.tx_hash,
+    challenge_sha256: await sha256Hex(canonical(resource ? { resource, requirements } : requirements)),
+    resource, requirements, matched_leg: matched, checks, checks_passed: passed, verdict,
+  };
+  binding.binding_sha256 = await sha256Hex(canonical(binding));
+  return binding;
+}
+if (typeof module !== "undefined") module.exports.bindX402 = bindX402;

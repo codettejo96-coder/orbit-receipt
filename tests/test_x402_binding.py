@@ -34,6 +34,14 @@ def test_sac_contract_asset_unverified_not_claimed():
     b2 = bind(RECEIPT, dict(REQ, asset=sac), RES, asset_contract_map={sac: "USDC"})
     assert b2["verdict"] == "BOUND", b2
 
+def test_known_testnet_usdc_sac_bound_with_issuer():
+    sac = "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+    r = dict(RECEIPT, payment_legs=[dict(RECEIPT["payment_legs"][0],
+        asset_issuer="GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5")])
+    assert bind(r, dict(REQ, asset=sac), RES)["verdict"] == "BOUND"
+    bad = dict(RECEIPT, payment_legs=[dict(RECEIPT["payment_legs"][0], asset_issuer="GFAKE")])
+    assert bind(bad, dict(REQ, asset=sac), RES)["verdict"] == "MISMATCH"
+
 def test_failed_receipt_not_bound_and_hash_stable():
     r = dict(RECEIPT, verdict="FAILED")
     assert bind(r, REQ, RES)["verdict"] == "MISMATCH"
@@ -43,4 +51,4 @@ if __name__ == "__main__":
     for name, fn in sorted(list(globals().items())):
         if name.startswith("test_"):
             fn(); print("PASS", name)
-    print("6/6 PASS")
+    print("7/7 PASS")

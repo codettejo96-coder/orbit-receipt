@@ -21,6 +21,19 @@ from decimal import Decimal
 
 NETWORK_MAP = {"testnet": "stellar:testnet", "mainnet": "stellar:pubnet"}
 
+# Well-known SAC contract ids -> (asset code, issuer). Sources: Stellar
+# developer docs "x402 on Stellar" (testnet USDC) and the x402 Stellar
+# exact-scheme examples (mainnet USDC, native SAC). A caller-supplied
+# asset_contract_map overrides these; unknown SAC ids stay UNVERIFIED.
+KNOWN_SAC = {
+    "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA":
+        ("USDC", "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"),
+    "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75":
+        ("USDC", "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"),
+    "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC":
+        ("XLM", None),
+}
+
 
 def canonical(obj) -> bytes:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"),
@@ -40,14 +53,20 @@ def bind(receipt: dict, requirements: dict, resource: dict | None = None,
     per-check results and a binding_sha256 over (receipt, challenge, verdict).
     Exact scheme: settled amount must EQUAL the authorized amount.
     """
-    checks, asset_unverified = [], False
+    checks, passed, asset_unverified = [], [], False
     if requirements.get("scheme") != "exact":
         checks.append(f"UNSUPPORTED_SCHEME {requirements.get('scheme')}")
+    else:
+        passed.append("SCHEME_EXACT")
     want_net = NETWORK_MAP.get(receipt.get("network"))
     if requirements.get("network") != want_net:
         checks.append(f"NETWORK_MISMATCH {requirements.get('network')} != {want_net}")
+    else:
+        passed.append("NETWORK_MATCH")
     if receipt.get("verdict") not in ("SETTLED", "POLICY_BREACH"):
         checks.append(f"NOT_SETTLED verdict={receipt.get('verdict')}")
+    else:
+        passed.append("SETTLED_ON_LEDGER")
     try:
         want_amount = Decimal(str(requirements["amount"])) / (Decimal(10) ** decimals)
     except Exception:
@@ -66,15 +85,24 @@ def bind(receipt: dict, requirements: dict, resource: dict | None = None,
     if matched is None:
         checks.append(f"NO_LEG_MATCHES payTo={pay_to} amount={want_amount}")
     else:
+        passed += ["PAYTO_MATCH", "AMOUNT_EXACT_ATOMIC"]
         if asset.startswith("C") and len(asset) == 56:  # SAC contract id
-            known = (asset_contract_map or {}).get(asset)
+            known = (asset_contract_map or {}).get(asset, KNOWN_SAC.get(asset))
             if known is None:
                 asset_unverified = True
                 checks.append("ASSET_CONTRACT_UNVERIFIED Horizon leg has no SAC id; supply asset_contract_map")
-            elif known != matched.get("asset"):
-                checks.append(f"ASSET_MISMATCH {known} != {matched.get('asset')}")
+            else:
+                code, issuer = known if isinstance(known, (tuple, list)) else (known, None)
+                if code != matched.get("asset"):
+                    checks.append(f"ASSET_MISMATCH {code} != {matched.get('asset')}")
+                elif issuer and matched.get("asset_issuer") not in (None, issuer):
+                    checks.append(f"ASSET_ISSUER_MISMATCH {issuer} != {matched.get('asset_issuer')}")
+                else:
+                    passed.append("ASSET_SAC_KNOWN_ISSUER_MATCH")
         elif asset and asset != matched.get("asset"):
             checks.append(f"ASSET_MISMATCH {asset} != {matched.get('asset')}")
+        elif asset:
+            passed.append("ASSET_MATCH")
     hard = [c for c in checks if not c.startswith("ASSET_CONTRACT_UNVERIFIED")]
     verdict = "MISMATCH" if hard else ("BOUND_ASSET_UNVERIFIED" if asset_unverified else "BOUND")
     binding = {
@@ -88,6 +116,7 @@ def bind(receipt: dict, requirements: dict, resource: dict | None = None,
         "requirements": requirements,
         "matched_leg": matched,
         "checks": checks,
+        "checks_passed": passed,
         "verdict": verdict,
     }
     binding["binding_sha256"] = hashlib.sha256(canonical(binding)).hexdigest()
