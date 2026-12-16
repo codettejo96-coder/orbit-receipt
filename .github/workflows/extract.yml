@@ -25,9 +25,9 @@ jobs:
           rm -rf "$src/.git"
           cp -a "$src"/. .
           rm -f orbit-receipt.zip .github/workflows/extract.yml
-          find . -path ./.git -prune -o -name .DS_Store -print -delete
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f -A
+          git add -A
+          git add -f docs/demo.mp4
           git commit -m "Publish OrbitReceipt files"
           git push
