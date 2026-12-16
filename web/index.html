@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrbitReceipt — Did the agent actually pay?</title>
+<style>
+body{font-family:ui-monospace,Menlo,monospace;background:#0b0e14;color:#e6e6e6;margin:0;padding:2rem}
+main{max-width:860px;margin:auto}h1{font-size:2.2rem;margin:.2em 0}.sub{color:#9fb3c8}
+.card{background:#131926;border:1px solid #26334d;border-radius:14px;padding:1.2rem;margin:1rem 0}
+input,select,button{font:inherit;padding:.7rem;border-radius:8px;border:1px solid #33415e;background:#0b0e14;color:#e6e6e6}
+input{width:100%;box-sizing:border-box}button{background:#ffd166;color:#111;font-weight:700;cursor:pointer;border:0}
+.verdict{font-size:1.6rem;font-weight:800}.SETTLED{color:#7bf1a8}.FAILED,.POLICY_BREACH{color:#ff7b7b}
+pre{white-space:pre-wrap;word-break:break-all;color:#c9d6e8}.row{display:flex;gap:.6rem;flex-wrap:wrap}.row>*{flex:1}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:.35rem;border-bottom:1px solid #26334d;text-align:left;word-break:break-all}
+a{color:#ffd166;cursor:pointer}
+</style></head><body><main>
+<p class="sub">STELLAR HACKS: FULL ORBIT · AGENT PAYMENTS OBSERVATORY</p>
+<h1>OrbitReceipt</h1>
+<p class="sub">Agents got wallets. Nobody got receipts. Paste any Stellar transaction hash — get a human verdict: who paid whom, how much, settled or failed, inside policy or breached. Anchor the receipt hash on Soroban so nobody can rewrite it later. The receipt hash below is byte-identical to the CLI's.</p>
+<div class="card">
+<label>Transaction hash</label>
+<input id="hash" value="0df975d23aa4540df8f62f797e40d260b09ab490ae8eb9c12084e87cf0192cbe">
+<div class="row" style="margin-top:.6rem">
+<select id="net"><option value="testnet">Testnet</option><option value="mainnet">Mainnet</option></select>
+<input id="cap" type="number" step="any" placeholder="Policy cap per leg (optional)">
+<button id="go">Verify receipt</button></div>
+</div>
+<div class="card" id="out"><span class="sub">Verdict appears here. Try the sample: a real testnet Soroban settlement of 10 XLM — set cap 5 and watch it flag POLICY_BREACH.</span></div>
+<div class="card">
+<h2>Observatory — who is getting paid right now?</h2>
+<p class="sub">Live scan of the 200 most recent Horizon operations: top recipients (facilitators/merchants), top payers (agents), settled vs failed, volume per asset. Click any settlement to verify its receipt.</p>
+<button id="scan">Scan recent payments</button>
+<div id="obs" style="margin-top:1rem"><span class="sub">No scan yet.</span></div>
+</div>
+<p class="sub">Read-only. No keys, no custody. Data: Horizon. Receipt hash anchored in the Soroban receipt-anchor contract <code>CCGDKDJXRD2LNRGT2SJ6R7DXZNEMLHOAXTW36QL7DO6IGMLDN32I53UC</code> (testnet).</p>
+</main>
+<script src="app.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+async function verify(){
+ const net=$("net").value,h=$("hash").value.trim();
+ const capRaw=$("cap").value,cap=capRaw===""?null:parseFloat(capRaw);
+ $("out").textContent="Fetching from Horizon…";
+ try{
+  const tx=await (await fetch(`${HORIZON[net]}/transactions/${h}`)).json();
+  if(tx.status&&tx.status!==200)throw new Error("Horizon HTTP "+tx.status);
+  const ops=(await (await fetch(`${HORIZON[net]}/transactions/${h}/operations?limit=200`)).json())._embedded.records;
+  const receipt=buildReceipt(net,h,tx,ops,cap,null);
+  receipt.receipt_sha256=await sha256Hex(canonical(receipt));
+  $("out").innerHTML=`<div class="verdict ${receipt.verdict}">${receipt.verdict}</div><pre>${JSON.stringify(receipt,null,2)}</pre>`;
+ }catch(e){$("out").textContent="Could not verify: "+e.message+" (check network + hash)"}
+}
+$("go").onclick=verify;
+$("scan").onclick=async()=>{
+ const net=$("net").value;$("obs").textContent="Scanning Horizon…";
+ try{
+  const ops=(await (await fetch(`${HORIZON[net]}/operations?order=desc&limit=200&include_failed=true`)).json())._embedded.records;
+  const s=summarize(ops);
+  const rows=a=>a.map(r=>`<tr><td>${r.account}</td><td>${r.payments}</td><td>${JSON.stringify(r.volume||"")}</td></tr>`).join("");
+  const recent=s.recent_settlements.map(l=>`<tr><td><a data-hash="${l.tx_hash}">${(l.tx_hash||"").slice(0,12)}…</a></td><td>${l.amount} ${l.asset}</td><td>${l.to||""}</td></tr>`).join("");
+  $("obs").innerHTML=`<p><b>${s.payment_legs}</b> payment legs in ${s.operations_scanned} ops · settled ${s.settled_legs} · failed ${s.failed_legs} (${(s.failure_rate*100).toFixed(1)}%) · volume ${JSON.stringify(s.volume_by_asset)}</p>
+  <h3>Top recipients</h3><table><tr><th>Account</th><th>Payments</th><th>Volume</th></tr>${rows(s.top_recipients)}</table>
+  <h3>Top payers</h3><table><tr><th>Account</th><th>Payments</th><th></th></tr>${rows(s.top_payers)}</table>
+  <h3>Recent settlements (click to verify)</h3><table><tr><th>Tx</th><th>Amount</th><th>To</th></tr>${recent}</table>`;
+  document.querySelectorAll("[data-hash]").forEach(a=>a.onclick=()=>{$("hash").value=a.dataset.hash;verify();window.scrollTo(0,0)});
+ }catch(e){$("obs").textContent="Scan failed: "+e.message}
+};
+</script></body></html>
