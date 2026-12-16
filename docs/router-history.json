@@ -1,0 +1,30 @@
+{
+  "product": "OrbitRouter receipt history",
+  "note": "Persistent reputation input. Seeded from the first real BOUND facilitator receipt; one entry appended per recorded router loop run.",
+  "entries": [
+    {
+      "merchant": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+      "facilitator": "GB7FDKSNH3KPFPP2WKDNYWCLKNZP5V6RJUDXVJIEC4WGCDRWFJWLVOM7",
+      "verdict": "BOUND",
+      "tx_hash": "56b4a0d246e4095ec5a84eeae12b9106bd13e913f138c22f6a48130772626803",
+      "ledger": 6284401,
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "resource": "https://stellar.org/x402-demo/api/protected/testnet",
+      "recorded_at": "2026-12-16T18:27:39Z",
+      "source": "docs/facilitator-proof.json (seed)"
+    },
+    {
+      "merchant": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+      "facilitator": "GDHLKVBQYF72CGD6C5G6S7L63SV7LPSDZL273IAYXS3IXI2WQYD5O222",
+      "verdict": "BOUND",
+      "tx_hash": "6a080a7968ee823da5b150405a0654c209ff81aa2c092dd30a54f22196dedff6",
+      "ledger": 6284648,
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "resource": "https://stellar.org/x402-demo/api/protected/testnet",
+      "recorded_at": "2026-12-16T18:48:30Z",
+      "source": "scripts/router_loop.py recorded run"
+    }
+  ]
+}

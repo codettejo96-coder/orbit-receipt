@@ -8,9 +8,9 @@
 //
 // Usage:
 //   npm install
-//   STELLAR_SECRET=S... node pay.mjs [url]
-// Writes ../../docs/facilitator-proof-raw.json (challenge, status, settle
-// response, body excerpt). Never prints the secret.
+//   STELLAR_SECRET=S... node pay.mjs [url] [out.json]
+// Writes out.json (default ../../docs/facilitator-proof-raw.json) with
+// challenge, status, settle response, body excerpt. Never prints the secret.
 import { writeFileSync } from "node:fs";
 import { wrapFetchWithPaymentFromConfig, decodePaymentResponseHeader } from "@x402/fetch";
 import { createEd25519Signer } from "@x402/stellar";
@@ -40,6 +40,7 @@ console.log("settle:", JSON.stringify(settle));
 console.log("body excerpt:", body.slice(0, 200));
 if (res.status !== 200 || !settle?.transaction) throw new Error("payment did not settle");
 
-writeFileSync(new URL("../../docs/facilitator-proof-raw.json", import.meta.url),
+const out = process.argv[3] || new URL("../../docs/facilitator-proof-raw.json", import.meta.url);
+writeFileSync(out,
   JSON.stringify({ url, challenge, http_status: res.status, settle, body_excerpt: body.slice(0, 500) }, null, 2));
-console.log("wrote docs/facilitator-proof-raw.json");
+console.log("wrote", String(out));

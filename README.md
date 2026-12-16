@@ -4,7 +4,7 @@ Agents got wallets in 2026. Nobody got receipts.
 
 **Live dashboard (auto-runs the proof):** https://codettejo96-coder.github.io/orbit-receipt/
 **Repo:** https://github.com/codettejo96-coder/orbit-receipt
-**Demo:** [docs/demo.mp4](docs/demo.mp4) (68s, facilitator proof first)
+**Demo:** [docs/demo.mp4](docs/demo.mp4) (75s, facilitator proof first, router loop recorded)
 
 ![OrbitReceipt demo contact sheet](docs/demo-contact-sheet.png)
 
@@ -74,10 +74,45 @@ reliability compete openly instead of first-listed winning by default.
 ```sh
 python3 verifier/router.py docs/route-example.json   # artifact: docs/route-proof.json
 python3 tests/test_router.py                          # 4/4 PASS
+python3 tests/test_router_loop.py                     # 3/3 PASS, recorded loop
 ```
 Example honesty: candidate A is the real SDF demo challenge with its real
 BOUND history; the pricier/over-cap candidates are illustrative. Router
-saving on that example: 75% expected-cost versus blind first-pay.
+saving on that example: 75% expected-cost versus blind first-pay. The
+recorded living loop below replaces illustration with distinct real
+merchants.
+
+### Recorded living loop (distinct real merchants, not illustrative)
+
+`scripts/router_loop.py` ran one full iteration on testnet and recorded
+it in `docs/router-loop-proof.json`:
+
+1. **Discover** — four distinct real merchants probed live, 402 challenge
+   captured at runtime, median latency of 3 probes: SDF demo
+   (`GCHEI4PQ…OR2W`, 0.01 USDC, 599ms), Stellar-Policy-Pay demo
+   (`GDVIEIGD…6FO6`, 0.01, 974ms), Rail402 weather (`GBSVTVRQ…ELYP`,
+   0.001, 666ms), Stellar Fortunes (`GBCKZHYG…7B`, 0.01, 683ms).
+2. **Route** — intent protected-content/checkout-data, budget 0.05 USDC:
+   SDF pay-first (78.8), Policy-Pay fallback (35.55); weather and fortune
+   rejected on tag fit 0 — weather is cheaper but not a substitute
+   (tepat sasaran beats blind cheapest).
+3. **Pay + BOUND** — paid SDF demo 0.01 USDC, its third-party facilitator
+   settled (tx `6a080a7968ee823da5b150405a0654c209ff81aa2c092dd30a54f22196dedff6`,
+   ledger 6284648, `likely_x402`), binding
+   `423b29ed925958764d3e99fb9c383f88fb6e9b58fe26a62abb49f80c6758f57f`
+   **BOUND**, anchored tx
+   `f6adbc16db7ee663c026b3c9e551cd27052cd3d77832cd46b90f54539f8a50d9`
+   (ledger 6284651, read-back verified).
+4. **History saved** — BOUND receipt appended to persistent
+   `docs/router-history.json` (1 → 2 entries; seeded from the first
+   facilitator-proof receipt).
+5. **Route changes** — same candidates and latency, only the appended
+   receipt differs: merchant reputation score 3 → 6 (ORBIT_BRONZE, 60%
+   to SILVER), success probability 0.60 → 0.6333, expected cost
+   0.0166667 → 0.0157903 USDC, route score 78.8 → 79.63, gap over the
+   fallback widened. The facilitator rotated between settlements
+   (channel pool), so merchant reputation is the durable signal — the
+   loop learned that from data, not from a claim.
 
 ## Who it is for
 

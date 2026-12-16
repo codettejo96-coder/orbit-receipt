@@ -29,6 +29,20 @@ Binding <code>9a7f28bd29d436a7d6d16ff140380c6555043dab5989eb68e1ef0b433fb56fde</
 <div id="boundout" style="margin-top:1rem"><span class="sub">Runs automatically below — no clone needed.</span></div>
 </div>
 
+<div class="card proof">
+<h2>OrbitRouter living loop — route, pay, BOUND, learn, re-route</h2>
+<p class="big">4 distinct real merchants probed live &rarr; route picks SDF demo &rarr; pays 0.01 USDC &rarr; <span class="BOUND">BOUND</span> &rarr; history saved &rarr; route changes</p>
+<table>
+<tr><th>Merchant (live 402)</th><th>Price</th><th>Median latency</th><th>Route verdict</th></tr>
+<tr><td>sdf-x402-demo <code>GCHEI4PQ…OR2W</code></td><td>0.01 USDC</td><td>599ms</td><td><b>PAY FIRST</b> 78.8 &rarr; <b>79.63</b></td></tr>
+<tr><td>policy-pay-demo <code>GDVIEIGD…6FO6</code></td><td>0.01 USDC</td><td>974ms</td><td>fallback 35.55</td></tr>
+<tr><td>rail402-weather <code>GBSVTVRQ…ELYP</code></td><td>0.001 USDC</td><td>666ms</td><td>rejected: tag fit 0 (cheaper, not a substitute)</td></tr>
+<tr><td>stellar-fortunes <code>GBCKZHYG…7B</code></td><td>0.01 USDC</td><td>683ms</td><td>rejected: tag fit 0</td></tr>
+</table>
+<p>Intent: protected-content / checkout-data API call, budget 0.05 USDC. Payment tx <a href="https://stellar.expert/explorer/testnet/tx/6a080a7968ee823da5b150405a0654c209ff81aa2c092dd30a54f22196dedff6" target="_blank" rel="noopener"><code>6a080a7968ee823da5b150405a0654c209ff81aa2c092dd30a54f22196dedff6</code></a> (ledger 6284648, likely_x402) &rarr; binding <code>423b29ed925958764d3e99fb9c383f88fb6e9b58fe26a62abb49f80c6758f57f</code> <b>BOUND</b>, anchored tx <code>f6adbc16db7ee663c026b3c9e551cd27052cd3d77832cd46b90f54539f8a50d9</code> (ledger 6284651).</p>
+<p><b>What the receipt changed:</b> persistent history 1 &rarr; 2 BOUND entries · merchant reputation score 3 &rarr; <b>6</b> (ORBIT_BRONZE, 60% to SILVER) · success probability 0.60 &rarr; 0.6333 · expected cost 0.0166667 &rarr; <b>0.0157903 USDC</b> · route score 78.8 &rarr; <b>79.63</b>, gap over fallback widened. Facilitator rotated between settlements (channel pool), so merchant reputation is the durable signal. Artifact: <code>docs/router-loop-proof.json</code> · history: <code>docs/router-history.json</code> · rerun: <code>scripts/router_loop.py</code></p>
+</div>
+
 <div class="card">
 <label>Transaction hash</label>
 <input id="hash" value="56b4a0d246e4095ec5a84eeae12b9106bd13e913f138c22f6a48130772626803">
