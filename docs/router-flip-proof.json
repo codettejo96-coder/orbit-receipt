@@ -1,0 +1,2386 @@
+{
+  "proof": "OrbitRouter decision flip: generic executor, no winner asserted; exploration receipts appended to persistent history flip pay_first to the substitute merchant, which is then paid by route lookup",
+  "recorded_at": "2026-12-16T19:01:15Z",
+  "intent": {
+    "need": "one paid data-API response (protected content, checkout data, or 7-day forecast) to validate x402 settlement",
+    "tags": [
+      "protected-content",
+      "checkout-data",
+      "forecast"
+    ],
+    "budget": "0.05"
+  },
+  "policy": {
+    "caps": {
+      "USDC": "0.05"
+    }
+  },
+  "discovered_merchants": [
+    {
+      "id": "sdf-x402-demo",
+      "url": "https://stellar.org/x402-demo/api/protected/testnet",
+      "http_status": 402,
+      "median_latency_ms": 557,
+      "payTo": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+      "amount_atomic": "100000",
+      "network": "stellar:testnet",
+      "tags": [
+        "protected-content",
+        "api"
+      ],
+      "description": "Access to protected content"
+    },
+    {
+      "id": "policy-pay-demo",
+      "url": "https://stellar-policy-pay.vercel.app/api/demo/x402/data",
+      "http_status": 402,
+      "median_latency_ms": 681,
+      "payTo": "GDVIEIGDYPGXV74XRG2QCAF4NZJ6UQFNACY542PCROL4UGULOVBC6FO6",
+      "amount_atomic": "100000",
+      "network": "stellar:testnet",
+      "tags": [
+        "checkout-data",
+        "api"
+      ],
+      "description": "Sample data for a Stellar x402 checkout"
+    },
+    {
+      "id": "rail402-weather",
+      "url": "https://demo.rail402.dev/weather?city=Jakarta",
+      "http_status": 402,
+      "median_latency_ms": 629,
+      "payTo": "GBSVTVRQ4AEFRNGH2MIOOWZSAVLZKOKNKI4UAGSMBZSNRP4I3FL3ELYP",
+      "amount_atomic": "10000",
+      "network": "stellar:testnet",
+      "tags": [
+        "weather",
+        "api"
+      ],
+      "description": "Current weather for a city"
+    },
+    {
+      "id": "stellar-fortunes",
+      "url": "https://try-cli-jukj.onrender.com/fortune",
+      "http_status": 402,
+      "median_latency_ms": 671,
+      "payTo": "GBCKZHYGFWRS77UVZCOGTST55OL3HHXDSAYZRKPNBQGO5DXHSCBGRL7B",
+      "amount_atomic": "100000",
+      "network": "stellar:testnet",
+      "tags": [
+        "fortune",
+        "fun",
+        "api"
+      ],
+      "description": "A fortune-cookie fortune with six lucky numbers. Pick a topic (wisdom, luck, love, work, adventure) or get a random one."
+    },
+    {
+      "id": "playground-forecast",
+      "url": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+      "http_status": 402,
+      "median_latency_ms": 522,
+      "payTo": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+      "amount_atomic": "100000",
+      "network": "stellar:testnet",
+      "tags": [
+        "weather",
+        "forecast",
+        "api"
+      ],
+      "description": "Playground sample: seven-day weather forecast for a city"
+    }
+  ],
+  "distinct_merchant_count": 5,
+  "route_before": {
+    "verdict": "PAY",
+    "pay_first": "sdf-x402-demo",
+    "plan": {
+      "merchant": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+      "facilitator": "GAXTZ42R6VEG4GVLBBWBJCR5ZHWJPIMYVVUAHD3DWXHNKNSSDBSXOI2C",
+      "resource": "https://stellar.org/x402-demo/api/protected/testnet",
+      "price": "0.01",
+      "asset": "USDC",
+      "expected_cost": "0.0152184",
+      "success_prob": 0.6571,
+      "max_attempts_in_budget": 5,
+      "idempotency_key": "76085f244f4e0b7ee172e3f62591cf0a",
+      "retry_rule": "same idempotency key; on FAILED receipt, demote merchant and move to next fallback, never re-pay a BOUND receipt"
+    },
+    "fallback_chain": [
+      "playground-forecast",
+      "policy-pay-demo"
+    ],
+    "ranking": [
+      {
+        "id": "sdf-x402-demo",
+        "resource": "https://stellar.org/x402-demo/api/protected/testnet",
+        "merchant": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+        "facilitator": "GAXTZ42R6VEG4GVLBBWBJCR5ZHWJPIMYVVUAHD3DWXHNKNSSDBSXOI2C",
+        "preflight": "GO",
+        "preflight_reasons": [],
+        "warnings": [],
+        "price": "0.01",
+        "asset": "USDC",
+        "success_prob": 0.6571,
+        "expected_cost": "0.0152184",
+        "tag_fit": 0.333,
+        "merchant_tier": "ORBIT_BRONZE",
+        "merchant_score": 9.0,
+        "fees_sponsored": true,
+        "latency_ms": 557,
+        "route_score": 76.97
+      },
+      {
+        "id": "playground-forecast",
+        "resource": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+        "merchant": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+        "facilitator": null,
+        "preflight": "GO",
+        "preflight_reasons": [],
+        "warnings": [],
+        "price": "0.01",
+        "asset": "USDC",
+        "success_prob": 0.5,
+        "expected_cost": "0.0200000",
+        "tag_fit": 0.333,
+        "merchant_tier": "UNRANKED",
+        "merchant_score": 0.0,
+        "fees_sponsored": true,
+        "latency_ms": 522,
+        "route_score": 63.55
+      },
+      {
+        "id": "policy-pay-demo",
+        "resource": "https://stellar-policy-pay.vercel.app/api/demo/x402/data",
+        "merchant": "GDVIEIGDYPGXV74XRG2QCAF4NZJ6UQFNACY542PCROL4UGULOVBC6FO6",
+        "facilitator": null,
+        "preflight": "GO",
+        "preflight_reasons": [],
+        "warnings": [],
+        "price": "0.01",
+        "asset": "USDC",
+        "success_prob": 0.4,
+        "expected_cost": "0.0250000",
+        "tag_fit": 0.333,
+        "merchant_tier": "DEMOTED",
+        "merchant_score": -4.0,
+        "fees_sponsored": true,
+        "latency_ms": 681,
+        "route_score": 54.65
+      }
+    ],
+    "rejected": [
+      {
+        "id": "rail402-weather",
+        "resource": "https://demo.rail402.dev/weather?city=Jakarta",
+        "merchant": "GBSVTVRQ4AEFRNGH2MIOOWZSAVLZKOKNKI4UAGSMBZSNRP4I3FL3ELYP",
+        "facilitator": null,
+        "preflight": "GO",
+        "preflight_reasons": [],
+        "warnings": [],
+        "price": "0.001",
+        "asset": "USDC",
+        "success_prob": 0.5,
+        "expected_cost": "0.0020000",
+        "tag_fit": 0.0,
+        "merchant_tier": "UNRANKED",
+        "merchant_score": 0.0,
+        "fees_sponsored": true,
+        "latency_ms": 629
+      },
+      {
+        "id": "stellar-fortunes",
+        "resource": "https://try-cli-jukj.onrender.com/fortune",
+        "merchant": "GBCKZHYGFWRS77UVZCOGTST55OL3HHXDSAYZRKPNBQGO5DXHSCBGRL7B",
+        "facilitator": null,
+        "preflight": "GO",
+        "preflight_reasons": [],
+        "warnings": [],
+        "price": "0.01",
+        "asset": "USDC",
+        "success_prob": 0.5,
+        "expected_cost": "0.0200000",
+        "tag_fit": 0.0,
+        "merchant_tier": "UNRANKED",
+        "merchant_score": 0.0,
+        "fees_sponsored": true,
+        "latency_ms": 671
+      }
+    ],
+    "saving": null,
+    "motivation": "merchants/facilitators earn routing priority + badge tiers (BRONZE 3 / SILVER 10 / GOLD 25) only from verified BOUND receipts; FAILED/POLICY_BREACH demotes. Correct settlement wins the next transaction.",
+    "learn_rule": "feed every receipt verdict back into history; the next route re-ranks automatically",
+    "reputation": {
+      "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W": {
+        "score": 9.0,
+        "bound": 3,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.7142857142857143,
+        "tier": "ORBIT_BRONZE"
+      },
+      "GB7FDKSNH3KPFPP2WKDNYWCLKNZP5V6RJUDXVJIEC4WGCDRWFJWLVOM7": {
+        "score": 3.0,
+        "bound": 1,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.6,
+        "tier": "ORBIT_BRONZE"
+      },
+      "GDHLKVBQYF72CGD6C5G6S7L63SV7LPSDZL273IAYXS3IXI2WQYD5O222": {
+        "score": 3.0,
+        "bound": 1,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.6,
+        "tier": "ORBIT_BRONZE"
+      },
+      "GDVIEIGDYPGXV74XRG2QCAF4NZJ6UQFNACY542PCROL4UGULOVBC6FO6": {
+        "score": -4.0,
+        "bound": 0,
+        "settled": 0,
+        "failed": 1,
+        "success_prob": 0.4,
+        "tier": "DEMOTED"
+      },
+      "GAXTZ42R6VEG4GVLBBWBJCR5ZHWJPIMYVVUAHD3DWXHNKNSSDBSXOI2C": {
+        "score": 3.0,
+        "bound": 1,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.6,
+        "tier": "ORBIT_BRONZE"
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "exploration",
+      "merchant_id": "playground-forecast",
+      "verdict": "BOUND",
+      "tx_hash": "25394612fe8be1d98566c2e3a299992144edad5d4ec08a4ec47e7bf9d2ec50d3",
+      "route_after": {
+        "pay_first": "sdf-x402-demo",
+        "ranking": [
+          {
+            "id": "sdf-x402-demo",
+            "route_score": 76.97,
+            "expected_cost": "0.0152184",
+            "success_prob": 0.6571,
+            "merchant_score": 9.0,
+            "merchant_tier": "ORBIT_BRONZE"
+          },
+          {
+            "id": "playground-forecast",
+            "route_score": 72.14,
+            "expected_cost": "0.0166667",
+            "success_prob": 0.6,
+            "merchant_score": 3.0,
+            "merchant_tier": "ORBIT_BRONZE"
+          },
+          {
+            "id": "policy-pay-demo",
+            "route_score": 54.65,
+            "expected_cost": "0.0250000",
+            "success_prob": 0.4,
+            "merchant_score": -4.0,
+            "merchant_tier": "DEMOTED"
+          }
+        ],
+        "rejected": [
+          "rail402-weather",
+          "stellar-fortunes"
+        ]
+      }
+    },
+    {
+      "kind": "exploration",
+      "merchant_id": "playground-forecast",
+      "verdict": "BOUND",
+      "tx_hash": "28494ef1e3ccab4dfc0a9fa43bb21ee905e4d0463605306892facddab1334e98",
+      "route_after": {
+        "pay_first": "sdf-x402-demo",
+        "ranking": [
+          {
+            "id": "sdf-x402-demo",
+            "route_score": 76.97,
+            "expected_cost": "0.0152184",
+            "success_prob": 0.6571,
+            "merchant_score": 9.0,
+            "merchant_tier": "ORBIT_BRONZE"
+          },
+          {
+            "id": "playground-forecast",
+            "route_score": 75.0,
+            "expected_cost": "0.0157903",
+            "success_prob": 0.6333,
+            "merchant_score": 6.0,
+            "merchant_tier": "ORBIT_BRONZE"
+          },
+          {
+            "id": "policy-pay-demo",
+            "route_score": 54.65,
+            "expected_cost": "0.0250000",
+            "success_prob": 0.4,
+            "merchant_score": -4.0,
+            "merchant_tier": "DEMOTED"
+          }
+        ],
+        "rejected": [
+          "rail402-weather",
+          "stellar-fortunes"
+        ]
+      }
+    },
+    {
+      "kind": "exploration",
+      "merchant_id": "playground-forecast",
+      "verdict": "BOUND",
+      "tx_hash": "39d6753ed0b81d58592b2ec9f9d5e0d3472c7c63d2bb5daccf6a3bb22a407bbb",
+      "route_after": {
+        "pay_first": "playground-forecast",
+        "ranking": [
+          {
+            "id": "playground-forecast",
+            "route_score": 77.04,
+            "expected_cost": "0.0152184",
+            "success_prob": 0.6571,
+            "merchant_score": 9.0,
+            "merchant_tier": "ORBIT_BRONZE"
+          },
+          {
+            "id": "sdf-x402-demo",
+            "route_score": 76.97,
+            "expected_cost": "0.0152184",
+            "success_prob": 0.6571,
+            "merchant_score": 9.0,
+            "merchant_tier": "ORBIT_BRONZE"
+          },
+          {
+            "id": "policy-pay-demo",
+            "route_score": 54.65,
+            "expected_cost": "0.0250000",
+            "success_prob": 0.4,
+            "merchant_score": -4.0,
+            "merchant_tier": "DEMOTED"
+          }
+        ],
+        "rejected": [
+          "rail402-weather",
+          "stellar-fortunes"
+        ]
+      }
+    },
+    {
+      "kind": "execution",
+      "merchant_id": "playground-forecast",
+      "verdict": "BOUND",
+      "tx_hash": "6f600a581fe65a171478d960d54576c5acd1a5e7eb61d6d151a62d081c3c6f81",
+      "route_after": {
+        "pay_first": "playground-forecast",
+        "ranking": [
+          {
+            "id": "playground-forecast",
+            "route_score": 77.49,
+            "expected_cost": "0.0148148",
+            "success_prob": 0.675,
+            "merchant_score": 12.0,
+            "merchant_tier": "ORBIT_SILVER"
+          },
+          {
+            "id": "sdf-x402-demo",
+            "route_score": 75.91,
+            "expected_cost": "0.0152184",
+            "success_prob": 0.6571,
+            "merchant_score": 9.0,
+            "merchant_tier": "ORBIT_BRONZE"
+          },
+          {
+            "id": "policy-pay-demo",
+            "route_score": 54.0,
+            "expected_cost": "0.0250000",
+            "success_prob": 0.4,
+            "merchant_score": -4.0,
+            "merchant_tier": "DEMOTED"
+          }
+        ],
+        "rejected": [
+          "rail402-weather",
+          "stellar-fortunes"
+        ]
+      }
+    }
+  ],
+  "payments": [
+    {
+      "merchant_id": "playground-forecast",
+      "url": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+      "challenge": {
+        "x402Version": 2,
+        "error": "Payment required",
+        "resource": {
+          "url": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+          "description": "Playground sample: seven-day weather forecast for a city",
+          "mimeType": "application/json",
+          "serviceName": "Rail402 Playground sample",
+          "tags": [
+            "weather",
+            "forecast",
+            "sample"
+          ]
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "stellar:testnet",
+            "amount": "100000",
+            "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+            "payTo": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "areFeesSponsored": true
+            }
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "queryParams": {},
+                "method": "GET",
+                "pathParams": {
+                  "city": "Ankara"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "city": "Ankara",
+                  "days": [
+                    {
+                      "day": 1,
+                      "high": 16,
+                      "low": 7,
+                      "conditions": "light rain"
+                    },
+                    {
+                      "day": 2,
+                      "high": 12,
+                      "low": 8,
+                      "conditions": "partly cloudy"
+                    },
+                    {
+                      "day": 3,
+                      "high": 22,
+                      "low": 14,
+                      "conditions": "sunny"
+                    },
+                    {
+                      "day": 4,
+                      "high": 14,
+                      "low": 9,
+                      "conditions": "sunny"
+                    },
+                    {
+                      "day": 5,
+                      "high": 22,
+                      "low": 18,
+                      "conditions": "sunny"
+                    },
+                    {
+                      "day": 6,
+                      "high": 21,
+                      "low": 14,
+                      "conditions": "sunny"
+                    },
+                    {
+                      "day": 7,
+                      "high": 24,
+                      "low": 15,
+                      "conditions": "sunny"
+                    }
+                  ],
+                  "source": "Rail402 Playground sample data"
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": false
+                    },
+                    "pathParams": {
+                      "type": "object",
+                      "properties": {
+                        "city": {
+                          "type": "string",
+                          "maxLength": 80,
+                          "description": "City name"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "city"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            },
+            "routeTemplate": "/lab/sell/forecast/:city"
+          }
+        }
+      },
+      "http_status": 200,
+      "settle_response": {
+        "success": true,
+        "payer": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+        "transaction": "25394612fe8be1d98566c2e3a299992144edad5d4ec08a4ec47e7bf9d2ec50d3",
+        "network": "stellar:testnet"
+      },
+      "error": null,
+      "body_excerpt": "{\"city\":\"Jakarta\",\"days\":[{\"day\":1,\"high\":20,\"low\":11,\"conditions\":\"cloudy\"},{\"day\":2,\"high\":14,\"low\":7,\"conditions\":\"showers\"},{\"day\":3,\"high\":15,\"low\":11,\"conditions\":\"cloudy\"},{\"day\":4,\"high\":19,\"low\":13,\"conditions\":\"partly cloudy\"},{\"day\":5,\"high\":24,\"low\":17,\"conditions\":\"sunny\"},{\"day\":6,\"high\":13,\"low\":5,\"conditions\":\"light rain\"},{\"day\":7,\"high\":28,\"low\":22,\"conditions\":\"partly cloudy\"}],\"source\":\"Rail402 Playground sample data\"}",
+      "receipt": {
+        "product": "OrbitReceipt",
+        "version": 3,
+        "policy": {
+          "caps": null,
+          "allowlist": null
+        },
+        "network": "testnet",
+        "tx_hash": "25394612fe8be1d98566c2e3a299992144edad5d4ec08a4ec47e7bf9d2ec50d3",
+        "ledger": 6284774,
+        "created_at": "2026-12-16T18:58:44Z",
+        "successful": true,
+        "source_account": "GBXROJWB3LN62Z3O55C36JMGC4ZN2DG5YLRPO67OOCQAFW4V6IXLRK2S",
+        "fee_charged_stroops": "11781",
+        "memo": null,
+        "operation_count": 1,
+        "payment_legs": [
+          {
+            "from": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+            "to": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+            "amount": "0.0100000",
+            "asset": "USDC",
+            "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "likely_x402",
+              "score": 11,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "single transfer leg (x402 exact shape)",
+                "facilitator-sponsored: tx source != payer",
+                "stablecoin USDC",
+                "micropayment <= 1 stablecoin"
+              ]
+            }
+          }
+        ],
+        "policy_checks": [],
+        "verdict": "SETTLED",
+        "receipt_sha256": "f8e01a8b045c8da41da33eb0eeb83e5a1f87d95b7bb5ac0e2af8d40603ea60b4"
+      },
+      "binding": {
+        "product": "OrbitReceipt x402 binding",
+        "version": 1,
+        "receipt_sha256": "f8e01a8b045c8da41da33eb0eeb83e5a1f87d95b7bb5ac0e2af8d40603ea60b4",
+        "tx_hash": "25394612fe8be1d98566c2e3a299992144edad5d4ec08a4ec47e7bf9d2ec50d3",
+        "challenge_sha256": "760a12ea12f727d1ffa4a9f88be006ce63080b0b78e866d441fc4ffdb5f96a5a",
+        "resource": {
+          "url": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+          "description": "Playground sample: seven-day weather forecast for a city",
+          "mimeType": "application/json",
+          "serviceName": "Rail402 Playground sample",
+          "tags": [
+            "weather",
+            "forecast",
+            "sample"
+          ]
+        },
+        "requirements": {
+          "scheme": "exact",
+          "network": "stellar:testnet",
+          "amount": "100000",
+          "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+          "payTo": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "areFeesSponsored": true
+          }
+        },
+        "matched_leg": {
+          "from": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+          "to": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+          "amount": "0.0100000",
+          "asset": "USDC",
+          "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "type": "soroban_transfer",
+          "classification": {
+            "label": "likely_x402",
+            "score": 11,
+            "reasons": [
+              "SEP-41 Soroban transfer",
+              "single transfer leg (x402 exact shape)",
+              "facilitator-sponsored: tx source != payer",
+              "stablecoin USDC",
+              "micropayment <= 1 stablecoin"
+            ]
+          }
+        },
+        "checks": [],
+        "checks_passed": [
+          "SCHEME_EXACT",
+          "NETWORK_MATCH",
+          "SETTLED_ON_LEDGER",
+          "PAYTO_MATCH",
+          "AMOUNT_EXACT_ATOMIC",
+          "ASSET_SAC_KNOWN_ISSUER_MATCH"
+        ],
+        "verdict": "BOUND",
+        "binding_sha256": "3a352d62d406d9b67d5c9f8957afaaf3e6d98102a4cbfcfab8ba004bc6cb721a"
+      },
+      "verdict": "BOUND",
+      "anchor_tx": "cfffb9f8c75114f639b639d812fb4508ecdb5fc466a6414996651fd373b2d1f8",
+      "anchor_ledger": 6284775,
+      "already_anchored": false,
+      "anchor_readback": {
+        "anchored_at": 1797447529,
+        "ledger": 6284774,
+        "reporter": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+        "tx_hash": "25394612fe8be1d98566c2e3a299992144edad5d4ec08a4ec47e7bf9d2ec50d3",
+        "verdict": 0,
+        "verdict_label": "SETTLED",
+        "last_modified_ledger": 6284775,
+        "contract": "CCGDKDJXRD2LNRGT2SJ6R7DXZNEMLHOAXTW36QL7DO6IGMLDN32I53UC"
+      },
+      "anchor_readback_error": null,
+      "history_entry": {
+        "merchant": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+        "facilitator": "GBXROJWB3LN62Z3O55C36JMGC4ZN2DG5YLRPO67OOCQAFW4V6IXLRK2S",
+        "verdict": "BOUND",
+        "tx_hash": "25394612fe8be1d98566c2e3a299992144edad5d4ec08a4ec47e7bf9d2ec50d3",
+        "ledger": 6284774,
+        "amount": "0.0100000",
+        "asset": "USDC",
+        "resource": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+        "recorded_at": "2026-12-16T18:58:49Z",
+        "source": "scripts/router_flip.py recorded run"
+      }
+    },
+    {
+      "merchant_id": "playground-forecast",
+      "url": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+      "challenge": {
+        "x402Version": 2,
+        "error": "Payment required",
+        "resource": {
+          "url": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+          "description": "Playground sample: seven-day weather forecast for a city",
+          "mimeType": "application/json",
+          "serviceName": "Rail402 Playground sample",
+          "tags": [
+            "weather",
+            "forecast",
+            "sample"
+          ]
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "stellar:testnet",
+            "amount": "100000",
+            "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+            "payTo": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "areFeesSponsored": true
+            }
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "queryParams": {},
+                "method": "GET",
+                "pathParams": {
+                  "city": "Ankara"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "city": "Ankara",
+                  "days": [
+                    {
+                      "day": 1,
+                      "high": 16,
+                      "low": 7,
+                      "conditions": "light rain"
+                    },
+                    {
+                      "day": 2,
+                      "high": 12,
+                      "low": 8,
+                      "conditions": "partly cloudy"
+                    },
+                    {
+                      "day": 3,
+                      "high": 22,
+                      "low": 14,
+                      "conditions": "sunny"
+                    },
+                    {
+                      "day": 4,
+                      "high": 14,
+                      "low": 9,
+                      "conditions": "sunny"
+                    },
+                    {
+                      "day": 5,
+                      "high": 22,
+                      "low": 18,
+                      "conditions": "sunny"
+                    },
+                    {
+                      "day": 6,
+                      "high": 21,
+                      "low": 14,
+                      "conditions": "sunny"
+                    },
+                    {
+                      "day": 7,
+                      "high": 24,
+                      "low": 15,
+                      "conditions": "sunny"
+                    }
+                  ],
+                  "source": "Rail402 Playground sample data"
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": false
+                    },
+                    "pathParams": {
+                      "type": "object",
+                      "properties": {
+                        "city": {
+                          "type": "string",
+                          "maxLength": 80,
+                          "description": "City name"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "city"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            },
+            "routeTemplate": "/lab/sell/forecast/:city"
+          }
+        }
+      },
+      "http_status": 200,
+      "settle_response": {
+        "success": true,
+        "payer": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+        "transaction": "28494ef1e3ccab4dfc0a9fa43bb21ee905e4d0463605306892facddab1334e98",
+        "network": "stellar:testnet"
+      },
+      "error": null,
+      "body_excerpt": "{\"city\":\"Jakarta\",\"days\":[{\"day\":1,\"high\":20,\"low\":11,\"conditions\":\"cloudy\"},{\"day\":2,\"high\":14,\"low\":7,\"conditions\":\"showers\"},{\"day\":3,\"high\":15,\"low\":11,\"conditions\":\"cloudy\"},{\"day\":4,\"high\":19,\"low\":13,\"conditions\":\"partly cloudy\"},{\"day\":5,\"high\":24,\"low\":17,\"conditions\":\"sunny\"},{\"day\":6,\"high\":13,\"low\":5,\"conditions\":\"light rain\"},{\"day\":7,\"high\":28,\"low\":22,\"conditions\":\"partly cloudy\"}],\"source\":\"Rail402 Playground sample data\"}",
+      "receipt": {
+        "product": "OrbitReceipt",
+        "version": 3,
+        "policy": {
+          "caps": null,
+          "allowlist": null
+        },
+        "network": "testnet",
+        "tx_hash": "28494ef1e3ccab4dfc0a9fa43bb21ee905e4d0463605306892facddab1334e98",
+        "ledger": 6284780,
+        "created_at": "2026-12-16T18:59:14Z",
+        "successful": true,
+        "source_account": "GD6HPZE6YMM3DBSMPBAHQESXB6NUVLQD3TSXUXKZFIWJ5LQPBWF6A2TC",
+        "fee_charged_stroops": "11781",
+        "memo": null,
+        "operation_count": 1,
+        "payment_legs": [
+          {
+            "from": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+            "to": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+            "amount": "0.0100000",
+            "asset": "USDC",
+            "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "likely_x402",
+              "score": 11,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "single transfer leg (x402 exact shape)",
+                "facilitator-sponsored: tx source != payer",
+                "stablecoin USDC",
+                "micropayment <= 1 stablecoin"
+              ]
+            }
+          }
+        ],
+        "policy_checks": [],
+        "verdict": "SETTLED",
+        "receipt_sha256": "3ad87f90183e6302294bcdaad8896f47020af8fbc024f2736054b08cabdadbb1"
+      },
+      "binding": {
+        "product": "OrbitReceipt x402 binding",
+        "version": 1,
+        "receipt_sha256": "3ad87f90183e6302294bcdaad8896f47020af8fbc024f2736054b08cabdadbb1",
+        "tx_hash": "28494ef1e3ccab4dfc0a9fa43bb21ee905e4d0463605306892facddab1334e98",
+        "challenge_sha256": "760a12ea12f727d1ffa4a9f88be006ce63080b0b78e866d441fc4ffdb5f96a5a",
+        "resource": {
+          "url": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+          "description": "Playground sample: seven-day weather forecast for a city",
+          "mimeType": "application/json",
+          "serviceName": "Rail402 Playground sample",
+          "tags": [
+            "weather",
+            "forecast",
+            "sample"
+          ]
+        },
+        "requirements": {
+          "scheme": "exact",
+          "network": "stellar:testnet",
+          "amount": "100000",
+          "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+          "payTo": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "areFeesSponsored": true
+          }
+        },
+        "matched_leg": {
+          "from": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+          "to": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+          "amount": "0.0100000",
+          "asset": "USDC",
+          "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "type": "soroban_transfer",
+          "classification": {
+            "label": "likely_x402",
+            "score": 11,
+            "reasons": [
+              "SEP-41 Soroban transfer",
+              "single transfer leg (x402 exact shape)",
+              "facilitator-sponsored: tx source != payer",
+              "stablecoin USDC",
+              "micropayment <= 1 stablecoin"
+            ]
+          }
+        },
+        "checks": [],
+        "checks_passed": [
+          "SCHEME_EXACT",
+          "NETWORK_MATCH",
+          "SETTLED_ON_LEDGER",
+          "PAYTO_MATCH",
+          "AMOUNT_EXACT_ATOMIC",
+          "ASSET_SAC_KNOWN_ISSUER_MATCH"
+        ],
+        "verdict": "BOUND",
+        "binding_sha256": "9da5b7b6657e085b1c74404fd1a61b709a0805e3411786ee59079d38b9ca6d8e"
+      },
+      "verdict": "BOUND",
+      "anchor_tx": "0d22a413fb36e3414f0a84641d248ac1d2dd5867ac5ceba2e934ac8f5f7b44a1",
+      "anchor_ledger": 6284782,
+      "already_anchored": false,
+      "anchor_readback": {
+        "anchored_at": 1797447564,
+        "ledger": 6284780,
+        "reporter": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+        "tx_hash": "28494ef1e3ccab4dfc0a9fa43bb21ee905e4d0463605306892facddab1334e98",
+        "verdict": 0,
+        "verdict_label": "SETTLED",
+        "last_modified_ledger": 6284782,
+        "contract": "CCGDKDJXRD2LNRGT2SJ6R7DXZNEMLHOAXTW36QL7DO6IGMLDN32I53UC"
+      },
+      "anchor_readback_error": null,
+      "history_entry": {
+        "merchant": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+        "facilitator": "GD6HPZE6YMM3DBSMPBAHQESXB6NUVLQD3TSXUXKZFIWJ5LQPBWF6A2TC",
+        "verdict": "BOUND",
+        "tx_hash": "28494ef1e3ccab4dfc0a9fa43bb21ee905e4d0463605306892facddab1334e98",
+        "ledger": 6284780,
+        "amount": "0.0100000",
+        "asset": "USDC",
+        "resource": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+        "recorded_at": "2026-12-16T18:59:24Z",
+        "source": "scripts/router_flip.py recorded run"
+      }
+    },
+    {
+      "merchant_id": "playground-forecast",
+      "url": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+      "challenge": {
+        "x402Version": 2,
+        "error": "Payment required",
+        "resource": {
+          "url": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+          "description": "Playground sample: seven-day weather forecast for a city",
+          "mimeType": "application/json",
+          "serviceName": "Rail402 Playground sample",
+          "tags": [
+            "weather",
+            "forecast",
+            "sample"
+          ]
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "stellar:testnet",
+            "amount": "100000",
+            "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+            "payTo": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "areFeesSponsored": true
+            }
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "queryParams": {},
+                "method": "GET",
+                "pathParams": {
+                  "city": "Ankara"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "city": "Ankara",
+                  "days": [
+                    {
+                      "day": 1,
+                      "high": 16,
+                      "low": 7,
+                      "conditions": "light rain"
+                    },
+                    {
+                      "day": 2,
+                      "high": 12,
+                      "low": 8,
+                      "conditions": "partly cloudy"
+                    },
+                    {
+                      "day": 3,
+                      "high": 22,
+                      "low": 14,
+                      "conditions": "sunny"
+                    },
+                    {
+                      "day": 4,
+                      "high": 14,
+                      "low": 9,
+                      "conditions": "sunny"
+                    },
+                    {
+                      "day": 5,
+                      "high": 22,
+                      "low": 18,
+                      "conditions": "sunny"
+                    },
+                    {
+                      "day": 6,
+                      "high": 21,
+                      "low": 14,
+                      "conditions": "sunny"
+                    },
+                    {
+                      "day": 7,
+                      "high": 24,
+                      "low": 15,
+                      "conditions": "sunny"
+                    }
+                  ],
+                  "source": "Rail402 Playground sample data"
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": false
+                    },
+                    "pathParams": {
+                      "type": "object",
+                      "properties": {
+                        "city": {
+                          "type": "string",
+                          "maxLength": 80,
+                          "description": "City name"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "city"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            },
+            "routeTemplate": "/lab/sell/forecast/:city"
+          }
+        }
+      },
+      "http_status": 200,
+      "settle_response": {
+        "success": true,
+        "payer": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+        "transaction": "39d6753ed0b81d58592b2ec9f9d5e0d3472c7c63d2bb5daccf6a3bb22a407bbb",
+        "network": "stellar:testnet"
+      },
+      "error": null,
+      "body_excerpt": "{\"city\":\"Jakarta\",\"days\":[{\"day\":1,\"high\":20,\"low\":11,\"conditions\":\"cloudy\"},{\"day\":2,\"high\":14,\"low\":7,\"conditions\":\"showers\"},{\"day\":3,\"high\":15,\"low\":11,\"conditions\":\"cloudy\"},{\"day\":4,\"high\":19,\"low\":13,\"conditions\":\"partly cloudy\"},{\"day\":5,\"high\":24,\"low\":17,\"conditions\":\"sunny\"},{\"day\":6,\"high\":13,\"low\":5,\"conditions\":\"light rain\"},{\"day\":7,\"high\":28,\"low\":22,\"conditions\":\"partly cloudy\"}],\"source\":\"Rail402 Playground sample data\"}",
+      "receipt": {
+        "product": "OrbitReceipt",
+        "version": 3,
+        "policy": {
+          "caps": null,
+          "allowlist": null
+        },
+        "network": "testnet",
+        "tx_hash": "39d6753ed0b81d58592b2ec9f9d5e0d3472c7c63d2bb5daccf6a3bb22a407bbb",
+        "ledger": 6284796,
+        "created_at": "2026-12-16T19:00:34Z",
+        "successful": true,
+        "source_account": "GBN6JD47HWWHLAVP3GQMDZEKEWMUUC6MZU5R25P4CLXTBMBGWHJ36ZKE",
+        "fee_charged_stroops": "11781",
+        "memo": null,
+        "operation_count": 1,
+        "payment_legs": [
+          {
+            "from": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+            "to": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+            "amount": "0.0100000",
+            "asset": "USDC",
+            "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "likely_x402",
+              "score": 11,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "single transfer leg (x402 exact shape)",
+                "facilitator-sponsored: tx source != payer",
+                "stablecoin USDC",
+                "micropayment <= 1 stablecoin"
+              ]
+            }
+          }
+        ],
+        "policy_checks": [],
+        "verdict": "SETTLED",
+        "receipt_sha256": "ac5f3c6509988edd32e1382fc70b87884ff72b3431deebc8da031b4e863f286a"
+      },
+      "binding": {
+        "product": "OrbitReceipt x402 binding",
+        "version": 1,
+        "receipt_sha256": "ac5f3c6509988edd32e1382fc70b87884ff72b3431deebc8da031b4e863f286a",
+        "tx_hash": "39d6753ed0b81d58592b2ec9f9d5e0d3472c7c63d2bb5daccf6a3bb22a407bbb",
+        "challenge_sha256": "760a12ea12f727d1ffa4a9f88be006ce63080b0b78e866d441fc4ffdb5f96a5a",
+        "resource": {
+          "url": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+          "description": "Playground sample: seven-day weather forecast for a city",
+          "mimeType": "application/json",
+          "serviceName": "Rail402 Playground sample",
+          "tags": [
+            "weather",
+            "forecast",
+            "sample"
+          ]
+        },
+        "requirements": {
+          "scheme": "exact",
+          "network": "stellar:testnet",
+          "amount": "100000",
+          "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+          "payTo": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "areFeesSponsored": true
+          }
+        },
+        "matched_leg": {
+          "from": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+          "to": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+          "amount": "0.0100000",
+          "asset": "USDC",
+          "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "type": "soroban_transfer",
+          "classification": {
+            "label": "likely_x402",
+            "score": 11,
+            "reasons": [
+              "SEP-41 Soroban transfer",
+              "single transfer leg (x402 exact shape)",
+              "facilitator-sponsored: tx source != payer",
+              "stablecoin USDC",
+              "micropayment <= 1 stablecoin"
+            ]
+          }
+        },
+        "checks": [],
+        "checks_passed": [
+          "SCHEME_EXACT",
+          "NETWORK_MATCH",
+          "SETTLED_ON_LEDGER",
+          "PAYTO_MATCH",
+          "AMOUNT_EXACT_ATOMIC",
+          "ASSET_SAC_KNOWN_ISSUER_MATCH"
+        ],
+        "verdict": "BOUND",
+        "binding_sha256": "ed9d4a2895dafa2b3a9dae333aec9bf7637568cb418075ff2aac0447a80559ae"
+      },
+      "verdict": "BOUND",
+      "anchor_tx": "84bc61878b982f143976a6c1403a0980930add532ad157d82fbb1031b247ff20",
+      "anchor_ledger": 6284797,
+      "already_anchored": false,
+      "anchor_readback": {
+        "anchored_at": 1797447639,
+        "ledger": 6284796,
+        "reporter": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+        "tx_hash": "39d6753ed0b81d58592b2ec9f9d5e0d3472c7c63d2bb5daccf6a3bb22a407bbb",
+        "verdict": 0,
+        "verdict_label": "SETTLED",
+        "last_modified_ledger": 6284797,
+        "contract": "CCGDKDJXRD2LNRGT2SJ6R7DXZNEMLHOAXTW36QL7DO6IGMLDN32I53UC"
+      },
+      "anchor_readback_error": null,
+      "history_entry": {
+        "merchant": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+        "facilitator": "GBN6JD47HWWHLAVP3GQMDZEKEWMUUC6MZU5R25P4CLXTBMBGWHJ36ZKE",
+        "verdict": "BOUND",
+        "tx_hash": "39d6753ed0b81d58592b2ec9f9d5e0d3472c7c63d2bb5daccf6a3bb22a407bbb",
+        "ledger": 6284796,
+        "amount": "0.0100000",
+        "asset": "USDC",
+        "resource": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+        "recorded_at": "2026-12-16T19:00:39Z",
+        "source": "scripts/router_flip.py recorded run"
+      }
+    },
+    {
+      "merchant_id": "playground-forecast",
+      "url": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+      "challenge": {
+        "x402Version": 2,
+        "error": "Payment required",
+        "resource": {
+          "url": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+          "description": "Playground sample: seven-day weather forecast for a city",
+          "mimeType": "application/json",
+          "serviceName": "Rail402 Playground sample",
+          "tags": [
+            "weather",
+            "forecast",
+            "sample"
+          ]
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "stellar:testnet",
+            "amount": "100000",
+            "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+            "payTo": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "areFeesSponsored": true
+            }
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "queryParams": {},
+                "method": "GET",
+                "pathParams": {
+                  "city": "Ankara"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "city": "Ankara",
+                  "days": [
+                    {
+                      "day": 1,
+                      "high": 16,
+                      "low": 7,
+                      "conditions": "light rain"
+                    },
+                    {
+                      "day": 2,
+                      "high": 12,
+                      "low": 8,
+                      "conditions": "partly cloudy"
+                    },
+                    {
+                      "day": 3,
+                      "high": 22,
+                      "low": 14,
+                      "conditions": "sunny"
+                    },
+                    {
+                      "day": 4,
+                      "high": 14,
+                      "low": 9,
+                      "conditions": "sunny"
+                    },
+                    {
+                      "day": 5,
+                      "high": 22,
+                      "low": 18,
+                      "conditions": "sunny"
+                    },
+                    {
+                      "day": 6,
+                      "high": 21,
+                      "low": 14,
+                      "conditions": "sunny"
+                    },
+                    {
+                      "day": 7,
+                      "high": 24,
+                      "low": 15,
+                      "conditions": "sunny"
+                    }
+                  ],
+                  "source": "Rail402 Playground sample data"
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": false
+                    },
+                    "pathParams": {
+                      "type": "object",
+                      "properties": {
+                        "city": {
+                          "type": "string",
+                          "maxLength": 80,
+                          "description": "City name"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "city"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            },
+            "routeTemplate": "/lab/sell/forecast/:city"
+          }
+        }
+      },
+      "http_status": 200,
+      "settle_response": {
+        "success": true,
+        "payer": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+        "transaction": "6f600a581fe65a171478d960d54576c5acd1a5e7eb61d6d151a62d081c3c6f81",
+        "network": "stellar:testnet"
+      },
+      "error": null,
+      "body_excerpt": "{\"city\":\"Jakarta\",\"days\":[{\"day\":1,\"high\":20,\"low\":11,\"conditions\":\"cloudy\"},{\"day\":2,\"high\":14,\"low\":7,\"conditions\":\"showers\"},{\"day\":3,\"high\":15,\"low\":11,\"conditions\":\"cloudy\"},{\"day\":4,\"high\":19,\"low\":13,\"conditions\":\"partly cloudy\"},{\"day\":5,\"high\":24,\"low\":17,\"conditions\":\"sunny\"},{\"day\":6,\"high\":13,\"low\":5,\"conditions\":\"light rain\"},{\"day\":7,\"high\":28,\"low\":22,\"conditions\":\"partly cloudy\"}],\"source\":\"Rail402 Playground sample data\"}",
+      "receipt": {
+        "product": "OrbitReceipt",
+        "version": 3,
+        "policy": {
+          "caps": null,
+          "allowlist": null
+        },
+        "network": "testnet",
+        "tx_hash": "6f600a581fe65a171478d960d54576c5acd1a5e7eb61d6d151a62d081c3c6f81",
+        "ledger": 6284803,
+        "created_at": "2026-12-16T19:01:09Z",
+        "successful": true,
+        "source_account": "GC542Q4V3PWV2UGLW7JNZTKRRSBKCGG6LRX3VGKHXSRYUT3EY5QI6HL5",
+        "fee_charged_stroops": "11781",
+        "memo": null,
+        "operation_count": 1,
+        "payment_legs": [
+          {
+            "from": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+            "to": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+            "amount": "0.0100000",
+            "asset": "USDC",
+            "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+            "type": "soroban_transfer",
+            "classification": {
+              "label": "likely_x402",
+              "score": 11,
+              "reasons": [
+                "SEP-41 Soroban transfer",
+                "single transfer leg (x402 exact shape)",
+                "facilitator-sponsored: tx source != payer",
+                "stablecoin USDC",
+                "micropayment <= 1 stablecoin"
+              ]
+            }
+          }
+        ],
+        "policy_checks": [],
+        "verdict": "SETTLED",
+        "receipt_sha256": "6080e7f0251b239ae08ed7737d0bb55a7cac385fa563a918e0bd6c8faa17de57"
+      },
+      "binding": {
+        "product": "OrbitReceipt x402 binding",
+        "version": 1,
+        "receipt_sha256": "6080e7f0251b239ae08ed7737d0bb55a7cac385fa563a918e0bd6c8faa17de57",
+        "tx_hash": "6f600a581fe65a171478d960d54576c5acd1a5e7eb61d6d151a62d081c3c6f81",
+        "challenge_sha256": "760a12ea12f727d1ffa4a9f88be006ce63080b0b78e866d441fc4ffdb5f96a5a",
+        "resource": {
+          "url": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+          "description": "Playground sample: seven-day weather forecast for a city",
+          "mimeType": "application/json",
+          "serviceName": "Rail402 Playground sample",
+          "tags": [
+            "weather",
+            "forecast",
+            "sample"
+          ]
+        },
+        "requirements": {
+          "scheme": "exact",
+          "network": "stellar:testnet",
+          "amount": "100000",
+          "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+          "payTo": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "areFeesSponsored": true
+          }
+        },
+        "matched_leg": {
+          "from": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+          "to": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+          "amount": "0.0100000",
+          "asset": "USDC",
+          "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "type": "soroban_transfer",
+          "classification": {
+            "label": "likely_x402",
+            "score": 11,
+            "reasons": [
+              "SEP-41 Soroban transfer",
+              "single transfer leg (x402 exact shape)",
+              "facilitator-sponsored: tx source != payer",
+              "stablecoin USDC",
+              "micropayment <= 1 stablecoin"
+            ]
+          }
+        },
+        "checks": [],
+        "checks_passed": [
+          "SCHEME_EXACT",
+          "NETWORK_MATCH",
+          "SETTLED_ON_LEDGER",
+          "PAYTO_MATCH",
+          "AMOUNT_EXACT_ATOMIC",
+          "ASSET_SAC_KNOWN_ISSUER_MATCH"
+        ],
+        "verdict": "BOUND",
+        "binding_sha256": "ba00bed08ce0eaf4088a84378eaead82fc16bd7ece6bc9db48f45c50af83768f"
+      },
+      "verdict": "BOUND",
+      "anchor_tx": "6cf04aafe4814a9993f3defa713c564c0d1abc368530d73dc0c7a0acfd97db26",
+      "anchor_ledger": 6284804,
+      "already_anchored": false,
+      "anchor_readback": {
+        "anchored_at": 1797447674,
+        "ledger": 6284803,
+        "reporter": "GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I",
+        "tx_hash": "6f600a581fe65a171478d960d54576c5acd1a5e7eb61d6d151a62d081c3c6f81",
+        "verdict": 0,
+        "verdict_label": "SETTLED",
+        "last_modified_ledger": 6284804,
+        "contract": "CCGDKDJXRD2LNRGT2SJ6R7DXZNEMLHOAXTW36QL7DO6IGMLDN32I53UC"
+      },
+      "anchor_readback_error": null,
+      "history_entry": {
+        "merchant": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+        "facilitator": "GC542Q4V3PWV2UGLW7JNZTKRRSBKCGG6LRX3VGKHXSRYUT3EY5QI6HL5",
+        "verdict": "BOUND",
+        "tx_hash": "6f600a581fe65a171478d960d54576c5acd1a5e7eb61d6d151a62d081c3c6f81",
+        "ledger": 6284803,
+        "amount": "0.0100000",
+        "asset": "USDC",
+        "resource": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+        "recorded_at": "2026-12-16T19:01:15Z",
+        "source": "scripts/router_flip.py recorded run"
+      }
+    }
+  ],
+  "route_after_exploration": {
+    "verdict": "PAY",
+    "pay_first": "playground-forecast",
+    "plan": {
+      "merchant": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+      "facilitator": "GBN6JD47HWWHLAVP3GQMDZEKEWMUUC6MZU5R25P4CLXTBMBGWHJ36ZKE",
+      "resource": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+      "price": "0.01",
+      "asset": "USDC",
+      "expected_cost": "0.0152184",
+      "success_prob": 0.6571,
+      "max_attempts_in_budget": 5,
+      "idempotency_key": "7cf72b9bd9f47b3e99ed9a76ba8f02b1",
+      "retry_rule": "same idempotency key; on FAILED receipt, demote merchant and move to next fallback, never re-pay a BOUND receipt"
+    },
+    "fallback_chain": [
+      "sdf-x402-demo",
+      "policy-pay-demo"
+    ],
+    "ranking": [
+      {
+        "id": "playground-forecast",
+        "resource": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+        "merchant": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+        "facilitator": "GBN6JD47HWWHLAVP3GQMDZEKEWMUUC6MZU5R25P4CLXTBMBGWHJ36ZKE",
+        "preflight": "GO",
+        "preflight_reasons": [],
+        "warnings": [],
+        "price": "0.01",
+        "asset": "USDC",
+        "success_prob": 0.6571,
+        "expected_cost": "0.0152184",
+        "tag_fit": 0.333,
+        "merchant_tier": "ORBIT_BRONZE",
+        "merchant_score": 9.0,
+        "fees_sponsored": true,
+        "latency_ms": 522,
+        "route_score": 77.04
+      },
+      {
+        "id": "sdf-x402-demo",
+        "resource": "https://stellar.org/x402-demo/api/protected/testnet",
+        "merchant": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+        "facilitator": "GAXTZ42R6VEG4GVLBBWBJCR5ZHWJPIMYVVUAHD3DWXHNKNSSDBSXOI2C",
+        "preflight": "GO",
+        "preflight_reasons": [],
+        "warnings": [],
+        "price": "0.01",
+        "asset": "USDC",
+        "success_prob": 0.6571,
+        "expected_cost": "0.0152184",
+        "tag_fit": 0.333,
+        "merchant_tier": "ORBIT_BRONZE",
+        "merchant_score": 9.0,
+        "fees_sponsored": true,
+        "latency_ms": 557,
+        "route_score": 76.97
+      },
+      {
+        "id": "policy-pay-demo",
+        "resource": "https://stellar-policy-pay.vercel.app/api/demo/x402/data",
+        "merchant": "GDVIEIGDYPGXV74XRG2QCAF4NZJ6UQFNACY542PCROL4UGULOVBC6FO6",
+        "facilitator": null,
+        "preflight": "GO",
+        "preflight_reasons": [],
+        "warnings": [],
+        "price": "0.01",
+        "asset": "USDC",
+        "success_prob": 0.4,
+        "expected_cost": "0.0250000",
+        "tag_fit": 0.333,
+        "merchant_tier": "DEMOTED",
+        "merchant_score": -4.0,
+        "fees_sponsored": true,
+        "latency_ms": 681,
+        "route_score": 54.65
+      }
+    ],
+    "rejected": [
+      {
+        "id": "rail402-weather",
+        "resource": "https://demo.rail402.dev/weather?city=Jakarta",
+        "merchant": "GBSVTVRQ4AEFRNGH2MIOOWZSAVLZKOKNKI4UAGSMBZSNRP4I3FL3ELYP",
+        "facilitator": null,
+        "preflight": "GO",
+        "preflight_reasons": [],
+        "warnings": [],
+        "price": "0.001",
+        "asset": "USDC",
+        "success_prob": 0.5,
+        "expected_cost": "0.0020000",
+        "tag_fit": 0.0,
+        "merchant_tier": "UNRANKED",
+        "merchant_score": 0.0,
+        "fees_sponsored": true,
+        "latency_ms": 629
+      },
+      {
+        "id": "stellar-fortunes",
+        "resource": "https://try-cli-jukj.onrender.com/fortune",
+        "merchant": "GBCKZHYGFWRS77UVZCOGTST55OL3HHXDSAYZRKPNBQGO5DXHSCBGRL7B",
+        "facilitator": null,
+        "preflight": "GO",
+        "preflight_reasons": [],
+        "warnings": [],
+        "price": "0.01",
+        "asset": "USDC",
+        "success_prob": 0.5,
+        "expected_cost": "0.0200000",
+        "tag_fit": 0.0,
+        "merchant_tier": "UNRANKED",
+        "merchant_score": 0.0,
+        "fees_sponsored": true,
+        "latency_ms": 671
+      }
+    ],
+    "saving": {
+      "vs_blind_first_pay_pct": 0.0,
+      "blind_candidate": "sdf-x402-demo"
+    },
+    "motivation": "merchants/facilitators earn routing priority + badge tiers (BRONZE 3 / SILVER 10 / GOLD 25) only from verified BOUND receipts; FAILED/POLICY_BREACH demotes. Correct settlement wins the next transaction.",
+    "learn_rule": "feed every receipt verdict back into history; the next route re-ranks automatically",
+    "reputation": {
+      "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W": {
+        "score": 9.0,
+        "bound": 3,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.7142857142857143,
+        "tier": "ORBIT_BRONZE"
+      },
+      "GB7FDKSNH3KPFPP2WKDNYWCLKNZP5V6RJUDXVJIEC4WGCDRWFJWLVOM7": {
+        "score": 3.0,
+        "bound": 1,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.6,
+        "tier": "ORBIT_BRONZE"
+      },
+      "GDHLKVBQYF72CGD6C5G6S7L63SV7LPSDZL273IAYXS3IXI2WQYD5O222": {
+        "score": 3.0,
+        "bound": 1,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.6,
+        "tier": "ORBIT_BRONZE"
+      },
+      "GDVIEIGDYPGXV74XRG2QCAF4NZJ6UQFNACY542PCROL4UGULOVBC6FO6": {
+        "score": -4.0,
+        "bound": 0,
+        "settled": 0,
+        "failed": 1,
+        "success_prob": 0.4,
+        "tier": "DEMOTED"
+      },
+      "GAXTZ42R6VEG4GVLBBWBJCR5ZHWJPIMYVVUAHD3DWXHNKNSSDBSXOI2C": {
+        "score": 3.0,
+        "bound": 1,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.6,
+        "tier": "ORBIT_BRONZE"
+      },
+      "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH": {
+        "score": 9.0,
+        "bound": 3,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.7142857142857143,
+        "tier": "ORBIT_BRONZE"
+      },
+      "GBXROJWB3LN62Z3O55C36JMGC4ZN2DG5YLRPO67OOCQAFW4V6IXLRK2S": {
+        "score": 3.0,
+        "bound": 1,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.6,
+        "tier": "ORBIT_BRONZE"
+      },
+      "GD6HPZE6YMM3DBSMPBAHQESXB6NUVLQD3TSXUXKZFIWJ5LQPBWF6A2TC": {
+        "score": 3.0,
+        "bound": 1,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.6,
+        "tier": "ORBIT_BRONZE"
+      },
+      "GBN6JD47HWWHLAVP3GQMDZEKEWMUUC6MZU5R25P4CLXTBMBGWHJ36ZKE": {
+        "score": 3.0,
+        "bound": 1,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.6,
+        "tier": "ORBIT_BRONZE"
+      }
+    }
+  },
+  "route_final": {
+    "verdict": "PAY",
+    "pay_first": "playground-forecast",
+    "plan": {
+      "merchant": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+      "facilitator": "GC542Q4V3PWV2UGLW7JNZTKRRSBKCGG6LRX3VGKHXSRYUT3EY5QI6HL5",
+      "resource": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+      "price": "0.01",
+      "asset": "USDC",
+      "expected_cost": "0.0148148",
+      "success_prob": 0.675,
+      "max_attempts_in_budget": 5,
+      "idempotency_key": "7cf72b9bd9f47b3e99ed9a76ba8f02b1",
+      "retry_rule": "same idempotency key; on FAILED receipt, demote merchant and move to next fallback, never re-pay a BOUND receipt"
+    },
+    "fallback_chain": [
+      "sdf-x402-demo",
+      "policy-pay-demo"
+    ],
+    "ranking": [
+      {
+        "id": "playground-forecast",
+        "resource": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+        "merchant": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+        "facilitator": "GC542Q4V3PWV2UGLW7JNZTKRRSBKCGG6LRX3VGKHXSRYUT3EY5QI6HL5",
+        "preflight": "GO",
+        "preflight_reasons": [],
+        "warnings": [],
+        "price": "0.01",
+        "asset": "USDC",
+        "success_prob": 0.675,
+        "expected_cost": "0.0148148",
+        "tag_fit": 0.333,
+        "merchant_tier": "ORBIT_SILVER",
+        "merchant_score": 12.0,
+        "fees_sponsored": true,
+        "latency_ms": 522,
+        "route_score": 77.49
+      },
+      {
+        "id": "sdf-x402-demo",
+        "resource": "https://stellar.org/x402-demo/api/protected/testnet",
+        "merchant": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+        "facilitator": "GAXTZ42R6VEG4GVLBBWBJCR5ZHWJPIMYVVUAHD3DWXHNKNSSDBSXOI2C",
+        "preflight": "GO",
+        "preflight_reasons": [],
+        "warnings": [],
+        "price": "0.01",
+        "asset": "USDC",
+        "success_prob": 0.6571,
+        "expected_cost": "0.0152184",
+        "tag_fit": 0.333,
+        "merchant_tier": "ORBIT_BRONZE",
+        "merchant_score": 9.0,
+        "fees_sponsored": true,
+        "latency_ms": 557,
+        "route_score": 75.91
+      },
+      {
+        "id": "policy-pay-demo",
+        "resource": "https://stellar-policy-pay.vercel.app/api/demo/x402/data",
+        "merchant": "GDVIEIGDYPGXV74XRG2QCAF4NZJ6UQFNACY542PCROL4UGULOVBC6FO6",
+        "facilitator": null,
+        "preflight": "GO",
+        "preflight_reasons": [],
+        "warnings": [],
+        "price": "0.01",
+        "asset": "USDC",
+        "success_prob": 0.4,
+        "expected_cost": "0.0250000",
+        "tag_fit": 0.333,
+        "merchant_tier": "DEMOTED",
+        "merchant_score": -4.0,
+        "fees_sponsored": true,
+        "latency_ms": 681,
+        "route_score": 54.0
+      }
+    ],
+    "rejected": [
+      {
+        "id": "rail402-weather",
+        "resource": "https://demo.rail402.dev/weather?city=Jakarta",
+        "merchant": "GBSVTVRQ4AEFRNGH2MIOOWZSAVLZKOKNKI4UAGSMBZSNRP4I3FL3ELYP",
+        "facilitator": null,
+        "preflight": "GO",
+        "preflight_reasons": [],
+        "warnings": [],
+        "price": "0.001",
+        "asset": "USDC",
+        "success_prob": 0.5,
+        "expected_cost": "0.0020000",
+        "tag_fit": 0.0,
+        "merchant_tier": "UNRANKED",
+        "merchant_score": 0.0,
+        "fees_sponsored": true,
+        "latency_ms": 629
+      },
+      {
+        "id": "stellar-fortunes",
+        "resource": "https://try-cli-jukj.onrender.com/fortune",
+        "merchant": "GBCKZHYGFWRS77UVZCOGTST55OL3HHXDSAYZRKPNBQGO5DXHSCBGRL7B",
+        "facilitator": null,
+        "preflight": "GO",
+        "preflight_reasons": [],
+        "warnings": [],
+        "price": "0.01",
+        "asset": "USDC",
+        "success_prob": 0.5,
+        "expected_cost": "0.0200000",
+        "tag_fit": 0.0,
+        "merchant_tier": "UNRANKED",
+        "merchant_score": 0.0,
+        "fees_sponsored": true,
+        "latency_ms": 671
+      }
+    ],
+    "saving": {
+      "vs_blind_first_pay_pct": 2.7,
+      "blind_candidate": "sdf-x402-demo"
+    },
+    "motivation": "merchants/facilitators earn routing priority + badge tiers (BRONZE 3 / SILVER 10 / GOLD 25) only from verified BOUND receipts; FAILED/POLICY_BREACH demotes. Correct settlement wins the next transaction.",
+    "learn_rule": "feed every receipt verdict back into history; the next route re-ranks automatically",
+    "reputation": {
+      "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W": {
+        "score": 9.0,
+        "bound": 3,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.7142857142857143,
+        "tier": "ORBIT_BRONZE"
+      },
+      "GB7FDKSNH3KPFPP2WKDNYWCLKNZP5V6RJUDXVJIEC4WGCDRWFJWLVOM7": {
+        "score": 3.0,
+        "bound": 1,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.6,
+        "tier": "ORBIT_BRONZE"
+      },
+      "GDHLKVBQYF72CGD6C5G6S7L63SV7LPSDZL273IAYXS3IXI2WQYD5O222": {
+        "score": 3.0,
+        "bound": 1,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.6,
+        "tier": "ORBIT_BRONZE"
+      },
+      "GDVIEIGDYPGXV74XRG2QCAF4NZJ6UQFNACY542PCROL4UGULOVBC6FO6": {
+        "score": -4.0,
+        "bound": 0,
+        "settled": 0,
+        "failed": 1,
+        "success_prob": 0.4,
+        "tier": "DEMOTED"
+      },
+      "GAXTZ42R6VEG4GVLBBWBJCR5ZHWJPIMYVVUAHD3DWXHNKNSSDBSXOI2C": {
+        "score": 3.0,
+        "bound": 1,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.6,
+        "tier": "ORBIT_BRONZE"
+      },
+      "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH": {
+        "score": 12.0,
+        "bound": 4,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.75,
+        "tier": "ORBIT_SILVER"
+      },
+      "GBXROJWB3LN62Z3O55C36JMGC4ZN2DG5YLRPO67OOCQAFW4V6IXLRK2S": {
+        "score": 3.0,
+        "bound": 1,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.6,
+        "tier": "ORBIT_BRONZE"
+      },
+      "GD6HPZE6YMM3DBSMPBAHQESXB6NUVLQD3TSXUXKZFIWJ5LQPBWF6A2TC": {
+        "score": 3.0,
+        "bound": 1,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.6,
+        "tier": "ORBIT_BRONZE"
+      },
+      "GBN6JD47HWWHLAVP3GQMDZEKEWMUUC6MZU5R25P4CLXTBMBGWHJ36ZKE": {
+        "score": 3.0,
+        "bound": 1,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.6,
+        "tier": "ORBIT_BRONZE"
+      },
+      "GC542Q4V3PWV2UGLW7JNZTKRRSBKCGG6LRX3VGKHXSRYUT3EY5QI6HL5": {
+        "score": 3.0,
+        "bound": 1,
+        "settled": 0,
+        "failed": 0,
+        "success_prob": 0.6,
+        "tier": "ORBIT_BRONZE"
+      }
+    }
+  },
+  "history_before": [
+    {
+      "merchant": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+      "facilitator": "GB7FDKSNH3KPFPP2WKDNYWCLKNZP5V6RJUDXVJIEC4WGCDRWFJWLVOM7",
+      "verdict": "BOUND",
+      "tx_hash": "56b4a0d246e4095ec5a84eeae12b9106bd13e913f138c22f6a48130772626803",
+      "ledger": 6284401,
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "resource": "https://stellar.org/x402-demo/api/protected/testnet",
+      "recorded_at": "2026-12-16T18:27:39Z",
+      "source": "docs/facilitator-proof.json (seed)"
+    },
+    {
+      "merchant": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+      "facilitator": "GDHLKVBQYF72CGD6C5G6S7L63SV7LPSDZL273IAYXS3IXI2WQYD5O222",
+      "verdict": "BOUND",
+      "tx_hash": "6a080a7968ee823da5b150405a0654c209ff81aa2c092dd30a54f22196dedff6",
+      "ledger": 6284648,
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "resource": "https://stellar.org/x402-demo/api/protected/testnet",
+      "recorded_at": "2026-12-16T18:48:30Z",
+      "source": "scripts/router_loop.py recorded run"
+    },
+    {
+      "merchant": "GDVIEIGDYPGXV74XRG2QCAF4NZJ6UQFNACY542PCROL4UGULOVBC6FO6",
+      "facilitator": null,
+      "verdict": "FAILED",
+      "tx_hash": null,
+      "ledger": null,
+      "amount": null,
+      "asset": null,
+      "resource": "https://stellar-policy-pay.vercel.app/api/demo/x402/data",
+      "http_status": 503,
+      "error": "Payment settlement is unavailable. Retry the same authorization.",
+      "recorded_at": "2026-12-16T18:54:59Z",
+      "source": "scripts/router_flip.py first recorded run (recovered after anchor-readback crash; demotion)"
+    },
+    {
+      "merchant": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+      "facilitator": "GAXTZ42R6VEG4GVLBBWBJCR5ZHWJPIMYVVUAHD3DWXHNKNSSDBSXOI2C",
+      "verdict": "BOUND",
+      "tx_hash": "372ccb8417f87df38d8ae29a92abe1f83043618fcd79976877620b5290e60c53",
+      "ledger": 6284729,
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "resource": "https://stellar.org/x402-demo/api/protected/testnet",
+      "anchor_tx": "7e7e8a0dba3713a4dcedbba1421dec29851cc7295f6a92dbde8c7ac0bb6bb1ef",
+      "recorded_at": "2026-12-16T18:54:59Z",
+      "source": "scripts/router_flip.py first recorded run (recovered after anchor-readback crash)"
+    }
+  ],
+  "history_after": [
+    {
+      "merchant": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+      "facilitator": "GB7FDKSNH3KPFPP2WKDNYWCLKNZP5V6RJUDXVJIEC4WGCDRWFJWLVOM7",
+      "verdict": "BOUND",
+      "tx_hash": "56b4a0d246e4095ec5a84eeae12b9106bd13e913f138c22f6a48130772626803",
+      "ledger": 6284401,
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "resource": "https://stellar.org/x402-demo/api/protected/testnet",
+      "recorded_at": "2026-12-16T18:27:39Z",
+      "source": "docs/facilitator-proof.json (seed)"
+    },
+    {
+      "merchant": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+      "facilitator": "GDHLKVBQYF72CGD6C5G6S7L63SV7LPSDZL273IAYXS3IXI2WQYD5O222",
+      "verdict": "BOUND",
+      "tx_hash": "6a080a7968ee823da5b150405a0654c209ff81aa2c092dd30a54f22196dedff6",
+      "ledger": 6284648,
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "resource": "https://stellar.org/x402-demo/api/protected/testnet",
+      "recorded_at": "2026-12-16T18:48:30Z",
+      "source": "scripts/router_loop.py recorded run"
+    },
+    {
+      "merchant": "GDVIEIGDYPGXV74XRG2QCAF4NZJ6UQFNACY542PCROL4UGULOVBC6FO6",
+      "facilitator": null,
+      "verdict": "FAILED",
+      "tx_hash": null,
+      "ledger": null,
+      "amount": null,
+      "asset": null,
+      "resource": "https://stellar-policy-pay.vercel.app/api/demo/x402/data",
+      "http_status": 503,
+      "error": "Payment settlement is unavailable. Retry the same authorization.",
+      "recorded_at": "2026-12-16T18:54:59Z",
+      "source": "scripts/router_flip.py first recorded run (recovered after anchor-readback crash; demotion)"
+    },
+    {
+      "merchant": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+      "facilitator": "GAXTZ42R6VEG4GVLBBWBJCR5ZHWJPIMYVVUAHD3DWXHNKNSSDBSXOI2C",
+      "verdict": "BOUND",
+      "tx_hash": "372ccb8417f87df38d8ae29a92abe1f83043618fcd79976877620b5290e60c53",
+      "ledger": 6284729,
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "resource": "https://stellar.org/x402-demo/api/protected/testnet",
+      "anchor_tx": "7e7e8a0dba3713a4dcedbba1421dec29851cc7295f6a92dbde8c7ac0bb6bb1ef",
+      "recorded_at": "2026-12-16T18:54:59Z",
+      "source": "scripts/router_flip.py first recorded run (recovered after anchor-readback crash)"
+    },
+    {
+      "merchant": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+      "facilitator": "GBXROJWB3LN62Z3O55C36JMGC4ZN2DG5YLRPO67OOCQAFW4V6IXLRK2S",
+      "verdict": "BOUND",
+      "tx_hash": "25394612fe8be1d98566c2e3a299992144edad5d4ec08a4ec47e7bf9d2ec50d3",
+      "ledger": 6284774,
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "resource": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+      "recorded_at": "2026-12-16T18:58:49Z",
+      "source": "scripts/router_flip.py recorded run"
+    },
+    {
+      "merchant": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+      "facilitator": "GD6HPZE6YMM3DBSMPBAHQESXB6NUVLQD3TSXUXKZFIWJ5LQPBWF6A2TC",
+      "verdict": "BOUND",
+      "tx_hash": "28494ef1e3ccab4dfc0a9fa43bb21ee905e4d0463605306892facddab1334e98",
+      "ledger": 6284780,
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "resource": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+      "recorded_at": "2026-12-16T18:59:24Z",
+      "source": "scripts/router_flip.py recorded run"
+    },
+    {
+      "merchant": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+      "facilitator": "GBN6JD47HWWHLAVP3GQMDZEKEWMUUC6MZU5R25P4CLXTBMBGWHJ36ZKE",
+      "verdict": "BOUND",
+      "tx_hash": "39d6753ed0b81d58592b2ec9f9d5e0d3472c7c63d2bb5daccf6a3bb22a407bbb",
+      "ledger": 6284796,
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "resource": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+      "recorded_at": "2026-12-16T19:00:39Z",
+      "source": "scripts/router_flip.py recorded run"
+    },
+    {
+      "merchant": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+      "facilitator": "GC542Q4V3PWV2UGLW7JNZTKRRSBKCGG6LRX3VGKHXSRYUT3EY5QI6HL5",
+      "verdict": "BOUND",
+      "tx_hash": "6f600a581fe65a171478d960d54576c5acd1a5e7eb61d6d151a62d081c3c6f81",
+      "ledger": 6284803,
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "resource": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+      "recorded_at": "2026-12-16T19:01:15Z",
+      "source": "scripts/router_flip.py recorded run"
+    }
+  ],
+  "delta": {
+    "pay_first_before": "sdf-x402-demo",
+    "pay_first_after_exploration": "playground-forecast",
+    "pay_first_final": "playground-forecast",
+    "flipped": true,
+    "execution_merchant": "playground-forecast",
+    "exploration_payments": [
+      {
+        "kind": "exploration",
+        "merchant_id": "playground-forecast",
+        "verdict": "BOUND",
+        "tx_hash": "25394612fe8be1d98566c2e3a299992144edad5d4ec08a4ec47e7bf9d2ec50d3",
+        "route_after": {
+          "pay_first": "sdf-x402-demo",
+          "ranking": [
+            {
+              "id": "sdf-x402-demo",
+              "route_score": 76.97,
+              "expected_cost": "0.0152184",
+              "success_prob": 0.6571,
+              "merchant_score": 9.0,
+              "merchant_tier": "ORBIT_BRONZE"
+            },
+            {
+              "id": "playground-forecast",
+              "route_score": 72.14,
+              "expected_cost": "0.0166667",
+              "success_prob": 0.6,
+              "merchant_score": 3.0,
+              "merchant_tier": "ORBIT_BRONZE"
+            },
+            {
+              "id": "policy-pay-demo",
+              "route_score": 54.65,
+              "expected_cost": "0.0250000",
+              "success_prob": 0.4,
+              "merchant_score": -4.0,
+              "merchant_tier": "DEMOTED"
+            }
+          ],
+          "rejected": [
+            "rail402-weather",
+            "stellar-fortunes"
+          ]
+        }
+      },
+      {
+        "kind": "exploration",
+        "merchant_id": "playground-forecast",
+        "verdict": "BOUND",
+        "tx_hash": "28494ef1e3ccab4dfc0a9fa43bb21ee905e4d0463605306892facddab1334e98",
+        "route_after": {
+          "pay_first": "sdf-x402-demo",
+          "ranking": [
+            {
+              "id": "sdf-x402-demo",
+              "route_score": 76.97,
+              "expected_cost": "0.0152184",
+              "success_prob": 0.6571,
+              "merchant_score": 9.0,
+              "merchant_tier": "ORBIT_BRONZE"
+            },
+            {
+              "id": "playground-forecast",
+              "route_score": 75.0,
+              "expected_cost": "0.0157903",
+              "success_prob": 0.6333,
+              "merchant_score": 6.0,
+              "merchant_tier": "ORBIT_BRONZE"
+            },
+            {
+              "id": "policy-pay-demo",
+              "route_score": 54.65,
+              "expected_cost": "0.0250000",
+              "success_prob": 0.4,
+              "merchant_score": -4.0,
+              "merchant_tier": "DEMOTED"
+            }
+          ],
+          "rejected": [
+            "rail402-weather",
+            "stellar-fortunes"
+          ]
+        }
+      },
+      {
+        "kind": "exploration",
+        "merchant_id": "playground-forecast",
+        "verdict": "BOUND",
+        "tx_hash": "39d6753ed0b81d58592b2ec9f9d5e0d3472c7c63d2bb5daccf6a3bb22a407bbb",
+        "route_after": {
+          "pay_first": "playground-forecast",
+          "ranking": [
+            {
+              "id": "playground-forecast",
+              "route_score": 77.04,
+              "expected_cost": "0.0152184",
+              "success_prob": 0.6571,
+              "merchant_score": 9.0,
+              "merchant_tier": "ORBIT_BRONZE"
+            },
+            {
+              "id": "sdf-x402-demo",
+              "route_score": 76.97,
+              "expected_cost": "0.0152184",
+              "success_prob": 0.6571,
+              "merchant_score": 9.0,
+              "merchant_tier": "ORBIT_BRONZE"
+            },
+            {
+              "id": "policy-pay-demo",
+              "route_score": 54.65,
+              "expected_cost": "0.0250000",
+              "success_prob": 0.4,
+              "merchant_score": -4.0,
+              "merchant_tier": "DEMOTED"
+            }
+          ],
+          "rejected": [
+            "rail402-weather",
+            "stellar-fortunes"
+          ]
+        }
+      }
+    ],
+    "history_entries_before": 4,
+    "history_entries_after": 8,
+    "ranking_before": [
+      {
+        "id": "sdf-x402-demo",
+        "route_score": 76.97,
+        "expected_cost": "0.0152184",
+        "success_prob": 0.6571,
+        "merchant_score": 9.0,
+        "merchant_tier": "ORBIT_BRONZE"
+      },
+      {
+        "id": "playground-forecast",
+        "route_score": 63.55,
+        "expected_cost": "0.0200000",
+        "success_prob": 0.5,
+        "merchant_score": 0.0,
+        "merchant_tier": "UNRANKED"
+      },
+      {
+        "id": "policy-pay-demo",
+        "route_score": 54.65,
+        "expected_cost": "0.0250000",
+        "success_prob": 0.4,
+        "merchant_score": -4.0,
+        "merchant_tier": "DEMOTED"
+      }
+    ],
+    "ranking_after_exploration": [
+      {
+        "id": "playground-forecast",
+        "route_score": 77.04,
+        "expected_cost": "0.0152184",
+        "success_prob": 0.6571,
+        "merchant_score": 9.0,
+        "merchant_tier": "ORBIT_BRONZE"
+      },
+      {
+        "id": "sdf-x402-demo",
+        "route_score": 76.97,
+        "expected_cost": "0.0152184",
+        "success_prob": 0.6571,
+        "merchant_score": 9.0,
+        "merchant_tier": "ORBIT_BRONZE"
+      },
+      {
+        "id": "policy-pay-demo",
+        "route_score": 54.65,
+        "expected_cost": "0.0250000",
+        "success_prob": 0.4,
+        "merchant_score": -4.0,
+        "merchant_tier": "DEMOTED"
+      }
+    ],
+    "ranking_final": [
+      {
+        "id": "playground-forecast",
+        "route_score": 77.49,
+        "expected_cost": "0.0148148",
+        "success_prob": 0.675,
+        "merchant_score": 12.0,
+        "merchant_tier": "ORBIT_SILVER"
+      },
+      {
+        "id": "sdf-x402-demo",
+        "route_score": 75.91,
+        "expected_cost": "0.0152184",
+        "success_prob": 0.6571,
+        "merchant_score": 9.0,
+        "merchant_tier": "ORBIT_BRONZE"
+      },
+      {
+        "id": "policy-pay-demo",
+        "route_score": 54.0,
+        "expected_cost": "0.0250000",
+        "success_prob": 0.4,
+        "merchant_score": -4.0,
+        "merchant_tier": "DEMOTED"
+      }
+    ],
+    "playground-forecast": {
+      "route_score_before": 63.55,
+      "route_score_after": 77.04,
+      "expected_cost_before": "0.0200000",
+      "expected_cost_after": "0.0152184",
+      "success_prob_before": 0.5,
+      "success_prob_after": 0.6571,
+      "merchant_score_before": 0.0,
+      "merchant_score_after": 9.0,
+      "merchant_tier_before": "UNRANKED",
+      "merchant_tier_after": "ORBIT_BRONZE"
+    },
+    "sdf-x402-demo": {
+      "route_score_before": 76.97,
+      "route_score_after": 76.97,
+      "expected_cost_before": "0.0152184",
+      "expected_cost_after": "0.0152184",
+      "success_prob_before": 0.6571,
+      "success_prob_after": 0.6571,
+      "merchant_score_before": 9.0,
+      "merchant_score_after": 9.0,
+      "merchant_tier_before": "ORBIT_BRONZE",
+      "merchant_tier_after": "ORBIT_BRONZE"
+    }
+  },
+  "honest_scope": "No winner is named or asserted in the executor: exploration pays route()'s current fallback, execution pays route()'s current pay_first, both by id lookup through the same generic x402 pay path. Exploration is a labelled learning budget (max 4 substitute payments): an agent that never pays the fallback can never learn it is better. Candidates/latency are fixed during the run, so only live receipts appended to history (BOUND promotes, FAILED/MISMATCH demotes) and facilitator identity learned from settlement can change the decision. Merchants are distinct real third-party testnet endpoints; amounts are their listed testnet prices. No mainnet funds."
+}

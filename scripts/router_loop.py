@@ -72,11 +72,15 @@ def probe(url, tries=3):
         t0 = time.time()
         req = urllib.request.Request(url, headers={
             "User-Agent": "OrbitRouter-loop/1.0", "Accept": "application/json"})
+        headers = {}
         try:
             with urllib.request.urlopen(req, timeout=45) as r:
                 status, headers = r.status, dict(r.headers)
         except urllib.error.HTTPError as e:
             status, headers = e.code, dict(e.headers)
+        except Exception:  # transient disconnect/timeout: retry, then skip
+            status = None
+            time.sleep(1)
         lat.append(int((time.time() - t0) * 1000))
         pr = headers.get("payment-required") or headers.get("Payment-Required")
         if pr:
@@ -158,10 +162,20 @@ def anchor_binding(keypair, binding, receipt):
             break
         if got.status == GetTransactionStatus.FAILED:
             raise RuntimeError(f"anchor failed: {got.result_xdr}")
+    # Readback can hit transient RPC disconnects after the anchor tx has
+    # already landed; retry, and never lose the payment proof over it.
+    readback, readback_error = None, None
+    for _ in range(5):
+        try:
+            readback = read_anchor("testnet", binding["binding_sha256"])
+            if readback:
+                break
+        except Exception as e:  # noqa: BLE001 - recorded, not hidden
+            readback_error = str(e)
+        time.sleep(2)
     return {"anchor_tx": sent.hash, "anchor_ledger": ledger,
-            "already_anchored": False,
-            "anchor_readback": read_anchor("testnet",
-                                           binding["binding_sha256"])}
+            "already_anchored": False, "anchor_readback": readback,
+            "anchor_readback_error": readback_error}
 
 
 def main():

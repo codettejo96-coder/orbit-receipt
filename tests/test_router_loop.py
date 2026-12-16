@@ -31,9 +31,11 @@ def test_payment_bound_and_anchored():
 def test_history_saved_and_route_changed():
     d = PROOF["delta"]
     assert d["history_entries_after"] == d["history_entries_before"] + 1
-    assert HISTORY["entries"][-1]["tx_hash"] == \
-        PROOF["history_entry_appended"]["tx_hash"]
-    assert HISTORY["entries"][-1]["verdict"] == "BOUND"
+    # History keeps growing after this recorded loop (flip run appends
+    # more); the loop entry must remain present, not necessarily last.
+    entry = next(e for e in HISTORY["entries"]
+                 if e["tx_hash"] == PROOF["history_entry_appended"]["tx_hash"])
+    assert entry["verdict"] == "BOUND"
     assert d["sdf_merchant_score_after"] > d["sdf_merchant_score_before"]
     assert d["sdf_route_score_after"] > d["sdf_route_score_before"]
     assert float(d["sdf_expected_cost_after"]) < \

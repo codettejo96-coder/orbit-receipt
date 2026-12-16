@@ -27,20 +27,28 @@ const challenge = JSON.parse(Buffer.from(pr, "base64").toString("utf8"));
 console.log("challenge:", JSON.stringify(challenge.accepts[0]));
 
 // 2. Pay it. The facilitator (chosen by the merchant) settles on-chain.
+// Failure is data, not a crash: whatever happens, the raw outcome is
+// written so the router can record a FAILED/MISMATCH receipt and demote.
 const signer = createEd25519Signer(process.env.STELLAR_SECRET, "stellar:testnet");
 const fetchWithPayment = wrapFetchWithPaymentFromConfig(fetch, {
   schemes: [{ network: "stellar:testnet", client: new ExactStellarScheme(signer) }],
 });
-const res = await fetchWithPayment(url);
-const body = await res.text();
-const settleHeader = res.headers.get("payment-response");
-const settle = settleHeader ? decodePaymentResponseHeader(settleHeader) : null;
-console.log("status:", res.status);
+let res = null, body = "", settle = null, error = null;
+try {
+  res = await fetchWithPayment(url);
+  body = await res.text();
+  const settleHeader = res.headers.get("payment-response");
+  settle = settleHeader ? decodePaymentResponseHeader(settleHeader) : null;
+} catch (e) {
+  error = String(e?.message || e).slice(0, 500);
+}
+console.log("status:", res?.status ?? null);
 console.log("settle:", JSON.stringify(settle));
+if (error) console.log("error:", error);
 console.log("body excerpt:", body.slice(0, 200));
-if (res.status !== 200 || !settle?.transaction) throw new Error("payment did not settle");
 
 const out = process.argv[3] || new URL("../../docs/facilitator-proof-raw.json", import.meta.url);
 writeFileSync(out,
-  JSON.stringify({ url, challenge, http_status: res.status, settle, body_excerpt: body.slice(0, 500) }, null, 2));
+  JSON.stringify({ url, challenge, http_status: res?.status ?? null, settle, error, body_excerpt: body.slice(0, 500) }, null, 2));
 console.log("wrote", String(out));
+if (res?.status !== 200 || !settle?.transaction) process.exitCode = 2;

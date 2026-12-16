@@ -25,6 +25,81 @@
       "resource": "https://stellar.org/x402-demo/api/protected/testnet",
       "recorded_at": "2026-12-16T18:48:30Z",
       "source": "scripts/router_loop.py recorded run"
+    },
+    {
+      "merchant": "GDVIEIGDYPGXV74XRG2QCAF4NZJ6UQFNACY542PCROL4UGULOVBC6FO6",
+      "facilitator": null,
+      "verdict": "FAILED",
+      "tx_hash": null,
+      "ledger": null,
+      "amount": null,
+      "asset": null,
+      "resource": "https://stellar-policy-pay.vercel.app/api/demo/x402/data",
+      "http_status": 503,
+      "error": "Payment settlement is unavailable. Retry the same authorization.",
+      "recorded_at": "2026-12-16T18:54:59Z",
+      "source": "scripts/router_flip.py first recorded run (recovered after anchor-readback crash; demotion)"
+    },
+    {
+      "merchant": "GCHEI4PQEFJOA27MNZRPQNLGURS6KASW76X5UZCUZIXCOJLKXYCXOR2W",
+      "facilitator": "GAXTZ42R6VEG4GVLBBWBJCR5ZHWJPIMYVVUAHD3DWXHNKNSSDBSXOI2C",
+      "verdict": "BOUND",
+      "tx_hash": "372ccb8417f87df38d8ae29a92abe1f83043618fcd79976877620b5290e60c53",
+      "ledger": 6284729,
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "resource": "https://stellar.org/x402-demo/api/protected/testnet",
+      "anchor_tx": "7e7e8a0dba3713a4dcedbba1421dec29851cc7295f6a92dbde8c7ac0bb6bb1ef",
+      "recorded_at": "2026-12-16T18:54:59Z",
+      "source": "scripts/router_flip.py first recorded run (recovered after anchor-readback crash)"
+    },
+    {
+      "merchant": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+      "facilitator": "GBXROJWB3LN62Z3O55C36JMGC4ZN2DG5YLRPO67OOCQAFW4V6IXLRK2S",
+      "verdict": "BOUND",
+      "tx_hash": "25394612fe8be1d98566c2e3a299992144edad5d4ec08a4ec47e7bf9d2ec50d3",
+      "ledger": 6284774,
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "resource": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+      "recorded_at": "2026-12-16T18:58:49Z",
+      "source": "scripts/router_flip.py recorded run"
+    },
+    {
+      "merchant": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+      "facilitator": "GD6HPZE6YMM3DBSMPBAHQESXB6NUVLQD3TSXUXKZFIWJ5LQPBWF6A2TC",
+      "verdict": "BOUND",
+      "tx_hash": "28494ef1e3ccab4dfc0a9fa43bb21ee905e4d0463605306892facddab1334e98",
+      "ledger": 6284780,
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "resource": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+      "recorded_at": "2026-12-16T18:59:24Z",
+      "source": "scripts/router_flip.py recorded run"
+    },
+    {
+      "merchant": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+      "facilitator": "GBN6JD47HWWHLAVP3GQMDZEKEWMUUC6MZU5R25P4CLXTBMBGWHJ36ZKE",
+      "verdict": "BOUND",
+      "tx_hash": "39d6753ed0b81d58592b2ec9f9d5e0d3472c7c63d2bb5daccf6a3bb22a407bbb",
+      "ledger": 6284796,
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "resource": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+      "recorded_at": "2026-12-16T19:00:39Z",
+      "source": "scripts/router_flip.py recorded run"
+    },
+    {
+      "merchant": "GCXS4EFFJBYHJEYKCQHY4XNUDMXOGLSTMHPFYE55SSQ5NRE672HCO5ZH",
+      "facilitator": "GC542Q4V3PWV2UGLW7JNZTKRRSBKCGG6LRX3VGKHXSRYUT3EY5QI6HL5",
+      "verdict": "BOUND",
+      "tx_hash": "6f600a581fe65a171478d960d54576c5acd1a5e7eb61d6d151a62d081c3c6f81",
+      "ledger": 6284803,
+      "amount": "0.0100000",
+      "asset": "USDC",
+      "resource": "https://playground.rail402.dev/lab/sell/forecast/Jakarta",
+      "recorded_at": "2026-12-16T19:01:15Z",
+      "source": "scripts/router_flip.py recorded run"
     }
   ]
 }

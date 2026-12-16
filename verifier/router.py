@@ -111,11 +111,13 @@ def route(intent, candidates, history=None, policy=None):
                 "preflight + tag fit", "rejected": rejected,
                 "reputation": scores}
     # Score: expected cost 40, reliability 25, fit 20, speed/fees 15.
+    # Cost points are proportional (40 * cheapest / cost), not a cliff:
+    # a 1% expected-cost edge earns ~1% more cost points, so one learned
+    # receipt can move a close ranking without a 40-point discontinuity.
     costs = [Decimal(v["expected_cost"]) for v in eligible]
-    lo, hi = min(costs), max(costs)
+    lo = min(costs)
     for v in eligible:
-        cost_pts = 40.0 if hi == lo else 40.0 * float(
-            (hi - Decimal(v["expected_cost"])) / (hi - lo))
+        cost_pts = 40.0 * float(lo / Decimal(v["expected_cost"]))
         lat = v["latency_ms"]
         speed_pts = 10.0 if lat is None else max(0.0, 10.0 - lat / 500.0)
         v["route_score"] = round(cost_pts + 25 * v["success_prob"]

@@ -114,6 +114,43 @@ it in `docs/router-loop-proof.json`:
    (channel pool), so merchant reputation is the durable signal — the
    loop learned that from data, not from a claim.
 
+### Recorded decision flip (pay_first actually changes, generic executor)
+
+`scripts/router_flip.py` removes the living loop's weakness — no winner
+is named or asserted in the executor; exploration pays `route()`'s
+current fallback, execution pays `route()`'s current pay-first, both by
+id lookup through the same generic x402 pay path
+(`docs/router-flip-proof.json`):
+
+1. **Demotion first, real** — the first flip run explored the fallback
+   Stellar-Policy-Pay demo and its settlement failed live: HTTP 503
+   "Payment settlement is unavailable", recorded as a FAILED receipt in
+   persistent history. Policy-Pay demoted: merchant score 0 → **-4
+   (DEMOTED)**, success probability 0.5 → 0.4, expected cost
+   0.02 → 0.025 USDC, and it stays last in every later ranking.
+2. **Route before** — five distinct real merchants probed live; intent
+   one paid data-API response (protected content / checkout data /
+   7-day forecast), budget 0.05 USDC: SDF demo pay-first **76.97**,
+   Rail402 Playground forecast fallback 63.55, Policy-Pay demoted last
+   54.65; weather/fortune rejected on tag fit.
+3. **Exploration learns** — labelled learning budget pays the fallback
+   substitute Playground forecast (0.01 USDC each): three BOUND
+   settlements (tx `25394612…`, `28494ef1…`, `39d6753e…`, all anchored,
+   facilitator-settled), re-routing after each receipt:
+   63.55 → 72.14 → 75.0 → **77.04**.
+4. **Flip + execution** — pay-first flips **SDF demo → Playground
+   forecast** on learned reputation alone (candidates/latency fixed;
+   only appended receipts changed). The generic executor then pays the
+   new pay-first substitute: tx
+   `6f600a581fe65a171478d960d54576c5acd1a5e7eb61d6d151a62d081c3c6f81`
+   **BOUND**, anchored (ledger 6284804). Final ranking: Playground
+   **77.49 (ORBIT_SILVER, score 12)**, SDF 75.91, Policy-Pay 54.0
+   DEMOTED. History 4 → 8 entries, saved after every payment.
+   Offline proof: `python3 tests/test_router_flip.py` (4/4).
+
+Cost scoring is proportional (`40 * cheapest / cost`), not a cliff, so
+a close ranking moves by learned evidence instead of a 40-point jump.
+
 ## Who it is for
 
 - **Agent operators** who must prove to a client that the agent paid the

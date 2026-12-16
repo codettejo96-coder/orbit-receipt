@@ -14,3 +14,4 @@
 
 - Router: `python3 verifier/router.py docs/route-example.json`; tests `python3 tests/test_router.py` (4/4); MCP tool `route_payment`
 - Router living loop: `scripts/router_loop.py` (needs node deps in examples/facilitator-proof, stellar-sdk, STELLAR_SECRET or STELLAR_IDENTITY_TOML testnet payer); artifacts `docs/router-loop-proof.json` + persistent `docs/router-history.json`; offline test `python3 tests/test_router_loop.py` (3/3). Each rerun pays another 0.01 testnet USDC to SDF demo and appends one BOUND history entry.
+- Router decision flip: `scripts/router_flip.py` (generic executor, no winner asserted; exploration pays fallback substitute, execution pays route pay-first); artifacts `docs/router-flip-proof.json` + persistent `docs/router-history.json`; offline test `python3 tests/test_router_flip.py` (4/4). Recorded flip: SDF 76.97 -> Playground forecast 77.04 after 3 exploration BOUND; Policy-Pay DEMOTED -4 from live 503 settlement failure.

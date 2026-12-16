@@ -8,5 +8,6 @@ python3 tests/test_observatory.py
 python3 tests/test_preflight_mcp.py
 python3 tests/test_router.py
 python3 tests/test_router_loop.py
+python3 tests/test_router_flip.py
 node tests/test_web_parity.js
 echo "ALL TESTS PASS"

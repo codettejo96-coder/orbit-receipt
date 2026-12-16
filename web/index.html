@@ -30,17 +30,15 @@ Binding <code>9a7f28bd29d436a7d6d16ff140380c6555043dab5989eb68e1ef0b433fb56fde</
 </div>
 
 <div class="card proof">
-<h2>OrbitRouter living loop — route, pay, BOUND, learn, re-route</h2>
-<p class="big">4 distinct real merchants probed live &rarr; route picks SDF demo &rarr; pays 0.01 USDC &rarr; <span class="BOUND">BOUND</span> &rarr; history saved &rarr; route changes</p>
+<h2>OrbitRouter decision flip — demotion, exploration, pay_first changes live</h2>
+<p class="big">Policy-Pay settlement failed live (503) &rarr; <b>DEMOTED -4</b> &rarr; exploration pays fallback substitute &rarr; 3&times; <span class="BOUND">BOUND</span> &rarr; pay-first flips SDF &rarr; <b>Playground forecast</b> &rarr; generic executor pays the new winner</p>
 <table>
-<tr><th>Merchant (live 402)</th><th>Price</th><th>Median latency</th><th>Route verdict</th></tr>
-<tr><td>sdf-x402-demo <code>GCHEI4PQ…OR2W</code></td><td>0.01 USDC</td><td>599ms</td><td><b>PAY FIRST</b> 78.8 &rarr; <b>79.63</b></td></tr>
-<tr><td>policy-pay-demo <code>GDVIEIGD…6FO6</code></td><td>0.01 USDC</td><td>974ms</td><td>fallback 35.55</td></tr>
-<tr><td>rail402-weather <code>GBSVTVRQ…ELYP</code></td><td>0.001 USDC</td><td>666ms</td><td>rejected: tag fit 0 (cheaper, not a substitute)</td></tr>
-<tr><td>stellar-fortunes <code>GBCKZHYG…7B</code></td><td>0.01 USDC</td><td>683ms</td><td>rejected: tag fit 0</td></tr>
+<tr><th>Merchant (live 402)</th><th>Price</th><th>Route before</th><th>After exploration</th><th>Final</th></tr>
+<tr><td>sdf-x402-demo <code>GCHEI4PQ…OR2W</code></td><td>0.01 USDC</td><td><b>PAY FIRST 76.97</b></td><td>76.97</td><td>75.91</td></tr>
+<tr><td>playground-forecast <code>GCXS4EFF…HCO5ZH</code></td><td>0.01 USDC</td><td>fallback 63.55</td><td><b>PAY FIRST 77.04</b></td><td><b>77.49 ORBIT_SILVER</b></td></tr>
+<tr><td>policy-pay-demo <code>GDVIEIGD…6FO6</code></td><td>0.01 USDC</td><td>54.65 DEMOTED</td><td>54.65 DEMOTED</td><td>54.0 DEMOTED</td></tr>
 </table>
-<p>Intent: protected-content / checkout-data API call, budget 0.05 USDC. Payment tx <a href="https://stellar.expert/explorer/testnet/tx/6a080a7968ee823da5b150405a0654c209ff81aa2c092dd30a54f22196dedff6" target="_blank" rel="noopener"><code>6a080a7968ee823da5b150405a0654c209ff81aa2c092dd30a54f22196dedff6</code></a> (ledger 6284648, likely_x402) &rarr; binding <code>423b29ed925958764d3e99fb9c383f88fb6e9b58fe26a62abb49f80c6758f57f</code> <b>BOUND</b>, anchored tx <code>f6adbc16db7ee663c026b3c9e551cd27052cd3d77832cd46b90f54539f8a50d9</code> (ledger 6284651).</p>
-<p><b>What the receipt changed:</b> persistent history 1 &rarr; 2 BOUND entries · merchant reputation score 3 &rarr; <b>6</b> (ORBIT_BRONZE, 60% to SILVER) · success probability 0.60 &rarr; 0.6333 · expected cost 0.0166667 &rarr; <b>0.0157903 USDC</b> · route score 78.8 &rarr; <b>79.63</b>, gap over fallback widened. Facilitator rotated between settlements (channel pool), so merchant reputation is the durable signal. Artifact: <code>docs/router-loop-proof.json</code> · history: <code>docs/router-history.json</code> · rerun: <code>scripts/router_loop.py</code></p>
+<p>No winner is named or asserted in the executor: exploration pays route()'s fallback, execution pays route()'s pay-first, by id lookup. Exploration BOUND txs <code>25394612…</code>, <code>28494ef1…</code>, <code>39d6753e…</code> &rarr; flip &rarr; execution tx <a href="https://stellar.expert/explorer/testnet/tx/6f600a581fe65a171478d960d54576c5acd1a5e7eb61d6d151a62d081c3c6f81" target="_blank" rel="noopener"><code>6f600a581fe65a171478d960d54576c5acd1a5e7eb61d6d151a62d081c3c6f81</code></a> <b>BOUND</b>, anchored ledger 6284804. Persistent history 4 &rarr; 8 entries. Artifact: <code>docs/router-flip-proof.json</code> · history: <code>docs/router-history.json</code> · rerun: <code>scripts/router_flip.py</code> · offline test: <code>tests/test_router_flip.py</code> 4/4.</p>
 </div>
 
 <div class="card">
