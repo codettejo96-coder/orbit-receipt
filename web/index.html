@@ -20,7 +20,7 @@ a{color:#ffd166;cursor:pointer}
 <input id="hash" value="0df975d23aa4540df8f62f797e40d260b09ab490ae8eb9c12084e87cf0192cbe">
 <div class="row" style="margin-top:.6rem">
 <select id="net"><option value="testnet">Testnet</option><option value="mainnet">Mainnet</option></select>
-<input id="cap" type="number" step="any" placeholder="Policy cap per leg (optional)">
+<input id="cap" placeholder="Caps: 5 or USDC:1,XLM:5 (optional)">
 <button id="go">Verify receipt</button></div>
 </div>
 <div class="card" id="out"><span class="sub">Verdict appears here. Try the sample: a real testnet Soroban settlement of 10 XLM — set cap 5 and watch it flag POLICY_BREACH.</span></div>
@@ -37,15 +37,23 @@ a{color:#ffd166;cursor:pointer}
 const $=id=>document.getElementById(id);
 async function verify(){
  const net=$("net").value,h=$("hash").value.trim();
- const capRaw=$("cap").value,cap=capRaw===""?null:parseFloat(capRaw);
+ const capRaw=$("cap").value.trim();
+ const capSpecs=capRaw.includes(":")?capRaw.split(",").map(x=>x.trim()):null;
+ const cap=capRaw===""||capSpecs?null:parseFloat(capRaw);
  $("out").textContent="Fetching from Horizon…";
  try{
   const tx=await (await fetch(`${HORIZON[net]}/transactions/${h}`)).json();
   if(tx.status&&tx.status!==200)throw new Error("Horizon HTTP "+tx.status);
   const ops=(await (await fetch(`${HORIZON[net]}/transactions/${h}/operations?limit=200`)).json())._embedded.records;
-  const receipt=buildReceipt(net,h,tx,ops,cap,null);
+  const receipt=buildReceipt(net,h,tx,ops,cap,null,capSpecs);
   receipt.receipt_sha256=await sha256Hex(canonical(receipt));
-  $("out").innerHTML=`<div class="verdict ${receipt.verdict}">${receipt.verdict}</div><pre>${JSON.stringify(receipt,null,2)}</pre>`;
+  let anchorHtml='<p class="sub">Checking Soroban anchor read-back…</p>';
+  $("out").innerHTML=`<div class="verdict ${receipt.verdict}">${receipt.verdict}</div><pre>${JSON.stringify(receipt,null,2)}</pre><div id="anchor">${anchorHtml}</div>`;
+  try{
+    const a=await readAnchor(net,receipt.receipt_sha256);
+    $("anchor").innerHTML=a?`<p><b>Anchored on Soroban</b> — verdict ${a.verdict_label}, ledger ${a.ledger}, anchored_at ${a.anchored_at}, reporter ${a.reporter}</p>`
+      :'<p class="sub">Not anchored yet for this receipt hash + policy. Anchor it with scripts/anchor_receipt.py.</p>';
+  }catch(e){$("anchor").textContent="Anchor read-back failed: "+e.message}
  }catch(e){$("out").textContent="Could not verify: "+e.message+" (check network + hash)"}
 }
 $("go").onclick=verify;
@@ -56,8 +64,9 @@ $("scan").onclick=async()=>{
   const s=summarize(ops);
   const rows=a=>a.map(r=>`<tr><td>${r.account}</td><td>${r.payments}</td><td>${JSON.stringify(r.volume||"")}</td></tr>`).join("");
   const recent=s.recent_settlements.map(l=>`<tr><td><a data-hash="${l.tx_hash}">${(l.tx_hash||"").slice(0,12)}…</a></td><td>${l.amount} ${l.asset}</td><td>${l.to||""}</td></tr>`).join("");
-  $("obs").innerHTML=`<p><b>${s.payment_legs}</b> payment legs in ${s.operations_scanned} ops · settled ${s.settled_legs} · failed ${s.failed_legs} (${(s.failure_rate*100).toFixed(1)}%) · volume ${JSON.stringify(s.volume_by_asset)}</p>
-  <h3>Top recipients</h3><table><tr><th>Account</th><th>Payments</th><th>Volume</th></tr>${rows(s.top_recipients)}</table>
+  $("obs").innerHTML=`<p><b>Agent signal:</b> ${s.agent_signal.likely_x402_legs} likely x402 · ${s.agent_signal.possible_agent_legs} possible agent · ${s.agent_signal.other_legs} other. <span class="sub">${s.agent_signal.note}</span></p>
+  <p><b>${s.payment_legs}</b> payment legs in ${s.operations_scanned} ops · settled ${s.settled_legs} · failed ${s.failed_legs} (${(s.failure_rate*100).toFixed(1)}%) · volume ${JSON.stringify(s.volume_by_asset)}</p>
+  <h3>Top facilitators (likely x402)</h3><table><tr><th>Account</th><th>Settlements</th></tr>${s.agent_signal.top_facilitators.map(r=>`<tr><td>${r.account}</td><td>${r.settlements}</td></tr>`).join('')}</table><h3>Top recipients</h3><table><tr><th>Account</th><th>Payments</th><th>Volume</th></tr>${rows(s.top_recipients)}</table>
   <h3>Top payers</h3><table><tr><th>Account</th><th>Payments</th><th></th></tr>${rows(s.top_payers)}</table>
   <h3>Recent settlements (click to verify)</h3><table><tr><th>Tx</th><th>Amount</th><th>To</th></tr>${recent}</table>`;
   document.querySelectorAll("[data-hash]").forEach(a=>a.onclick=()=>{$("hash").value=a.dataset.hash;verify();window.scrollTo(0,0)});

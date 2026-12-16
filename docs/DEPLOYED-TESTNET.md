@@ -10,3 +10,4 @@
 - Deployer (testnet disposable): GBS2OSQOL4YYHC3PYNOVUHKHUHMYL5ZZXGZIXXNDZJDSPCT5LR3NKI6I
 - Note: Stellar CLI could not connect through this VM egress proxy; deploy/invoke done via Python stellar-sdk against Soroban RPC, same signed transactions.
 - Anchor v2 (policy-explicit receipt): tx 28caf2264d6bb65e63a837ffdad0f4b17213891edde9e79713a60bc9a4f5a36f ledger 6283763, receipt sha256 6aa58ac4e81b3d9a0f51ad63941d97362d4978ddb75285551e69cd8894c1a867
+- Anchor v3 (classifier + asset-aware caps receipt, --cap 5): tx 7f155300a460a0f1f29cc8055df1ae9f3d94b1de2060990c46327425d9fe34e1 ledger 6284080, receipt sha256 b1f789abea291f60bb4213d3523acea276a13b4e985380d8e5f16e05c1693d00, reporter GA5CWFEMPT5R4GNRVDQCYXX36KX5BA2A6QFGTW5X7E7GZFOYXCRV2IQX (disposable testnet)

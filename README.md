@@ -9,8 +9,14 @@ human verdict in one second:
 - **Who paid whom, how much, which asset** — including Soroban token
   transfers decoded from balance changes, not just classic payments.
 - **SETTLED / FAILED** — from the ledger, not from the agent's claim.
-- **POLICY_BREACH** — when a payment leg exceeds your cap or pays a
-  recipient outside your allowlist.
+- **POLICY_BREACH** — when a payment leg exceeds your **asset-aware cap**
+  (`--cap-asset USDC:1 --cap-asset XLM:5`) or pays outside your allowlist.
+- **x402 signal classification** — every leg is labelled `likely_x402` /
+  `possible_agent` / `other` from on-chain shape: SEP-41 single transfer +
+  facilitator-sponsored source (tx source != payer) + stablecoin
+  micropayment. Signal with reasons, never claimed as proof.
+- **Anchor read-back** — web and CLI (`--read-anchor`) read the anchored
+  verdict/ledger/reporter back from Soroban RPC, zero-dependency XDR.
 - **A receipt hash anchored on Soroban** — so the receipt cannot be
   quietly rewritten after a dispute starts. One anchor per hash;
   duplicates are rejected by the contract.
@@ -44,7 +50,7 @@ optional receipt anchor.
 # 1. Verifier CLI — Python 3, zero dependencies
 python3 verifier/orbit_receipt.py 0df975d23aa4540df8f62f797e40d260b09ab490ae8eb9c12084e87cf0192cbe
 python3 verifier/orbit_receipt.py 0df975d23aa4540df8f62f797e40d260b09ab490ae8eb9c12084e87cf0192cbe --cap 5
-python3 tests/test_verifier.py        # 3/3 PASS
+python3 tests/test_verifier.py        # 6/6 PASS
 
 # 2. Web dashboard — static, no build step
 python3 -m http.server 8000 --directory web
@@ -107,12 +113,13 @@ re-run the verifier on the same tx hash and policy and check the hash matches.
 ```sh
 python3 verifier/observatory.py --network testnet --limit 200
 python3 tests/test_observatory.py   # 1/1 PASS
-node tests/test_web_parity.js       # web receipt hash == CLI receipt hash
+node tests/test_web_parity.js       # 5/5 PASS, web receipt hash == CLI
 ```
 
 Live scan of the most recent Horizon operations: top recipients
 (facilitators/merchants), top payers (agents), settled vs failed legs,
-volume per asset, recent settlements/failures. The web dashboard has the
+volume per asset, recent settlements/failures, plus the agent-signal
+split (likely x402 vs possible agent vs other) and top facilitators. The web dashboard has the
 same scan built in — click any settlement to verify its receipt. Web and
 CLI receipts are canonical-JSON identical, so `receipt_sha256` matches
 byte-for-byte across both.
